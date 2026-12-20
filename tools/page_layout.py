@@ -6,7 +6,9 @@ k      (optional) stroke contrast threshold; edge: margin kept along torn edges 
 erase  boxes that contain original lettering (only strokes inside are removed)
 blocks (first, last, style, boxes): target lines first..last flow through boxes
 extra  (text, x, y, size, weight): cut-off neighbouring columns on cuttings
-An erase box may carry its own edge margin as a fifth value.
+An erase box may carry its own edge margin and contrast threshold.
+fit    (optional) scale of the brightness fit; hue: reach of the colour average
+halo   (optional) extra rim replaced along with the strokes
 All coordinates are page pixels: x0, y0, x1, y1.
 """
 
@@ -15,6 +17,9 @@ FONTS = {
     'brush': 'mashanzheng/MaShanZheng-Regular.ttf',
     'print': 'notoserifsc/NotoSerifSC-wght.ttf',
 }
+
+# glyphs the pen face draws in an unreadable or traditional form; taken from the brush face
+PEN_SWAP = '以似时向'
 
 # font, size range, line pitch, paragraph gap, alignment, variable weight, ink strength
 STYLES = {
@@ -38,8 +43,9 @@ STYLES = {
 }
 
 
-def _journal(y0, y1, w=319, h=425, style='journal', top=None, more=()):
-    return dict(k=0.1, erase=[(7, y0, w - 6, y1), (11, y0, 60, y0 + 26, None)] + list(more),
+def _journal(y0, y1, w=319, h=425, style='journal', top=None, more=(), left=None):
+    left = left or y1
+    return dict(k=0.1, erase=[(7, y0, w - 6, y1, 0), (6, y0, 60, left, None), (6, y0, 24, left, None, 0.06), (6, y0, 80, y0 + 16, None, 0.05)] + list(more),
                 blocks=[(0, None, style, [(14, top or y0 + 4, w - 15, h - 20)])])
 
 
@@ -55,9 +61,9 @@ PAGES = {
         (5, None, 'letter', [(16, 104, 302, 220)])]),
     0x7518E8: _journal(16, 284), 0x770A98: _journal(16, 237, h=421), 0x791300: _journal(18, 234),
     0x7ADF58: _journal(16, 258, w=317, h=403), 0x7CC260: _journal(18, 170), 0x7E75E0: _journal(16, 380, w=317),
-    0x806C80: _journal(16, 374, w=312), 0x826F58: _journal(18, 302), 0x844050: _journal(14, 400),
+    0x806C80: _journal(16, 374, w=312, more=[(290, 286, 312, 306, None)]), 0x826F58: _journal(18, 302), 0x844050: _journal(14, 400),
     0x861320: _journal(18, 232), 0x87DF20: _journal(18, 208), 0x89AE40: _journal(18, 298),
-    0x8B7BC0: _journal(18, 370), 0x8D7B68: _journal(18, 324), 0x8F4AE8: _journal(8, 414, h=430, style='dense', more=[(9, 384, 60, 412, None)]),
+    0x8B7BC0: _journal(18, 370), 0x8D7B68: _journal(18, 324), 0x8F4AE8: _journal(8, 414, h=430, style='dense', left=392, more=[(20, 392, 60, 412, None)]),
     0x914C18: _journal(20, 384, w=312), 0x931C38: _journal(16, 398, w=316), 0x951FA8: _journal(20, 358),
     0xA6B298: dict(k=0.12, ruled=392, erase=[(12, 40, 312, 335)], blocks=[(0, 6, 'note', [(17, 42, 303, 334)])]),
     0xA87E68: dict(ruled=393, erase=[(12, 40, 312, 196)], blocks=[(0, None, 'note', [(17, 43, 303, 394)])]),
@@ -65,7 +71,7 @@ PAGES = {
     0xAC4908: dict(ruled=392, erase=[(12, 40, 312, 234)], blocks=[(0, None, 'note', [(17, 42, 303, 393)])]),
     0xAE1418: dict(k=0.1, ruled=392, erase=[(12, 40, 312, 182), (12, 182, 88, 190)],
                    blocks=[(0, 2, 'note', [(17, 42, 303, 393)])]),
-    0xBDDE18: dict(k=0.07, erase=[(14, 34, 312, 290)], blocks=[
+    0xBDDE18: dict(hue=5, k=0.07, erase=[(14, 34, 312, 290)], blocks=[
         (0, 2, 'letter', [(26, 34, 200, 78)]), (4, 4, 'letter_r', [(150, 72, 302, 90)]),
         (6, None, 'letter', [(18, 92, 306, 330)])]),
     0xE12340: dict(erase=[(22, 151, 138, 184), (170, 151, 302, 184), (32, 336, 130, 370), (172, 336, 288, 388)], blocks=[
@@ -88,16 +94,16 @@ PAGES = {
         (0, 0, 'head', [(12, 10, 230, 56)]), (2, None, 'newsb', [(10, 72, 230, 176)])]),
     0xF97990: dict(smooth=1.8, close=17, erase=[(17, 10, 206, 60), (16, 66, 206, 240)], blocks=[
         (0, 0, 'head', [(18, 12, 202, 60)]), (2, None, 'news', [(19, 68, 201, 240)])]),
-    0xF9F528: dict(smooth=2.5, grow=2, close=17, k=0.1, edge=None, erase=[(7, 24, 297, 89), (10, 98, 294, 258)], blocks=[
+    0xF9F528: dict(fit=1.6, smooth=2.5, grow=2, halo=1, close=17, k=0.1, edge=None, erase=[(7, 24, 297, 89), (10, 98, 294, 258)], blocks=[
         (0, 0, 'head', [(8, 28, 296, 88)]), (2, None, 'news', [(12, 102, 290, 256)])]),
-    0xFAB1A0: dict(smooth=1.8, close=17, edge=None, erase=[(14, 10, 200, 112), (14, 131, 200, 372), (8, 386, 206, 402)], blocks=[
+    0xFAB1A0: dict(smooth=1.8, close=17, edge=None, erase=[(14, 10, 200, 112), (14, 131, 200, 372), (8, 386, 203, 402, 0), (14, 386, 42, 400, None)], blocks=[
         (0, 0, 'head', [(18, 14, 196, 112)]), (2, None, 'news', [(18, 133, 194, 372)])],
         extra=[('当地男子将于', 8, 387, 32, 900)]),
-    0xFB6190: dict(smooth=1.8, close=17, edge=None, erase=[(8, 8, 290, 63), (8, 80, 280, 180), (280, 80, 290, 180, 1), (8, 180, 184, 324), (195, 187, 250, 216, 1), (194, 230, 214, 328, 1)], blocks=[
+    0xFB6190: dict(smooth=1.8, close=17, edge=None, erase=[(8, 8, 290, 63), (8, 80, 280, 180), (280, 80, 290, 180, 1), (8, 180, 184, 324), (195, 187, 250, 216, 0), (194, 230, 214, 328, 0)], blocks=[
         (0, 0, 'head', [(16, 12, 284, 62)]), (2, 2, 'newsb', [(12, 82, 288, 98)]),
         (3, None, 'news', [(12, 98, 288, 178), (12, 178, 182, 324)])],
         extra=[('本', 197, 187, 22, 900)] + [(c, 196, 232 + 15 * i, 11.5, 600) for i, c in enumerate('的一在有了人')]),
-    0xFC2448: dict(smooth=1.8, close=17, edge=None, erase=[(40, 0, 210, 23), (6, 32, 262, 82), (10, 90, 262, 396)], blocks=[
+    0xFC2448: dict(smooth=1.8, close=17, edge=None, erase=[(40, 4, 210, 23), (6, 32, 262, 82), (10, 90, 262, 396)], blocks=[
         (0, 0, 'sub', [(40, 2, 230, 22)]), (1, 1, 'head', [(8, 32, 258, 82)]),
         (3, None, 'news', [(14, 92, 256, 396)])]),
     0x1011008: _journal(10, 410, w=320, h=428, style='manuscript'),
@@ -107,13 +113,13 @@ PAGES = {
     0x107FBE8: _journal(26, 372, w=319, h=427, style='manuscript', top=22),
     0x10A2200: dict(close=17, erase=[(12, 156, 304, 248)], blocks=[(0, None, 'scroll', [(24, 158, 296, 290)])]),
     0x10C3048: dict(close=17, erase=[(18, 146, 294, 254)], blocks=[(0, None, 'scroll', [(24, 150, 296, 290)])]),
-    0x1367280: dict(k=0.12, erase=[(8, 36, 314, 324)], blocks=[
+    0x1367280: dict(hue=5, k=0.12, erase=[(8, 36, 311, 324)], blocks=[
         (0, 2, 'letter', [(14, 38, 200, 86)]), (4, 4, 'letter_r', [(150, 70, 302, 88)]),
         (6, None, 'letter', [(14, 92, 304, 342)])]),
-    0x1387258: dict(k=0.11, erase=[(8, 36, 314, 276)], blocks=[
+    0x1387258: dict(hue=5, k=0.11, erase=[(8, 36, 311, 276)], blocks=[
         (0, 2, 'letter', [(16, 38, 200, 86)]), (4, 4, 'letter_r', [(150, 70, 304, 88)]),
         (6, None, 'letter', [(16, 104, 304, 342)])]),
-    0x13A7620: dict(k=0.12, erase=[(8, 45, 314, 318)], blocks=[
+    0x13A7620: dict(hue=5, k=0.12, erase=[(8, 45, 311, 318)], blocks=[
         (0, 2, 'letter', [(14, 48, 200, 96)]), (4, 4, 'letter_r', [(150, 96, 304, 114)]),
         (6, None, 'letter', [(14, 120, 304, 342)])]),
     0x13F6C78: dict(glow=True, smooth=2, k=0.08, erase=[(14, 18, 294, 406)], blocks=[

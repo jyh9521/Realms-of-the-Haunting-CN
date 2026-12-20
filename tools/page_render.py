@@ -3,6 +3,7 @@
 python tools/page_render.py <DBASE300.DAT> <pages.json> <font dir> <out dir> [offset ...]
 writes <out>/<offset>.idx.npy (palette indices) and a before/after PNG.
 """
+import functools
 import json
 import os
 import re
@@ -14,7 +15,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 import page_clean
 import pages
-from page_layout import FONTS, PAGES, STYLES
+from page_layout import FONTS, PAGES, PEN_SWAP, STYLES
 
 SS = 4  # glyphs are drawn at 4x and area-averaged
 NO_START = set('，。、；：？！”’）》…·')
@@ -31,10 +32,13 @@ class Face:
         else:  # the handwriting faces lack the middle dot
             self.alt = ImageFont.truetype(os.path.join(root, FONTS['print']), round(size * SS))
             self.alt.set_variation_by_axes([600])
+        self.swap = ImageFont.truetype(os.path.join(root, FONTS['brush']), round(size * SS * 0.94)) if name == 'pen' else None
         self.size, self.name = size, name
         self.asc = self.f.getbbox('国', anchor='ls')
 
     def pick(self, c):
+        if self.swap and c in PEN_SWAP:
+            return self.swap
         return self.alt if self.alt and c == '·' else self.f
 
     def adv(self, c):
@@ -163,6 +167,24 @@ def coverage(shape, runs, seed=3):
     return np.asarray(big.resize((w, h), Image.BOX), np.float32) / 255
 
 
+def strokes(rgb, cfg):
+    return page_clean.stroke_mask(rgb, cfg['erase'], ruled=cfg.get('ruled', 0), k=cfg.get('k', 0.16),
+                                  edge=cfg.get('edge', 1), close=cfg.get('close', 11), grow=cfg.get('grow', 1))
+
+
+@functools.lru_cache(None)
+def sample(d3, off):
+    idx = pages.read_page(d3, off)[1]
+    pal = pages.palette(d3)
+    return page_clean.Weave.sample(idx, pal, strokes(pal[idx], PAGES[off]), PAGES[off].get('ruled', 0))
+
+
+def stock(d3, off):
+    """Clean paper of the other pages of the same kind."""
+    kind = lambda o: {'dense': 'journal', 'manuscript': 'journal', 'sub': 'head'}.get(PAGES[o]['blocks'][0][2], PAGES[o]['blocks'][0][2])
+    return [sample(d3, o) for o in sorted(PAGES) if o != off and kind(o) == kind(off)]
+
+
 def render(d3, off, target, root):
     cfg = PAGES[off]
     pal = pages.palette(d3)
@@ -170,10 +192,28 @@ def render(d3, off, target, root):
     rgb = pal[idx]
     ruled = cfg.get('ruled', 0)
     news = any(b[2].startswith(('news', 'wall', 'stone')) for b in cfg['blocks'])
-    mask = page_clean.stroke_mask(rgb, cfg['erase'], ruled=ruled, k=cfg.get('k', 0.16), edge=cfg.get('edge', 1), close=cfg.get('close', 11), grow=cfg.get('grow', 1))
-    clean = page_clean.rebuild(idx, pal, mask, ruled=ruled, penalty=0 if news else 30000,
-                               smooth=cfg.get('smooth', 1),
-                               tone=page_clean.vignette_tone(rgb.astype(np.float32), mask) if cfg.get('glow') else None)
+    mask = strokes(rgb, cfg)
+    glow = cfg.get('glow')
+
+    def paper():
+        if glow:
+            return page_clean.vignette_tone(rgb.astype(np.float32), mask)
+        return page_clean.sheet_tone(rgb, mask, ruled, cfg.get('fit', 1), cfg.get('close', 11), cfg.get('hue', 10))
+
+    sheet = paper()
+    rest = page_clean.leftovers(rgb, mask, sheet, cfg['erase'], ruled)
+    if rest.any():
+        mask = mask | rest
+        sheet = paper()
+    if cfg.get('halo'):
+        size = 2 * cfg['halo'] + 1
+        wide = cv2.dilate(mask.astype(np.uint8), np.ones((size, size), np.uint8)).astype(bool)
+        mask = mask | wide & ~page_clean.outside(rgb.mean(2).astype(np.float32), 0)
+    if glow:
+        clean = page_clean.rebuild(idx, pal, mask, penalty=0, smooth=cfg.get('smooth', 1), tone=sheet)
+    else:
+        clean = page_clean.restore(idx, pal, mask, sheet, page_clean.Weave(sample(d3, off), stock(d3, off), pal, 0.2 if news else 0.5),
+                                   ruled, penalty=0 if news else 8000)
     # ink: how dark the removed strokes were against their paper
     tone = page_clean.paper_tone(rgb.astype(np.float32), mask, ruled)
     ratio = rgb.mean(2) / np.maximum(tone.mean(2), 1)

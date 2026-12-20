@@ -47,9 +47,16 @@ def _plane_blur(v, ok, s):
     return np.clip(out, lo, hi)
 
 
-def outside(g, margin):
+def drawn(g, shape=17):
+    """Rules, frames and signatures: dark marks that stay on the page but are not paper."""
+    soft = cv2.GaussianBlur(g, (0, 0), 0.75)
+    line = soft < 0.62 * cv2.morphologyEx(soft, cv2.MORPH_CLOSE, np.ones((shape, shape), np.uint8))
+    return line
+
+
+def outside(g, margin, level=34):
     """The dark surround of the sheet (with torn edges), widened by `margin`."""
-    dark = (cv2.GaussianBlur(g, (0, 0), 1) < 34).astype(np.uint8)
+    dark = (cv2.GaussianBlur(g, (0, 0), 1) < level).astype(np.uint8)
     dark = cv2.copyMakeBorder(dark, 8, 8, 8, 8, cv2.BORDER_CONSTANT, value=1)
     dark = cv2.morphologyEx(dark, cv2.MORPH_OPEN, np.ones((9, 9), np.uint8))
     n, lab = cv2.connectedComponents(dark, connectivity=4)
@@ -68,15 +75,18 @@ def stroke_mask(rgb, boxes, k=0.16, grow=1, speck=0.66, ruled=0, edge=1, close=1
     bg = cv2.GaussianBlur(bg, (0, 0), 1.5)
     rel = (bg - s) / np.maximum(bg, 12)
     m = np.zeros(g.shape, bool)
+    level = np.full(g.shape, k, np.float32)
     for x0, y0, x1, y1, *own in boxes:
         e = own[0] if own else edge
+        if len(own) > 1:
+            level[y0:y1, x0:x1] = own[1]
         part = np.zeros(g.shape, bool)
         part[y0:y1, x0:x1] = True
         if e is not None:
             part &= ~outside(g, e)
         m |= part
-    hard = (rel > k + min(0.08, k / 2)) & m
-    soft = (rel > k) & m
+    hard = (rel > level + np.minimum(0.08, level / 2)) & m
+    soft = (rel > level) & m
     rule = None
     if ruled:
         rule = rulings(g.shape, ruled)
@@ -245,6 +255,162 @@ def rebuild(idx, pal, mask, ruled=0, seed=1, penalty=30000, smooth=1, tone=None)
             share *= 0.97
             share[c[k]] += 0.03
             e = np.clip(d[k], -48, 48)
+            j = rng.uniform(-0.06, 0.06)
+            err[y, x + 2] += e * (0.4375 + j)
+            err[y + 1, x] += e * (0.1875 - j)
+            err[y + 1, x + 1] += e * 0.3125
+            err[y + 1, x + 2] += e * 0.0625
+    return out
+
+
+def leftovers(rgb, mask, tone, boxes, ruled=0):
+    """Marks inside the text area that still stand out once the paper tone is known."""
+    g = cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY).astype(np.float32)
+    t = cv2.cvtColor(np.clip(tone, 0, 255).astype(np.uint8), cv2.COLOR_RGB2GRAY).astype(np.float32)
+    area = np.zeros(mask.shape, bool)
+    for x0, y0, x1, y1, *_ in boxes:
+        area[y0:y1, x0:x1] = True
+    area &= (t > 60) & ~outside(g, 4) & ~mask
+    if ruled:
+        area &= ~cv2.dilate(rulings(mask.shape, ruled).astype(np.uint8), np.ones((3, 1), np.uint8)).astype(bool)
+    marks = area & (cv2.GaussianBlur(np.where(mask, t, g), (0, 0), 0.8) < 0.84 * t)
+    return cv2.dilate(marks.astype(np.uint8), np.ones((3, 3), np.uint8)).astype(bool) & area
+
+
+def sheet_tone(rgb, mask, ruled=0, smooth=1, shape=11, hue_scale=10):
+    """Continuous-tone paper of a whole sheet, read from the gaps in the text.
+
+    Brightness comes from a chain of local plane fits, hue from a wider
+    average: single dithered pixels must not tint the spot next to them.
+    """
+    rgb = rgb.astype(np.float32)
+    g = cv2.cvtColor(rgb.astype(np.uint8), cv2.COLOR_RGB2GRAY).astype(np.float32)
+    ok = cv2.erode((~mask).astype(np.uint8), np.ones((3, 3), np.uint8)).astype(bool)
+    rule = rulings(mask.shape, ruled) if ruled else np.zeros(mask.shape, bool)
+    if ruled:
+        ok = ~cv2.dilate(mask.astype(np.uint8), np.ones((1, 3), np.uint8)).astype(bool) & ~rule
+    # the surround of the sheet, judged without the letters that touch it
+    u = cv2.GaussianBlur(g, (0, 0), 1)
+    bare = np.where(mask, cv2.morphologyEx(np.where(mask, 0, u).astype(np.float32), cv2.MORPH_CLOSE,
+                                           np.ones((shape + 6, shape + 6), np.uint8)), g).astype(np.float32)
+    ok &= ~outside(bare, 3, 16)
+    lum = rgb.mean(2)
+    line = drawn(g, shape)
+    ok &= ~cv2.dilate((line & ~rule).astype(np.uint8), np.ones((5, 5), np.uint8)).astype(bool)
+    rim = cv2.dilate(mask.astype(np.uint8), np.ones((7, 7), np.uint8)).astype(bool)
+
+    def fit():
+        left = 1.0
+        fill = 0.0
+        for s in np.array((3.8, 5, 7, 10, 16)) * smooth:
+            den = cv2.GaussianBlur(ok.astype(np.float32), (0, 0), s)
+            t = _plane_blur(np.repeat(lum[..., None], 3, 2), ok, s)[..., 0]
+            a = np.clip((den - 0.04) / 0.12, 0, 1)
+            fill, left = fill + t * a * left, left * (1 - a)
+        return cv2.GaussianBlur(fill + _norm_blur(lum, ok, 20, 20) * left, (0, 0), 1.6)
+
+    for lim in (0.9, 0.92):  # drop gaps that are still grey with ink
+        tone = fit()
+        ok &= ~((_norm_blur(lum, ok, 1.2, 1.2) < lim * tone) & rim)
+    tone = fit()
+    # never brighter than the brightest clean paper
+    tone = np.minimum(tone, np.percentile(_norm_blur(lum, ok, 2.2, 2.2)[ok], 99))
+    # the dark corners have no clean paper: follow what is left around the strokes
+    free = cv2.erode((~mask).astype(np.uint8), np.ones((3, 3), np.uint8)).astype(bool) & ~outside(bare, 3, 16)
+    near = cv2.GaussianBlur(_norm_blur(lum, free, 2.5, 2.5), (0, 0), 1)
+    env = cv2.morphologyEx(cv2.GaussianBlur(g, (0, 0), 1), cv2.MORPH_CLOSE, np.ones((shape, shape), np.uint8))
+    some = cv2.GaussianBlur(free.astype(np.float32), (0, 0), 2.5)
+    dim = np.clip((105 - near) / 30, 0, 1) * np.clip(some / 0.03 - 0.3, 0, 1) * np.clip((115 - env) / 30, 0, 1)
+    tone = tone * (1 - dim) + np.minimum(tone, near) * dim
+    hue = _norm_blur(rgb, ok, hue_scale, hue_scale)
+    tone = tone[..., None] * hue / np.maximum(hue.mean(2), 1)[..., None]
+    if ruled:
+        sel = rule & ~mask
+        depth = 1 - np.median(lum[sel] / np.maximum(tone.mean(2)[sel], 1))
+        tone = tone * (1 - rule * depth)[..., None]
+    return tone
+
+
+class Weave:
+    """Which palette colours the artists' dithering mixes for a given paper tone.
+
+    Looked up in clean paper: first on the page itself, then on pages of the
+    same stock.
+    """
+
+    def __init__(self, own, stock=(), pal=None, spread=0.5):
+        self.lum, self.spread = pal.astype(np.float32).mean(1), spread
+        self.sets = [self._join([own])] + ([self._join(stock)] if stock else [])
+        self.known = {}
+
+    @staticmethod
+    def sample(idx, pal, mask, ruled=0):
+        rgb = pal[idx].astype(np.float32)
+        g = cv2.cvtColor(pal[idx], cv2.COLOR_RGB2GRAY).astype(np.float32)
+        bad = mask | outside(g, 3, 16)
+        if ruled:
+            bad |= rulings(mask.shape, ruled)
+        marks = drawn(g) & (~rulings(mask.shape, ruled) if ruled else True)
+        bad |= cv2.dilate(marks.astype(np.uint8), np.ones((5, 5), np.uint8)).astype(bool)
+        good = cv2.erode((~bad).astype(np.uint8), np.ones((5, 5), np.uint8)).astype(bool)
+        return _norm_blur(rgb, ~bad, 2.2, 2.2)[good], idx[good]
+
+    @staticmethod
+    def _join(parts):
+        return np.vstack([t for t, _ in parts]), np.concatenate([i for _, i in parts])
+
+    def mix(self, tone):
+        key = tuple(np.round(tone / 4).astype(int))
+        if key not in self.known:
+            for tones, idx in self.sets:
+                if len(idx) < 50:
+                    continue
+                d = ((tones - np.float32(key) * 4) ** 2).sum(1)
+                near = np.argpartition(d, min(500, len(d) - 1))[:500]
+                if np.median(d[near]) < 49:
+                    break
+            c, n = np.unique(idx[near], return_counts=True)
+            f = n / n.sum()
+            t = max(float(np.mean(key)) * 4, 1)
+            keep = (f >= 0.02) & (np.abs(self.lum[c] - t) < max(18, self.spread * t))
+            keep |= f == f.max()
+            self.known[key] = c[keep], f[keep] / f[keep].sum()
+        return self.known[key]
+
+
+def restore(idx, pal, mask, tone, weave, ruled=0, seed=1, penalty=8000):
+    """Dither `tone` into the mask with the colour mixtures of the real paper."""
+    h, w = mask.shape
+    out = idx.copy()
+    err = np.zeros((h + 1, w + 2, 3), np.float32)
+    P = pal.astype(np.float32)
+    rng = np.random.default_rng(seed)
+    rule = rulings(mask.shape, ruled) if ruled else np.zeros(mask.shape, bool)
+    for y in range(h):
+        share = None
+        for x in np.where(mask[y])[0]:
+            if rule[y, x]:  # continue the printed ruling with its own clean pixels
+                r = 12
+                while True:
+                    ys, xs = slice(max(0, y - 2 * r), y + 2 * r + 1), slice(max(0, x - r), x + r + 1)
+                    px = idx[ys, xs][(rule & ~mask)[ys, xs]]
+                    if len(px) >= 12 or r > 200:
+                        break
+                    r *= 2
+                near = np.abs(P[px].mean(1) - tone[y, x].mean())
+                px = px[near <= np.quantile(near, 0.5)]
+                out[y, x] = px[rng.integers(len(px))]
+                continue
+            c, f = weave.mix(tone[y, x])
+            if share is None:
+                share = np.zeros(256, np.float32)
+                share[c] = f
+            d = tone[y, x] + err[y, x + 1] - P[c]
+            k = int(((d * d).sum(1) + penalty * (share[c] - f)).argmin())
+            out[y, x] = c[k]
+            share *= 0.97
+            share[c[k]] += 0.03
+            e = np.clip(d[k], -180, 180)
             j = rng.uniform(-0.06, 0.06)
             err[y, x + 2] += e * (0.4375 + j)
             err[y + 1, x] += e * (0.1875 - j)
