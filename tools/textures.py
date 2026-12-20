@@ -42,7 +42,8 @@ HEAD = dict(font='print', size=(11, 19), lead=1.12, gap=0, align='center', weigh
 # tilt    (cx, cy, w, h, angle): a tilted erase box
 # blocks  (first, last, style, box[, angle]); style 'px' is the 12 px bitmap font
 # paint   ink (darkens the surface, default), like (colour of the old strokes), light,
-#         carved (light stroke with a shadow)
+#         carved (light stroke with a shadow), lit (like, with a deeper left edge),
+#         local (like, taken from the old strokes nearby)
 LAYOUT = {
     'DEMO4:2646': dict(k=0.13, close=9, area=(0, 7, 236, 196), erase=[(0, 7, 236, 196)], blocks=[
         (0, 0, dict(WALL, align='justify'), (6, 10, 231, 178)), (1, 1, dict(WALL, align='center'), (6, 178, 231, 196))]),
@@ -60,7 +61,7 @@ LAYOUT = {
         (0, None, dict(font='print', size=(11, 14), lead=1.08, gap=0, align='center', weight=800, ink=1.1), (12, 4, 244, 81))]),
     'DEMO:313+DEMO4:313': dict(same=True, k=0.13, area=(8, 37, 250, 81), erase=[(92, 37, 148, 45), (40, 45, 212, 54), (98, 53, 138, 62), (76, 62, 164, 72), (76, 72, 165, 81)], blocks=[
         (0, None, 'px', (24, 37, 232, 81))]),
-    'DEMO4:2805+DEMO4:2806': dict(join='.m', base=['DEMO4:2797'] * 2, find='green', erase=[(30, 100, 226, 160)], paint='like',
+    'DEMO4:2805+DEMO4:2806': dict(join='.m', base=['DEMO4:2797'] * 2, find='green', erase=[(30, 100, 226, 160)], paint='lit',
                                   blocks=[(0, 0, dict(font='brush', size=(26, 28), lead=1, gap=0, align='center', ink=1.3), (30, 104, 226, 134)),
                                           (1, 1, dict(font='brush', size=(26, 28), lead=1, gap=0, align='center', ink=1.3), (30, 132, 226, 162))]),
     'DEMO4:2359': dict(find='red', erase=[(0, 0, 190, 176)], paint='like', drip=1, blocks=[
@@ -69,14 +70,14 @@ LAYOUT = {
         (0, None, dict(font='brush', size=(28, 34), lead=0.95, gap=0, align='center', ink=1.4), (3, 4, 186, 104))]),
     'DEMO4:2426': dict(k=0.2, close=9, grain='wood', erase=[(26, 20, 104, 149), (5, 22, 26, 149)], keep=[(0, 14, 25, 22), (0, 46, 24, 52), (0, 107, 24, 113), (0, 130, 24, 135)], blocks=[
         (0, None, dict(font='brush', size=(12, 13), lead=1.15, gap=0, align='left', ink=1.8), (25, 22, 104, 147))]),
-    'DEMO1:616': dict(view='flipv', find='blue', penalty=0, erase=[(0, 106, 128, 126)], paint='like', blocks=[
-        (0, None, 'px', (2, 104, 126, 127))]),
+    'DEMO1:616': dict(view='flipv', find='blue', penalty=0, erase=[(0, 106, 128, 126)], paint='local', blocks=[
+        (0, None, 'px', (2, 103, 126, 127))]),
     'DEMO1:631': dict(find='field', erase=[(14, 11, 32, 21)], paint='light', blocks=[(0, 0, 'px', (14, 10, 32, 21))]),
     'DEMO1:632': dict(find='field', erase=[(14, 11, 32, 21)], paint='light', blocks=[(0, 0, 'px', (14, 10, 32, 21))]),
     'DEMO1:633': dict(find='field', erase=[(14, 11, 32, 21)], paint='light', blocks=[(0, 0, 'px', (14, 10, 32, 21))]),
     'DEMO1:698': dict(view='transpose', k=0.1, erase=[(42, 85, 94, 96)], blocks=[
         (0, 0, dict(font='print', size=(13, 13), lead=1, gap=0, align='center', weight=900, ink=1.1), (38, 82, 98, 98))]),
-    'DEMO4:2270': dict(find='both', k=0.07, close=9, erase=[(36, 171, 92, 191)], paint='carved', blocks=[
+    'DEMO4:2270': dict(find='both', k=0.07, close=9, area=(39, 168, 88, 193), erase=[(39, 171, 88, 191)], paint='carved', blocks=[
         (0, 0, 'px', (36, 174, 92, 188))]),
     'DEMO4:2395': dict(k=0.12, close=7, grain=True, erase=[(1, 10, 30, 17)], blocks=[(0, 0, 'px', (1, 8, 30, 20))]),
     'DEMO4:2424': dict(k=0.12, close=7, grain=True, tilt=[(101, 44, 25, 9, 20)], hollow=True, erase=[(11, 45, 38, 54), (122, 27, 149, 34), (20, 120, 51, 127), (166, 120, 194, 127),
@@ -84,7 +85,7 @@ LAYOUT = {
         (0, 0, 'px', (11, 43, 38, 56)), (0, 0, 'px', (122, 25, 149, 37)), (0, 0, 'px', (20, 118, 51, 130)), (0, 0, 'px', (166, 118, 194, 130)),
         (0, 0, dict(font='print', size=(12, 12), lead=1, gap=0, align='center', weight=700, ink=1.4), (87, 38, 117, 51), 20),
         (0, 0, dict(font='print', size=(21, 21), lead=1, gap=0, align='center', weight=700, ink=1.1), (198, 85, 254, 109))]),
-    'DEMO4:4252': dict(find='yellow', hollow=True, erase=[(20, 8, 92, 28), (100, 24, 150, 62)], paint=(196, 200, 40), blocks=[
+    'DEMO4:4252': dict(find='yellow', hollow=True, erase=[(20, 8, 92, 28), (100, 24, 150, 62)], paint=(124, 126, 0), blocks=[
         (0, 0, dict(font='brush', size=(24, 24), lead=1, gap=0, align='center', ink=1.3), (24, 4, 88, 32)),
         (1, 1, dict(font='brush', size=(24, 24), lead=1, gap=0, align='center', ink=1.3), (106, 28, 146, 56), -36)]),
     'DEMO4:4300': dict(close=9, smooth=2.5, area=(0, 0, 117, 36), erase=[(3, 15, 117, 36)], blocks=[(0, None, HEAD, (8, 8, 112, 35))]),
@@ -93,8 +94,8 @@ LAYOUT = {
     'DEMO4:4303': dict(close=9, smooth=2.5, erase=[(17, 6, 108, 32)], blocks=[(0, None, HEAD, (17, 6, 108, 34))]),
     'DEMO4:4304': dict(close=9, smooth=2.5, erase=[(6, 10, 116, 29)], blocks=[(0, None, HEAD, (6, 8, 112, 35))]),
     'DEMO4:4305': dict(close=9, smooth=2.5, erase=[(7, 10, 110, 37)], blocks=[(0, None, HEAD, (10, 9, 108, 35))]),
-    'DEMO:521': dict(close=9, erase=[(37, 20, 81, 34), (21, 60, 45, 81)], blocks=[(0, 0, 'px', (36, 22, 84, 34)), (1, 2, 'px', (21, 59, 46, 83))]),
-    'DEMO:191': dict(close=9, erase=[(27, 42, 73, 58), (11, 84, 37, 108)], blocks=[(0, 0, 'px', (25, 45, 73, 57)), (1, 2, 'px', (11, 84, 37, 108))]),
+    'DEMO:521': dict(close=9, erase=[(37, 20, 81, 34), (21, 60, 45, 81)], blocks=[(0, 0, 'px', (33, 22, 81, 34)), (1, 2, 'px', (21, 59, 46, 83))]),
+    'DEMO:191': dict(close=9, k=0.13, erase=[(27, 42, 70, 56), (12, 85, 35, 107)], blocks=[(0, 0, 'px', (22, 45, 70, 57)), (1, 2, 'px', (11, 84, 37, 108))]),
     'DEMO:538': dict(close=13, erase=[(192, 37, 229, 52)], blocks=[
         (0, 0, dict(font='print', size=(15, 15), lead=1, gap=0, align='center', weight=700, ink=1.2), (190, 36, 228, 54))]),
 }
@@ -221,6 +222,9 @@ def render(key, cfg, das, lines, root, cell):
         tone = pal[base].astype(np.float32)
     elif cfg.get('find') == 'field':
         clean = idx.copy()
+        x0, y0, x1, y1 = cfg['erase'][0]        # inside the rim the sign is one flat colour
+        flat = idx[y0 + 3:y1 - 3, x0 + 2:x1 - 2]
+        mask[y0 + 3:y1 - 3, x0 + 2:x1 - 2] |= flat != np.bincount(flat[~mask[y0 + 3:y1 - 3, x0 + 2:x1 - 2]]).argmax()
         ok = np.argwhere(~mask)
         x0, y0, x1, y1 = cfg['erase'][0]
         ok = ok[(ok[:, 0] >= y0) & (ok[:, 0] < y1) & (ok[:, 1] >= x0) & (ok[:, 1] < x1)]
@@ -269,6 +273,15 @@ def render(key, cfg, das, lines, root, cell):
         want = paper * (1 - c) + np.float32(how) * c
     elif how == 'light':  # brighter than the original, which a dense character needs
         want = paper * (1 - c) + np.float32([196, 184, 150]) * c
+    elif how == 'lit':  # bright strokes with a deeper left edge, as in the original
+        old = rgb[core].astype(np.float32)
+        red = old[:, 0]
+        body, edge = (np.median(old[q], 0) for q in (red >= np.percentile(red, 60), red <= np.percentile(red, 35)))
+        left = cov - np.pad(cov, ((0, 0), (1, 0)))[:, :-1] > 0.3
+        want = paper * (1 - c) + np.where(left[..., None], edge, body) * c
+    elif how == 'local':  # the old lettering changes colour along the line
+        keep = core & (rgb.sum(2) >= np.percentile(rgb[core].astype(int).sum(1), 45))
+        want = paper * (1 - c) + page_clean._norm_blur(rgb.astype(np.float32), keep, 9, 9) * c
     elif how == 'like':
         old = rgb[core].astype(np.float32)
         lum = old.sum(1)
