@@ -69,7 +69,7 @@ LAYOUT = {
         (0, None, dict(font='brush', size=(28, 34), lead=0.95, gap=0, align='center', ink=1.4), (3, 4, 186, 104))]),
     'DEMO4:2426': dict(k=0.2, close=9, grain='wood', erase=[(26, 20, 104, 149), (5, 22, 26, 149)], keep=[(0, 14, 25, 22), (0, 46, 24, 52), (0, 107, 24, 113), (0, 130, 24, 135)], blocks=[
         (0, None, dict(font='brush', size=(12, 13), lead=1.15, gap=0, align='left', ink=1.8), (25, 22, 104, 147))]),
-    'DEMO1:616': dict(view='flipv', find='blue', erase=[(0, 106, 128, 126)], paint='like', blocks=[
+    'DEMO1:616': dict(view='flipv', find='blue', penalty=0, erase=[(0, 106, 128, 126)], paint='like', blocks=[
         (0, None, 'px', (2, 104, 126, 127))]),
     'DEMO1:631': dict(find='field', erase=[(14, 11, 32, 21)], paint='light', blocks=[(0, 0, 'px', (14, 10, 32, 21))]),
     'DEMO1:632': dict(find='field', erase=[(14, 11, 32, 21)], paint='light', blocks=[(0, 0, 'px', (14, 10, 32, 21))]),
@@ -224,8 +224,14 @@ def render(key, cfg, das, lines, root, cell):
         ok = np.argwhere(~mask)
         x0, y0, x1, y1 = cfg['erase'][0]
         ok = ok[(ok[:, 0] >= y0) & (ok[:, 0] < y1) & (ok[:, 1] >= x0) & (ok[:, 1] < x1)]
-        for y, x in np.argwhere(mask):
-            clean[y, x] = idx[tuple(ok[((ok - (y, x)) ** 2 @ (1, 3)).argmin()])]
+        field = ok[(ok[:, 1] > x0) & (ok[:, 1] < x1 - 1)]
+        tint = rgb[field[:, 0], field[:, 1]].astype(int)
+        core_rows = (field[:, 0] >= y0 + 3) & (field[:, 0] < y1 - 3) & (field[:, 1] >= x0 + 4) & (field[:, 1] < x1 - 4)
+        field = field[np.abs(tint - np.median(tint[core_rows], 0)).max(1) < 20]
+        for y, x in np.argwhere(mask):      # letters touch the rim: each takes its own colour back
+            src = field if x0 < x < x1 - 1 else ok[ok[:, 1] == x]
+            src = src if len(src) else ok
+            clean[y, x] = idx[tuple(src[((src - (y, x)) ** 2 @ (3, 1)).argmin()])]
         tone = pal[clean].astype(np.float32)
     elif cfg.get('grain'):
         c = rgb.astype(np.float32)  # grey hinges are not wood

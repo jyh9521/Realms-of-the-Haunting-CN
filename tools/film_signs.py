@@ -108,7 +108,11 @@ def lettering(root, text, font, origin, along, up, weight=None, em=160, spacing=
     im = Image.new('L', (int(sum(adv)) + em, 2 * em))
     d, x = ImageDraw.Draw(im), em / 4
     for c, a in zip(text, adv):
-        d.text((x, 1.4 * em), c, fill=255, font=f, anchor='ls')
+        if c == '·' and f.getmask(c).getbbox() is None:     # not in the handwriting font
+            r = em * 0.07
+            d.ellipse((x + a / 2 - r, 1.03 * em - r, x + a / 2 + r, 1.03 * em + r), fill=255)
+        else:
+            d.text((x, 1.4 * em), c, fill=255, font=f, anchor='ls')
         x += a
     o, u, v = (np.float64(p) * SS for p in (origin, along, up))
     m = np.array([[u[0] / em, -v[0] / em, 0], [u[1] / em, -v[1] / em, 0]])
@@ -131,7 +135,7 @@ def dark_strokes(a, area, depth, size=25):
     return np.isin(label, 1 + np.nonzero(stat[1:, 4] >= size)[0])
 
 
-def place(film, k, m, marks, layers, area, level=None, grow=(5, 3), offset=None, gain=(0.0, 1.6), grain=0, paper=False, dark=None):
+def place(film, k, m, marks, layers, area, level=None, grow=(5, 3), offset=None, gain=(0.0, 1.6), grain=0, paper=False, dark=None, clean=None):
     """Take `marks` out of frame k and lay `layers` on; everything is given in the reference frame."""
     _, pal, _ = film.frames[k]
     idx = film.picture(k)
@@ -157,11 +161,20 @@ def place(film, k, m, marks, layers, area, level=None, grow=(5, 3), offset=None,
         hole = old & (warp(dark.astype(np.float32)) > 0.3)
         fill[hole] = np.percentile(rgb[(warp(dark.astype(np.float32)) > 0.9) & ~old], 30, axis=0)
     if paper:       # a narrow strip: use only the strip itself, not the frame around it
-        sure = (surface & (rgb.mean(2) > np.percentile(rgb[surface].mean(1), 40))).astype(np.float32)
-        near = cv2.GaussianBlur(sure, (0, 0), 8)
-        soft = np.dstack([cv2.GaussianBlur(rgb[..., i] * sure, (0, 0), 8) for i in range(3)]) / np.maximum(near, 1e-3)[..., None]
+        sure = surface & (rgb.mean(2) > np.percentile(rgb[surface].mean(1), 40) if clean is None else rgb.min(2) >= clean)
+        if clean is not None:
+            surface = sure
+        sure = sure.astype(np.float32)
+        reach = 8 if clean is None else 24
+        near = cv2.GaussianBlur(sure, (0, 0), reach)
+        soft = np.dstack([cv2.GaussianBlur(rgb[..., i] * sure, (0, 0), reach) for i in range(3)]) / np.maximum(near, 1e-6)[..., None]
         old &= warp(area.astype(np.float32)) > 0.5
         fill = np.where(old[..., None], soft, rgb)
+        if clean is None:       # carry the veins of the paper through, without the holder around it
+            outside = warp(area.astype(np.float32)) <= 0.9
+            veins = np.where((outside & ~old)[..., None], soft, rgb)
+            veins = cv2.inpaint(np.clip(veins, 0, 255).astype(np.uint8), old.astype(np.uint8), 3, cv2.INPAINT_NS)
+            fill = np.where(old[..., None], veins.astype(np.float32), rgb)
     if grain and surface.sum() > 50:    # the fill is smooth: give it the texture of the surface
         fine = rgb - cv2.GaussianBlur(rgb, (0, 0), 2)
         pool = fine[surface & (np.abs(fine).max(2) < grain)]
@@ -173,6 +186,8 @@ def place(film, k, m, marks, layers, area, level=None, grow=(5, 3), offset=None,
     for cov, colour in layers:
         blur = cv2.GaussianBlur(cov, (0, 0), SS * 0.45)
         c = np.clip(warp(blur, SS) * 1.1, 0, 1)
+        if clean is not None:       # the palette has no pale red: a faint edge would turn grey
+            c = np.clip((c - 0.2) / 0.8, 0, 1)
         out = out * (1 - c[..., None]) + np.float32(colour) * g * c[..., None]
         touched |= c > 0.05
     ys, xs, v = quantize(np.clip(out, 0, 255), touched, pal, film.palette, 12)
@@ -317,9 +332,9 @@ def ward(film, text, name, opened, root):
         y = (q[0][1] + q[2][1]) / 2 + size * 0.36
         layer = lettering(root, text, SANS, (x, y), (size, 0), (0, -size), 800)
         if ref == 940:      # this shot is slightly out of focus
-            layer = cv2.GaussianBlur(layer, (0, 0), SS * 1.3)
+            layer = cv2.GaussianBlur(layer, (0, 0), SS * 1.0)
         for k, m in path.items():
-            place(film, k, m, marks, [(layer, RED)], area, None)
+            place(film, k, m, marks, [(layer, RED)], area, None, grain=12, paper=True, clean=225)
         print('ward', ref, min(path), max(path))
     # name on the card in the holder, followed first: the door is one plane
     ref = 446
@@ -346,12 +361,27 @@ def ward(film, text, name, opened, root):
     print('open', min(path), max(path), int(marks.sum()))
     # name on the card in the holder
     ref = 446
-    area = polygon([(66, 240), (200, 228), (345, 217), (345, 239), (200, 250), (66, 258)])
     a = canvas(film, ref)
-    marks = dark_strokes(a, area, 62, 21) & polygon([(116, 225), (306, 210), (306, 250), (116, 262)])
+    v = cv2.GaussianBlur(a.mean(2), (0, 0), 0.6)
+    xs = np.arange(70, 340)
+    mid = 247 - 19 * (xs - 66) / 279
+    # strokes run into the holder: its edges are straight lines through the columns without ink
+    top = [next((y for y in range(int(c), int(c) - 24, -1) if v[y, x] < 70), int(c) - 24) + 1 for x, c in zip(xs, mid)]
+    low = [next((y for y in range(int(c), int(c) + 24) if v[y, x] < 70), int(c) + 24) for x, c in zip(xs, mid)]
+    edge = []
+    for side, outer in ((top, np.less), (low, np.greater)):
+        side, keep = np.float64(side), np.ones(len(xs), bool)
+        for _ in range(12):
+            line = np.polyfit(xs[keep], side[keep], 1)
+            keep = outer(side, np.polyval(line, xs)) | (np.abs(side - np.polyval(line, xs)) < 1.2)
+        edge.append(line)
+    area = polygon([(x, np.polyval(line, x) + d) for line, d, ends in ((edge[0], 0.5, (66, 345)), (edge[1], -1.5, (345, 66))) for x in ends])
+    print('strip', [np.round(np.polyval(line, (66, 345)), 1).tolist() for line in edge])
+    marks = area & (v < 88) & polygon([(116, 215), (330, 200), (330, 260), (116, 270)])
     layer = lettering(root, name, HAND, (128, 254), (31, -2.2), (2, -31))
+    layer = cv2.dilate(layer, np.ones((SS, SS), np.uint8))
     for k, m in tag.items():
-        place(film, k, m, marks, [(layer, (40, 22, 16))], area, None, grow=(5, 3), grain=25, paper=True)
+        place(film, k, m, marks, [(layer, (40, 22, 16))], area, None, grow=(5, 3), paper=True)
     print('name', min(tag), max(tag), int(marks.sum()))
 
 
