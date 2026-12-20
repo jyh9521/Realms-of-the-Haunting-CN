@@ -247,8 +247,15 @@ def render(key, cfg, das, lines, root, cell):
         assert not mask.sum() - mask[a].sum()
         part = np.ascontiguousarray
         tone, clean = rgb.astype(np.float32), idx.copy()
+        src = idx
+        if cfg.get('hollow'):  # the see-through part is not a dark surface
+            solid = idx != 0
+            tone[~solid] = page_clean._norm_blur(tone, solid, 4, 4)[~solid]
+            near = np.unique(idx[solid])
+            src = idx.copy()
+            src[~solid] = near[((tone[~solid][:, None] - pal[near][None].astype(np.float32)) ** 2).sum(2).argmin(1)]
         tone[a] = page_clean.paper_tone(part(tone[a]), part(mask[a]), 0, cfg.get('smooth', 1))
-        clean[a] = page_clean.rebuild(part(idx[a]), pal, part(mask[a]), smooth=cfg.get('smooth', 1),
+        clean[a] = page_clean.rebuild(part(src[a]), pal, part(mask[a]), smooth=cfg.get('smooth', 1),
                                       penalty=cfg.get('penalty', 12000), tone=part(tone[a]))
     if cfg.get('hollow'):  # cut-out sprite: colour 0 is see-through
         mask, core = mask & (idx != 0), core & (idx != 0)
