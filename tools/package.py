@@ -10,7 +10,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FILES = ('ROTH.EXE', 'DBASE100.DAT', 'DBASE400.DAT', 'DBASE300.ADD')
-PAGE_FONTS = ('longcang', 'mashanzheng', 'notoserifsc')
+PAGE_FONTS = ('longcang', 'mashanzheng', 'notoserifsc', 'notosanssc')
 
 BAT = r'''@echo off
 chcp 65001 >nul
@@ -41,6 +41,7 @@ THIRD_PARTY = '''本补丁附带以下第三方软件，均按其原授权再分
    龙藏体 Long Cang：https://github.com/google/fonts/tree/main/ofl/longcang
    马善政楷书 Ma Shan Zheng：https://github.com/google/fonts/tree/main/ofl/mashanzheng
    思源宋体 Noto Serif SC：https://github.com/google/fonts/tree/main/ofl/notoserifsc
+   思源黑体 Noto Sans SC：https://github.com/google/fonts/tree/main/ofl/notosanssc
    授权：SIL Open Font License 1.1，见 font-license\\pages\\
 '''
 
@@ -80,6 +81,10 @@ def main(src, films, textures, dst, label):
     shutil.copytree(os.path.join(films, 'patch'), os.path.join(dst, 'payload', 'gdv'),
                     ignore=shutil.ignore_patterns('*.json'))
     entries = json.load(open(os.path.join(films, 'patch', 'patch.json'), encoding='utf-8'))
+    for e in entries:
+        out = os.path.join(dst, 'payload', 'gdv', e['name'])
+        assert hashlib.sha256(open(out, 'rb').read()).hexdigest() == e['patch_sha256']
+    assert len(entries) == len(os.listdir(os.path.join(dst, 'payload', 'gdv')))
     das = json.load(open(os.path.join(textures, 'das.json'), encoding='utf-8'))
     os.makedirs(os.path.join(dst, 'payload', 'das'))
     for d in das:

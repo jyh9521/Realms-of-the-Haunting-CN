@@ -7,18 +7,18 @@
 | 文档页、地图、剪报（DBASE300） | 49 张 | `pages/pages.json` | `page_render.py`、`page_layout.py` |
 | 物品旋转特写（DBASE300） | 4 段 | `closeups/closeups.json` | `closeups.py` |
 | 关卡贴图（ROTH/M） | 28 处，共 32 张贴图 | `textures/textures.json` | `textures.py` |
-| 章节标题、“囚徒”标题、开场文字（DATA/GDV） | 23 处，共 22 段视频 | `films/films.json` | `film_text.py` |
+| 章节标题、开场文字、演职员名单、道具和门牌（DATA/GDV） | 63 处，共 26 段视频 | `films/films.json` | `film_text.py` 和 `film_*.py` |
 
-保留原文的有三种：认不出的潦草旁注和涂鸦，AGLA、RIP、五芒星字母这类符号或缩写，签名和游戏标志。剪报贴图的正文只有 1 至 2 像素高，是版面纹理，只重画了标题。
+保留原文的有四种：认不出的潦草旁注和涂鸦，AGLA、RIP、五芒星字母这类符号或缩写，签名和游戏标志，真实的人名和公司名。剪报贴图的正文只有 1 至 2 像素高，是版面纹理，只重画了标题。
 
-还没决定或没处理的在清单里标为 `undetermined`，主要是过场视频，见[已知问题](KNOWN_ISSUES.md)。
+还没决定的在清单里标为 `undetermined`，目前只有一个图标，见[已知问题](KNOWN_ISSUES.md)。
 
 ## 查看方式
 
 - 关卡贴图：六个 DAS 文件的静态贴图全部看过，带动画的看首帧
 - 物品特写：134 段看过首帧和中间帧，有文字的 6 段逐帧看
 - 文档页和图标：全部按原尺寸看过
-- 过场视频：`GAUL01`、`EPILOGUE` 看过出现文字的镜头，其余每段抽 8 帧
+- 过场视频：全部从头到尾看过
 
 ## 图像格式
 

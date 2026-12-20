@@ -76,38 +76,58 @@ function Set-PagesTail([byte[]]$tail) {
 
 
 # ---- 过场视频（DATA\GDV） ----
-# 补丁只带每个视频改过的开头，后面的内容取自玩家自己的文件。
-# 备份也只存原版的开头。放在单独的目录里，旧测试版的卸载脚本不会误删
+# 补丁只带每个视频改过的几段，其余内容取自玩家自己的文件。
+# 备份也只存原版的这几段，旁边的 .map 记录每段的位置；测试版 10 及以前的备份没有 .map，是一整段开头。
+# 备份放在单独的目录里，旧测试版的卸载脚本不会误删
 $gdvDir = Join-Path $GameDir 'DATA\GDV'
 $gdvBackup = Join-Path $GameDir 'zh-CN-backup-gdv'
 $gdvTmp = Join-Path $gdvDir 'zh-CN.tmp'
 
-# 把 $head 的前 $headLen 字节（-1 表示全部）和 $tail 从 $tailPos 开始的内容写进 $out，返回 SHA-256。$out 为空时只计算
-function Join-Film([string]$head, [long]$headLen, [string]$tail, [long]$tailPos, [string]$out) {
+# 把 $parts 里每一段（文件, 位置, 长度；长度 -1 表示到文件末尾）依次写进 $out，返回 SHA-256。$out 为空时只计算
+function Join-Film($parts, [string]$out) {
     $sha = [System.Security.Cryptography.SHA256]::Create()
     $o = $null
+    $open = @{}
     if ($out) { $o = [System.IO.File]::Create($out) }
     try {
-        foreach ($part in @(, @($head, [long]0, $headLen)) + @(, @($tail, $tailPos, [long]-1))) {
-            if (-not $part[0]) { continue }
-            $s = [System.IO.File]::Open($part[0], 'Open', 'Read', 'Read')
-            try {
-                [void]$s.Seek($part[1], 'Begin')
-                $left = if ($part[2] -ge 0) { $part[2] } else { $s.Length - $part[1] }
-                $buf = New-Object byte[] 1048576
-                while ($left -gt 0) {
-                    $n = $s.Read($buf, 0, [Math]::Min([long]$buf.Length, $left))
-                    if ($n -le 0) { throw "读取 $($part[0]) 失败" }
-                    [void]$sha.TransformBlock($buf, 0, $n, $null, 0)
-                    if ($o) { $o.Write($buf, 0, $n) }
-                    $left -= $n
-                }
-            } finally { $s.Dispose() }
+        $buf = New-Object byte[] 1048576
+        foreach ($part in $parts) {
+            if (-not $open.ContainsKey($part.File)) { $open[$part.File] = [System.IO.File]::Open($part.File, 'Open', 'Read', 'Read') }
+            $s = $open[$part.File]
+            [void]$s.Seek($part.Pos, 'Begin')
+            $left = if ($part.Len -ge 0) { $part.Len } else { $s.Length - $part.Pos }
+            while ($left -gt 0) {
+                $n = $s.Read($buf, 0, [Math]::Min([long]$buf.Length, $left))
+                if ($n -le 0) { throw "读取 $($part.File) 失败" }
+                [void]$sha.TransformBlock($buf, 0, $n, $null, 0)
+                if ($o) { $o.Write($buf, 0, $n) }
+                $left -= $n
+            }
         }
         [void]$sha.TransformFinalBlock($buf, 0, 0)
         if ($o) { $o.Flush($true) }
-    } finally { if ($o) { $o.Dispose() } }
+    } finally {
+        foreach ($s in $open.Values) { $s.Dispose() }
+        if ($o) { $o.Dispose() }
+    }
     -join ($sha.Hash | ForEach-Object { $_.ToString('x2') })
+}
+
+function New-Part([string]$file, [long]$pos, [long]$len) { [pscustomobject]@{ File = $file; Pos = $pos; Len = $len } }
+
+# $ops 每三个数一组：原版里的位置、原版长度、汉化后长度。把 $base 里的这几段换成 $data 里的内容；$back 表示从汉化版换回原版
+function Get-FilmParts([string]$base, $ops, [string]$data, [bool]$back) {
+    [long]$at = 0; [long]$from = 0; [long]$shift = 0
+    for ($i = 0; $i -lt $ops.Count; $i += 3) {
+        $old = [long]$ops[$i + 1]; $new = [long]$ops[$i + 2]
+        if ($back) { $pos = [long]$ops[$i] + $shift; $out = $new; $in = $old; $shift += $new - $old }
+        else { $pos = [long]$ops[$i]; $out = $old; $in = $new }
+        if ($pos -gt $at) { New-Part $base $at ($pos - $at) }
+        if ($in -gt 0) { New-Part $data $from $in }
+        $from += $in
+        $at = $pos + $out
+    }
+    New-Part $base $at -1
 }
 
 # 检查每个视频：是原版，或者能用备份还原成原版。只读，不改文件
@@ -117,12 +137,20 @@ function Get-FilmPlan($films) {
         $bak = Join-Path $gdvBackup $m.name
         if (-not (Test-Path -LiteralPath $cur)) { throw "找不到 $cur，未做任何修改" }
         try { $curSha = Get-Sha $cur } catch { throw "无法读取 $cur，请先退出游戏，未做任何修改" }
-        $plan = [pscustomobject]@{ Film = $m; Path = $cur; Backup = $bak; Sha = $curSha; Head = [long]$m.head }
+        $plan = [pscustomobject]@{ Film = $m; Path = $cur; Backup = $bak; Sha = $curSha; Ops = $null }
         if ($curSha -ne $m.sha256) {
             if (-not (Test-Path -LiteralPath $bak)) { throw "$cur 不是受支持的原版文件（SHA-256 $curSha），未做任何修改" }
-            $tail = [long]$m.size - (Get-Item -LiteralPath $bak).Length
-            $plan.Head = (Get-Item -LiteralPath $cur).Length - $tail
-            if ($tail -lt 0 -or $plan.Head -lt 0 -or (Join-Film $bak -1 $cur $plan.Head '') -ne $m.sha256) {
+            if (Test-Path -LiteralPath "$bak.map") {
+                $plan.Ops = @([System.IO.File]::ReadAllText("$bak.map").Split(' ') | ForEach-Object { [long]$_ })
+            } else {
+                $len = (Get-Item -LiteralPath $bak).Length
+                $plan.Ops = @([long]0, $len, ((Get-Item -LiteralPath $cur).Length - [long]$m.size + $len))
+            }
+            $sha = ''
+            if (-not ($plan.Ops | Where-Object { $_ -lt 0 })) {
+                try { $sha = Join-Film (Get-FilmParts $cur $plan.Ops $bak $true) '' } catch { $sha = '' }
+            }
+            if ($sha -ne $m.sha256) {
                 throw "$cur 已被改动，用备份也无法还原，未做任何修改。可在 Steam 里验证游戏文件完整性后重试"
             }
         }
@@ -130,9 +158,9 @@ function Get-FilmPlan($films) {
     }
 }
 
-function Set-Film($plan, [string]$head, [long]$headLen, [string]$tail, [long]$tailPos, [string]$want) {
+function Set-Film($plan, $parts, [string]$want) {
     try {
-        if ((Join-Film $head $headLen $tail $tailPos $gdvTmp) -ne $want) { throw "生成的视频校验失败：$($plan.Path)" }
+        if ((Join-Film $parts $gdvTmp) -ne $want) { throw "生成的视频校验失败：$($plan.Path)" }
         $item = Get-Item -LiteralPath $plan.Path
         if ($item.IsReadOnly) { $item.IsReadOnly = $false }
         try { Move-Item -LiteralPath $gdvTmp -Destination $plan.Path -Force }
@@ -142,7 +170,7 @@ function Set-Film($plan, [string]$head, [long]$headLen, [string]$tail, [long]$ta
 
 function Restore-Film($plan) {
     if ($plan.Sha -eq $plan.Film.sha256) { return }
-    Set-Film $plan $plan.Backup -1 $plan.Path $plan.Head $plan.Film.sha256
+    Set-Film $plan @(Get-FilmParts $plan.Path $plan.Ops $plan.Backup $true) $plan.Film.sha256
 }
 
 function Install-Film($plan) {
@@ -154,12 +182,18 @@ function Install-Film($plan) {
         Restore-Film $plan
     }
     New-Item -ItemType Directory -Force -Path $gdvBackup | Out-Null
-    # 先写临时文件再改名，中断时不会留下半截备份
+    # 此时视频是原版，旧备份已经用不到。先写临时文件再改名，中断时不会留下半截备份
     $t = "$($plan.Backup).tmp"
-    [void](Join-Film $plan.Path ([long]$m.head) '' 0 $t)
-    if ((Join-Film $t -1 $plan.Path ([long]$m.head) '') -ne $m.sha256) { throw "备份校验失败：$($plan.Path)" }
+    $map = "$($plan.Backup).map"
+    foreach ($f in $plan.Backup, $map) { if (Test-Path -LiteralPath $f) { Remove-Item -LiteralPath $f -Force } }
+    $cut = @(for ($i = 0; $i -lt $m.ops.Count; $i += 3) { New-Part $plan.Path ([long]$m.ops[$i]) ([long]$m.ops[$i + 1]) })
+    [void](Join-Film $cut $t)
+    # 把备份拼回原处，结果必须还是原版
+    $same = @(for ($i = 0; $i -lt $m.ops.Count; $i += 3) { $m.ops[$i]; $m.ops[$i + 1]; $m.ops[$i + 1] })
+    if ((Join-Film (Get-FilmParts $plan.Path $same $t $false) '') -ne $m.sha256) { throw "备份校验失败：$($plan.Path)" }
+    [System.IO.File]::WriteAllText($map, ($m.ops -join ' '))
     Move-Item -LiteralPath $t -Destination $plan.Backup -Force
-    Set-Film $plan $new -1 $plan.Path ([long]$m.head) $m.new_sha256
+    Set-Film $plan @(Get-FilmParts $plan.Path $m.ops $new $false) $m.new_sha256
 }
 
 
@@ -346,7 +380,7 @@ if ($Uninstall) {
 
 foreach ($m in $manifest.films) {
     $p = Join-Path $payload "gdv\$($m.name)"
-    if ((Get-Sha $p) -ne $m.new_head_sha256) { throw "补丁文件损坏：$p" }
+    if ((Get-Sha $p) -ne $m.patch_sha256) { throw "补丁文件损坏：$p" }
 }
 foreach ($m in $manifest.das) {
     $p = Join-Path $payload "das\$($m.name).bin"

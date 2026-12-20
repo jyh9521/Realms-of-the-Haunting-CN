@@ -59,6 +59,15 @@ class Gdv:
             yield flags, st.pal, bytes(st.buf[W0:W0 + st.sw * st.sh]), st.sw, st.sh
 
 
+def apply(old, ops, data):
+    """Put patch parts (position, old length, new length) into a film, as the installer does."""
+    out, at, p = [], 0, 0
+    for pos, n, m in ops:
+        out += [old[at:pos], data[p:p + m]]
+        at, p = pos + n, p + m
+    return b''.join(out + [old[at:]])
+
+
 class Decoder:
     def __init__(self, w, h, pal):
         self.w, self.h, self.pal = w, h, pal

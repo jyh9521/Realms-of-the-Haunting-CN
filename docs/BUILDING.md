@@ -7,7 +7,7 @@
 - `orig/`：Steam 版的原始 `ROTH.EXE`、`DBASE100.DAT`、`DBASE300.DAT`、`DBASE400.DAT`
 - `orig/M/`：原始 `DEMO.DAS`、`DEMO1.DAS`、`DEMO4.DAS`
 - `third_party/GameHanFont-12px/`：正文字库
-- `third_party/page-fonts/`：`longcang`、`mashanzheng`、`notoserifsc`，各含字体和 `OFL.txt`
+- `third_party/page-fonts/`：`longcang`、`mashanzheng`、`notoserifsc`、`notosanssc`，各含字体和 `OFL.txt`
 - `third_party/dosbox-staging/dosbox-staging-v0.83.1/`：官方发布包解压，缺少时打包会跳过 DOSBox
 
 原始文件和字体的大小、SHA-256 都在 `inputs.json`，下面第一步会核对。视频要读原版，装过补丁的先卸载。
@@ -43,11 +43,11 @@ work/img-venv/Scripts/python tools/film_text.py "<游戏目录>/DATA/GDV" locale
 3. 生成游戏文件并读回核对
 
 ```powershell
-python tools/build.py --orig orig --catalog locales/zh-CN/catalog.json --font third_party/GameHanFont-12px/GameHanFont-12px.bdf --pages work/pages_cn --closeups work/closeups --out work/build10
+python tools/build.py --orig orig --catalog locales/zh-CN/catalog.json --font third_party/GameHanFont-12px/GameHanFont-12px.bdf --pages work/pages_cn --closeups work/closeups --out work/build11
 ```
 
 ```powershell
-python tools/verify.py --orig orig --catalog locales/zh-CN/catalog.json --build work/build10 --pages work/pages_cn --closeups work/closeups
+python tools/verify.py --orig orig --catalog locales/zh-CN/catalog.json --build work/build11 --pages work/pages_cn --closeups work/closeups
 ```
 
 ```powershell
@@ -57,10 +57,10 @@ python tools/film_check.py orig/ROTH.EXE "<游戏目录>/DATA/GDV" work/films
 4. 打包
 
 ```powershell
-python tools/package.py work/build10 work/films work/textures build/ROTH-CN-test10 "测试版 10（译名、按键说明、名词表）"
+python tools/package.py work/build11 work/films work/textures build/ROTH-CN-test11 "测试版 11（过场视频文字、译文校对）"
 ```
 
-改了译文或排版后要重跑对应的绘制步骤，`build.py` 只检查图片是否齐全，不会发现图片过期。文档页和贴图可以在命令末尾加编号只画那几张，预览图里依次是原图、去字底图和中文版。贴图只画一部分时不会更新补丁数据，打包前要完整跑一次。
+改了译文或排版后要重跑对应的绘制步骤，`build.py` 只检查图片是否齐全，不会发现图片过期。文档页和贴图可以在命令末尾加编号只画那几张，预览图里依次是原图、去字底图和中文版。贴图只画一部分时不会更新补丁数据，打包前要完整跑一次。视频可以在末尾加名字只重画那几段，如 `ECREDITS`，补丁数据会一起更新。
 
 ## 改译文
 

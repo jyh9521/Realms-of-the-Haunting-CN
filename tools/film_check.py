@@ -1,12 +1,16 @@
 """Play re-encoded films with the decoder inside ROTH.EXE (emulated).
 
-python tools/film_check.py <ROTH.EXE> <folder with original GDV> <new films> [frames of INTRO]
+python tools/film_check.py <ROTH.EXE> <folder with original GDV> <new films> [most frames per film]
 
-Every frame must match tools/gdv.py; for the originals as a control as well.
+Every frame must match tools/gdv.py, for the originals as a control as well. The
+patch parts are put together the way the installer does it and compared too.
 """
+import hashlib
+import json
 import os
 import struct
 import sys
+from concurrent.futures import ProcessPoolExecutor
 
 sys.path.insert(0, os.path.dirname(__file__))
 import gdv  # noqa: E402
@@ -47,29 +51,35 @@ def play(exe, g, count):
     return None
 
 
+def one(job):
+    exe, path, n = job
+    g = gdv.Gdv(open(path, 'rb').read())
+    return path, play(exe, g, min(n, g.frames))
+
+
 def main():
     exe, src, new = sys.argv[1:4]
-    n = int(sys.argv[4]) if len(sys.argv) > 4 else 400
+    n = int(sys.argv[4]) if len(sys.argv) > 4 else 1 << 30
+    patches = json.load(open(os.path.join(new, 'patch', 'patch.json')))
     bad = 0
-    for name in ['CHPTR%d' % i for i in range(1, 21)] + ['BELEXTRA', 'INTRO']:
-        for folder in (src, new):
-            g = gdv.Gdv(open(os.path.join(folder, name + '.GDV'), 'rb').read())
-            r = play(exe, g, min(n, g.frames))
+    jobs = [(exe, os.path.join(folder, p['name']), n) for p in patches for folder in (new, src)]
+    with ProcessPoolExecutor(min(10, os.cpu_count())) as ex:
+        for path, r in ex.map(one, jobs):
             if r is not None:
                 bad += 1
-                print(name, 'original' if folder == src else 'new', 'differs from frame', r)
-    import hashlib
-    import json
-    for p in json.load(open(os.path.join(new, 'patch', 'patch.json'))):
+                print(path, 'differs from frame', r)
+    for p in patches:
         old = open(os.path.join(src, p['name']), 'rb').read()
-        made = open(os.path.join(new, 'patch', p['name']), 'rb').read() + old[p['head']:]
+        data = open(os.path.join(new, 'patch', p['name']), 'rb').read()
+        ops = [p['ops'][i:i + 3] for i in range(0, len(p['ops']), 3)]
+        made = gdv.apply(old, ops, data)
+        sha = lambda b: hashlib.sha256(b).hexdigest()
         a, b = gdv.Gdv(old), gdv.Gdv(made)
-        if hashlib.sha256(old).hexdigest() != p['sha256'] or hashlib.sha256(made).hexdigest() != p['new_sha256'] \
-                or [x[0] for x in a.packets] != [x[0] for x in b.packets] \
-                or len(a.packets) != len(b.packets) or a.packets[400:] != b.packets[400:]:
+        if sha(old) != p['sha256'] or sha(data) != p['patch_sha256'] or sha(made) != p['new_sha256'] \
+                or [x[0] for x in a.packets] != [x[0] for x in b.packets] or a.tail != b.tail:
             bad += 1
-            print(p['name'], 'patch, sound or untouched frames differ')
-    print('FAIL' if bad else 'PASS')
+            print(p['name'], 'patch or sound differs')
+    print(len(patches), 'films', 'FAIL' if bad else 'PASS')
     return bad
 
 

@@ -154,6 +154,26 @@
    "installed": "DATA/GDV/INTRO.GDV",
    "size": 90371541,
    "sha256": "5af83c8d5ab5acb5539db8bef0c987f5d83b89d3b326d4b82f9e635f65433eb0"
+  },
+  {
+   "installed": "DATA/GDV/GAUL01.GDV",
+   "size": 15846994,
+   "sha256": "c296038683e9cba4d881fc60816de3df05e6a32024a626bec1a5f0f750adb0e6"
+  },
+  {
+   "installed": "DATA/GDV/EPILOGUE.GDV",
+   "size": 16341962,
+   "sha256": "f547af09fa3d0bcd246549ff7324ed5320a68f1cc779b067a61fa4578b67ca41"
+  },
+  {
+   "installed": "DATA/GDV/ECREDITS.GDV",
+   "size": 13625490,
+   "sha256": "b08352547b408485403b78aff508a4b59bb874ec0e9083c07df9375782c8d88a"
+  },
+  {
+   "installed": "DATA/GDV/MOVIE.GDV",
+   "size": 70837180,
+   "sha256": "bd23542d7deb547acad7868eae5bb3ff6a24994f6a0a715768522c490e399dce"
   }
  ],
  "third_party": [
@@ -176,6 +196,11 @@
    "path": "third_party/page-fonts/mashanzheng/MaShanZheng-Regular.ttf",
    "size": 5857936,
    "sha256": "6d2546bb189c732a8ca29af9e22457b152387d158aa459e4ac2ce1e51788b7fb"
+  },
+  {
+   "path": "third_party/page-fonts/notosanssc/NotoSansSC-wght.ttf",
+   "size": 17772300,
+   "sha256": "a3041811a78c361b1de50f953c805e0244951c21c5bd412f7232ef0d899af0da"
   },
   {
    "path": "third_party/page-fonts/notoserifsc/NotoSerifSC-wght.ttf",
