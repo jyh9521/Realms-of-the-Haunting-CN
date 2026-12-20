@@ -2,7 +2,7 @@
  "video": "MOVIE",
  "fps": 12,
  "color": 125,
- "note": "ASR (faster-whisper small.en) + manual translation; review: draft",
+ "note": "ASR (faster-whisper small.en) + manual translation; review: reviewed",
  "cues": [
   {
    "start": 17.3,
@@ -14,7 +14,7 @@
    "start": 21.2,
    "end": 24.03,
    "source": "But without being silly and gory, it's got to be something that had a nice story and you felt it was like you were living in a scary house, for example.",
-   "target": "但不能靠无聊的血腥，得有个好故事"
+   "target": "但不能靠无聊的血腥，得有个好故事，"
   },
   {
    "start": 24.03,
@@ -62,7 +62,7 @@
    "start": 41.44,
    "end": 44.26,
    "source": "They don't feel as though you would just stick doom in there and try and stick some crude logic in there.",
-   "target": "它们不会让人觉得，只是把《毁灭战士》塞进来"
+   "target": "它们不会让人觉得，只是把《毁灭战士》塞进来，"
   },
   {
    "start": 44.26,
@@ -98,7 +98,7 @@
    "start": 56.76,
    "end": 60.83,
    "source": "Production designer, designer of characters, backgrounds, all props, storyboarded, most of...",
-   "target": "我是美术设计，负责设计角色、场景、"
+   "target": "我是美术指导，负责设计角色、场景、"
   },
   {
    "start": 60.83,
@@ -122,7 +122,7 @@
    "start": 70.5,
    "end": 73.71,
    "source": "I think it says a lot about what's to come for the game, the actual promise.",
-   "target": "我觉得它很能说明这款游戏接下来会带来什么"
+   "target": "我觉得它很能说明这款游戏接下来会带来什么，"
   },
   {
    "start": 73.71,
@@ -134,7 +134,7 @@
    "start": 75.4,
    "end": 76.52,
    "source": "And the actual game itself is 3D graphics and the silicon graphics.",
-   "target": "游戏本身是 3D 图形"
+   "target": "游戏本身是 3D 图形，"
   },
   {
    "start": 76.52,
@@ -158,7 +158,7 @@
    "start": 85.96,
    "end": 87.67,
    "source": "I actually construct physically the rooms themselves, build them up using the Wrath Editor.",
-   "target": "房间是我亲手搭出来的"
+   "target": "房间是我亲手搭出来的，"
   },
   {
    "start": 87.67,
@@ -206,7 +206,7 @@
    "start": 112.94,
    "end": 115.51,
    "source": "It's a cross, really. It's a hybrid between you shooting up arcade-style games and your traditional adventure-style games.",
-   "target": "它其实是一种混合体"
+   "target": "它其实是一种混合体，"
   },
   {
    "start": 115.51,
@@ -368,7 +368,7 @@
    "start": 253.81,
    "end": 256.69,
    "source": "We had a special design, feather-dropping stick, which basically was a pole with two holes in it,",
-   "target": "我们专门设计了一根掉羽毛的棍子"
+   "target": "我们专门设计了一根掉羽毛的棍子，"
   },
   {
    "start": 256.69,

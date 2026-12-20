@@ -435,6 +435,281 @@
    "data": "films.json"
   },
   {
+   "id": "GDV:INTRO/copyright",
+   "resource": "DATA/GDV/INTRO.GDV",
+   "scope": "included",
+   "data": "films.json"
+  },
+  {
+   "id": "GDV:INTRO/belial",
+   "resource": "DATA/GDV/INTRO.GDV",
+   "scope": "included",
+   "data": "films.json"
+  },
+  {
+   "id": "GDV:INTRO/artists",
+   "resource": "DATA/GDV/INTRO.GDV",
+   "scope": "included",
+   "data": "films.json"
+  },
+  {
+   "id": "GDV:INTRO/sound",
+   "resource": "DATA/GDV/INTRO.GDV",
+   "scope": "included",
+   "data": "films.json"
+  },
+  {
+   "id": "GDV:INTRO/music",
+   "resource": "DATA/GDV/INTRO.GDV",
+   "scope": "included",
+   "data": "films.json"
+  },
+  {
+   "id": "GDV:INTRO/visual",
+   "resource": "DATA/GDV/INTRO.GDV",
+   "scope": "included",
+   "data": "films.json"
+  },
+  {
+   "id": "GDV:INTRO/codesign",
+   "resource": "DATA/GDV/INTRO.GDV",
+   "scope": "included",
+   "data": "films.json"
+  },
+  {
+   "id": "GDV:INTRO/fx",
+   "resource": "DATA/GDV/INTRO.GDV",
+   "scope": "included",
+   "data": "films.json"
+  },
+  {
+   "id": "GDV:INTRO/assistant",
+   "resource": "DATA/GDV/INTRO.GDV",
+   "scope": "included",
+   "data": "films.json"
+  },
+  {
+   "id": "GDV:INTRO/software",
+   "resource": "DATA/GDV/INTRO.GDV",
+   "scope": "included",
+   "data": "films.json"
+  },
+  {
+   "id": "GDV:INTRO/creative",
+   "resource": "DATA/GDV/INTRO.GDV",
+   "scope": "included",
+   "data": "films.json"
+  },
+  {
+   "id": "GDV:INTRO/director",
+   "resource": "DATA/GDV/INTRO.GDV",
+   "scope": "included",
+   "data": "films.json"
+  },
+  {
+   "id": "GDV:INTRO/writer",
+   "resource": "DATA/GDV/INTRO.GDV",
+   "scope": "included",
+   "data": "films.json"
+  },
+  {
+   "id": "GDV:INTRO/programmer",
+   "resource": "DATA/GDV/INTRO.GDV",
+   "scope": "included",
+   "data": "films.json"
+  },
+  {
+   "id": "GDV:INTRO/no-smoking",
+   "resource": "DATA/GDV/INTRO.GDV",
+   "scope": "included",
+   "data": "films.json"
+  },
+  {
+   "id": "GDV:INTRO/fare",
+   "resource": "DATA/GDV/INTRO.GDV",
+   "scope": "included",
+   "data": "films.json"
+  },
+  {
+   "id": "GDV:MOVIE/presents",
+   "resource": "DATA/GDV/MOVIE.GDV",
+   "scope": "included",
+   "data": "films.json"
+  },
+  {
+   "id": "GDV:MOVIE/subtitle",
+   "resource": "DATA/GDV/MOVIE.GDV",
+   "scope": "included",
+   "data": "films.json"
+  },
+  {
+   "id": "GDV:MOVIE/programmer",
+   "resource": "DATA/GDV/MOVIE.GDV",
+   "scope": "included",
+   "data": "films.json"
+  },
+  {
+   "id": "GDV:MOVIE/production-designer",
+   "resource": "DATA/GDV/MOVIE.GDV",
+   "scope": "included",
+   "data": "films.json"
+  },
+  {
+   "id": "GDV:MOVIE/artist",
+   "resource": "DATA/GDV/MOVIE.GDV",
+   "scope": "included",
+   "data": "films.json"
+  },
+  {
+   "id": "GDV:MOVIE/producer",
+   "resource": "DATA/GDV/MOVIE.GDV",
+   "scope": "included",
+   "data": "films.json"
+  },
+  {
+   "id": "GDV:MOVIE/sound-designer",
+   "resource": "DATA/GDV/MOVIE.GDV",
+   "scope": "included",
+   "data": "films.json"
+  },
+  {
+   "id": "GDV:MOVIE/production-manager",
+   "resource": "DATA/GDV/MOVIE.GDV",
+   "scope": "included",
+   "data": "films.json"
+  },
+  {
+   "id": "GDV:MOVIE/adam",
+   "resource": "DATA/GDV/MOVIE.GDV",
+   "scope": "included",
+   "data": "films.json"
+  },
+  {
+   "id": "GDV:MOVIE/props",
+   "resource": "DATA/GDV/MOVIE.GDV",
+   "scope": "included",
+   "data": "films.json"
+  },
+  {
+   "id": "GDV:MOVIE/director",
+   "resource": "DATA/GDV/MOVIE.GDV",
+   "scope": "included",
+   "data": "films.json"
+  },
+  {
+   "id": "GDV:MOVIE/effects",
+   "resource": "DATA/GDV/MOVIE.GDV",
+   "scope": "included",
+   "data": "films.json"
+  },
+  {
+   "id": "GDV:MOVIE/producer-bls",
+   "resource": "DATA/GDV/MOVIE.GDV",
+   "scope": "included",
+   "data": "films.json"
+  },
+  {
+   "id": "GDV:MOVIE/association",
+   "resource": "DATA/GDV/MOVIE.GDV",
+   "scope": "included",
+   "data": "films.json"
+  },
+  {
+   "id": "GDV:GAUL01/card",
+   "resource": "DATA/GDV/GAUL01.GDV",
+   "scope": "included",
+   "data": "films.json"
+  },
+  {
+   "id": "GDV:EPILOGUE/ward",
+   "resource": "DATA/GDV/EPILOGUE.GDV",
+   "scope": "included",
+   "data": "films.json"
+  },
+  {
+   "id": "GDV:EPILOGUE/open",
+   "resource": "DATA/GDV/EPILOGUE.GDV",
+   "scope": "included",
+   "data": "films.json"
+  },
+  {
+   "id": "GDV:EPILOGUE/name",
+   "resource": "DATA/GDV/EPILOGUE.GDV",
+   "scope": "included",
+   "data": "films.json"
+  },
+  {
+   "id": "GDV:ECREDITS/cast",
+   "resource": "DATA/GDV/ECREDITS.GDV",
+   "scope": "included",
+   "data": "films.json"
+  },
+  {
+   "id": "GDV:ECREDITS/crew",
+   "resource": "DATA/GDV/ECREDITS.GDV",
+   "scope": "excluded",
+   "text": "Keith Dando 等六个人名",
+   "reason": "只有人名，没有职务，按约定保留"
+  },
+  {
+   "id": "GDV:ECREDITS/voice",
+   "resource": "DATA/GDV/ECREDITS.GDV",
+   "scope": "included",
+   "data": "films.json"
+  },
+  {
+   "id": "GDV:ECREDITS/gremlin",
+   "resource": "DATA/GDV/ECREDITS.GDV",
+   "scope": "included",
+   "data": "films.json"
+  },
+  {
+   "id": "GDV:ECREDITS/bright-light",
+   "resource": "DATA/GDV/ECREDITS.GDV",
+   "scope": "included",
+   "data": "films.json"
+  },
+  {
+   "id": "GDV:ECREDITS/thanks",
+   "resource": "DATA/GDV/ECREDITS.GDV",
+   "scope": "included",
+   "data": "films.json"
+  },
+  {
+   "id": "GDV:ECREDITS/copyright",
+   "resource": "DATA/GDV/ECREDITS.GDV",
+   "scope": "included",
+   "data": "films.json"
+  },
+  {
+   "id": "GDV:INTRO/parcel",
+   "resource": "DATA/GDV/INTRO.GDV",
+   "scope": "excluded",
+   "text": "包裹上的地址（约 3392 至 3416 帧）",
+   "reason": "被手挡住一部分，字迹认不出"
+  },
+  {
+   "id": "GDV:MOVIE/posters",
+   "resource": "DATA/GDV/MOVIE.GDV",
+   "scope": "excluded",
+   "text": "花絮采访背景里的海报和道具",
+   "reason": "实拍背景，不是给玩家读的文字"
+  },
+  {
+   "id": "GDV:FULLKEEP/card",
+   "resource": "DATA/GDV/FULLKEEP.GDV",
+   "scope": "excluded",
+   "text": "扑克牌上印的牌子（约 740 帧）",
+   "reason": "字极小，认不出内容"
+  },
+  {
+   "id": "GDV:other",
+   "resource": "DATA/GDV/",
+   "scope": "excluded",
+   "text": "其余过场视频",
+   "reason": "每 36 帧抽一帧看过，没有能看清的英文"
+  },
+  {
    "id": "DAS:DEMO4:2646",
    "resource": "ROTH/M/DEMO4.DAS",
    "scope": "included",
@@ -882,48 +1157,6 @@
    "scope": "excluded",
    "text": "带动画的贴图",
    "reason": "逐个看过首帧，没有可读文字"
-  },
-  {
-   "id": "GDV:GAUL01/card",
-   "resource": "DATA/GDV/GAUL01.GDV",
-   "scope": "undetermined",
-   "text": "Adam. Now it begins.（约 772 至 835 帧）",
-   "reason": "能看清，计划下一版重画。现在有中文字幕"
-  },
-  {
-   "id": "GDV:EPILOGUE/ward",
-   "resource": "DATA/GDV/EPILOGUE.GDV",
-   "scope": "undetermined",
-   "text": "WARD 5G，OPEN（约 325 至 420 帧、877 至 945 帧）",
-   "reason": "能看清，计划下一版重画"
-  },
-  {
-   "id": "GDV:ECREDITS",
-   "resource": "DATA/GDV/ECREDITS.GDV",
-   "scope": "undetermined",
-   "text": "片尾名单的职务和鸣谢",
-   "reason": "能看清，计划下一版重画职务，人名保留"
-  },
-  {
-   "id": "GDV:INTRO/credits",
-   "resource": "DATA/GDV/INTRO.GDV",
-   "scope": "undetermined",
-   "text": "片头叠印的人名、职务和版权行",
-   "reason": "能看清，计划下一版判断"
-  },
-  {
-   "id": "GDV:MOVIE/captions",
-   "resource": "DATA/GDV/MOVIE.GDV",
-   "scope": "undetermined",
-   "text": "幕后花絮的人名和职务",
-   "reason": "能看清，计划下一版判断"
-  },
-  {
-   "id": "GDV:other",
-   "resource": "DATA/GDV/",
-   "scope": "undetermined",
-   "text": "其余过场视频",
-   "reason": "每段只抽查 8 帧，没有逐帧看"
   },
   {
    "id": "ICONS:90",
