@@ -1,0 +1,186 @@
+{
+ "game": "Realms of the Haunting，Steam 版",
+ "files": [
+  {
+   "path": "orig/ROTH.EXE",
+   "installed": "ROTH/ROTH.EXE",
+   "size": 470447,
+   "sha256": "5b0b4dd594ec6e60ceef8acdbc546eb6fd848dea9f76b6dc0a9ffe34e2ffdbef"
+  },
+  {
+   "path": "orig/DBASE100.DAT",
+   "installed": "ROTH/DBASE100.DAT",
+   "size": 42124,
+   "sha256": "e685f38317fef45080697c6bd164556405e1b28b417f0af20283ba98b806b1bf"
+  },
+  {
+   "path": "orig/DBASE300.DAT",
+   "installed": "DATA/DBASE300.DAT",
+   "size": 22012910,
+   "sha256": "2c38779ff00a8b3e60aad841d6b30120b9d7bd1f5f90444cb43b9b044edfdbd2"
+  },
+  {
+   "path": "orig/DBASE400.DAT",
+   "installed": "ROTH/DBASE400.DAT",
+   "size": 176132,
+   "sha256": "8a3af7ec8ee6817ccd48d58f110880e27ec9bd6e9c68b8231cdafa8339f04027"
+  },
+  {
+   "path": "orig/M/DEMO.DAS",
+   "installed": "ROTH/M/DEMO.DAS",
+   "size": 15821238,
+   "sha256": "5a8d6099b41be56a90eb937c6b9c0827c27bcac2b8cb9cace50e439653f0d5cf"
+  },
+  {
+   "path": "orig/M/DEMO1.DAS",
+   "installed": "ROTH/M/DEMO1.DAS",
+   "size": 17449076,
+   "sha256": "35fc20425b2c27b05e8f8668a59e9eb9afdc3f5ec221d249c71bf8058e917594"
+  },
+  {
+   "path": "orig/M/DEMO4.DAS",
+   "installed": "ROTH/M/DEMO4.DAS",
+   "size": 13033962,
+   "sha256": "ba63070dc9678ed36f4734ec181707aa2bf76364e5e89367b884b190fd2366bb"
+  }
+ ],
+ "films": [
+  {
+   "installed": "DATA/GDV/CHPTR1.GDV",
+   "size": 499185,
+   "sha256": "e934c97b61a80806159c999718631c2d9684518288f96dac078a090451f84f6b"
+  },
+  {
+   "installed": "DATA/GDV/CHPTR2.GDV",
+   "size": 553859,
+   "sha256": "85ff93d78426f579db54c127a5891ad40b1f0b0bc6a7a3e9ca5b56d1aa130637"
+  },
+  {
+   "installed": "DATA/GDV/CHPTR3.GDV",
+   "size": 550020,
+   "sha256": "90e4119f7fc99b00069dfba858adc07aa18e2a124020d15bd3479cf605f1df8a"
+  },
+  {
+   "installed": "DATA/GDV/CHPTR4.GDV",
+   "size": 572722,
+   "sha256": "2c9f7bdb6a6ece2a4e802004927d2888c5b189777c19b20b53b47adabf42d8ca"
+  },
+  {
+   "installed": "DATA/GDV/CHPTR5.GDV",
+   "size": 530308,
+   "sha256": "1cf94d5fa60238337ad2a40e0eb6c936370a2edd466d97ae339b126688abee26"
+  },
+  {
+   "installed": "DATA/GDV/CHPTR6.GDV",
+   "size": 548739,
+   "sha256": "8a1389629c40028ea4aed946becd17a0c3adc397a34011c6544d2a6c0c0849cf"
+  },
+  {
+   "installed": "DATA/GDV/CHPTR7.GDV",
+   "size": 570907,
+   "sha256": "7dd93686530aef616b0312ad69683942c72f22b061dddafebb5f6da95ecacf42"
+  },
+  {
+   "installed": "DATA/GDV/CHPTR8.GDV",
+   "size": 607897,
+   "sha256": "af64fbaad7e455e9e4df5934d7e105f92f63dc852d16d62477f1ae850e9a7382"
+  },
+  {
+   "installed": "DATA/GDV/CHPTR9.GDV",
+   "size": 589381,
+   "sha256": "d8b5bd69abfbcba9e38b2bf16cc47618e6dda9562d698a530ad6dc20294ef8d8"
+  },
+  {
+   "installed": "DATA/GDV/CHPTR10.GDV",
+   "size": 544111,
+   "sha256": "c17f0863b666df5280895dfe79dd753722435ad778b6dff38ef5ce4b3099a36d"
+  },
+  {
+   "installed": "DATA/GDV/CHPTR11.GDV",
+   "size": 549490,
+   "sha256": "36665fa250afc5e01ec1986d2040677c362cc82eb176f947cfe5c327cfb5acd3"
+  },
+  {
+   "installed": "DATA/GDV/CHPTR12.GDV",
+   "size": 558384,
+   "sha256": "8a4c08b8f84676e876bc96a4b67981bf8f53a56cd50f042f7f70893e29d5aa9d"
+  },
+  {
+   "installed": "DATA/GDV/CHPTR13.GDV",
+   "size": 602557,
+   "sha256": "3e445a5c3015033ae1370daab285374e3b28a14822f2c48896c86649eaf99538"
+  },
+  {
+   "installed": "DATA/GDV/CHPTR14.GDV",
+   "size": 581115,
+   "sha256": "6613c653d8f0a43bf42f1d186df9d43fbbacb2caf4b519c3d13d319dc366a29d"
+  },
+  {
+   "installed": "DATA/GDV/CHPTR15.GDV",
+   "size": 581262,
+   "sha256": "77a43f02042fe3037f67c0fc15eeecb07bc53e6f59e21d7e4f59d293b334cb0b"
+  },
+  {
+   "installed": "DATA/GDV/CHPTR16.GDV",
+   "size": 548737,
+   "sha256": "df62f9d0f91a9096d8fb88d7e8e007e31034b562a3adbb4145f7ba0cd1ff4626"
+  },
+  {
+   "installed": "DATA/GDV/CHPTR17.GDV",
+   "size": 581108,
+   "sha256": "64e2e26a104164f59c80b3f1a524fb391eca74954e75dda4b7fc2f5458b9dab1"
+  },
+  {
+   "installed": "DATA/GDV/CHPTR18.GDV",
+   "size": 569028,
+   "sha256": "10637141c52fc89d12be6cf7abe23aecb1242007b4e171b3a894a9d36ab28001"
+  },
+  {
+   "installed": "DATA/GDV/CHPTR19.GDV",
+   "size": 578513,
+   "sha256": "e63e4757a509b582fa86af4a4fce1fc6709347ba751d02a85a7dadaf4f166fb6"
+  },
+  {
+   "installed": "DATA/GDV/CHPTR20.GDV",
+   "size": 621106,
+   "sha256": "fc97bf9587191441665f622e352cce4d62834e991a8f3fa3d0f041235220f7e8"
+  },
+  {
+   "installed": "DATA/GDV/BELEXTRA.GDV",
+   "size": 464608,
+   "sha256": "152eb5695453bdbced87b74834622d337b2fd6d0191347df0b2232e509cae6e2"
+  },
+  {
+   "installed": "DATA/GDV/INTRO.GDV",
+   "size": 90371541,
+   "sha256": "5af83c8d5ab5acb5539db8bef0c987f5d83b89d3b326d4b82f9e635f65433eb0"
+  }
+ ],
+ "third_party": [
+  {
+   "path": "third_party/GameHanFont-12px/GameHanFont-12px.bdf",
+   "size": 1120608,
+   "sha256": "abbefdaee552538dca0eb33701115b7ff4f6893138dde0806a7855110e080a9f"
+  },
+  {
+   "path": "third_party/dl/dosbox-staging-windows-x64-v0.83.1.zip",
+   "size": 37668364,
+   "sha256": "22026101687c74f6d7b5443a114a3236f419d3651b20d09aec973031e8a1aec0"
+  },
+  {
+   "path": "third_party/page-fonts/longcang/LongCang-Regular.ttf",
+   "size": 5162508,
+   "sha256": "e5bf2c3f24ef2327c6f136d8f73e2f9dfdf44896fdbeb35a9515f44777bb91bc"
+  },
+  {
+   "path": "third_party/page-fonts/mashanzheng/MaShanZheng-Regular.ttf",
+   "size": 5857936,
+   "sha256": "6d2546bb189c732a8ca29af9e22457b152387d158aa459e4ac2ce1e51788b7fb"
+  },
+  {
+   "path": "third_party/page-fonts/notoserifsc/NotoSerifSC-wght.ttf",
+   "size": 25125512,
+   "sha256": "050080d9255a86808f2945bffac582b31ef32bc36411ce29563b4961670c66f9"
+  }
+ ]
+}

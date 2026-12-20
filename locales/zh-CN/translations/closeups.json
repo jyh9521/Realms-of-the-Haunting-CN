@@ -1,0 +1,93 @@
+{
+ "schema_version": 1,
+ "locale": "zh-CN",
+ "source_revision": "DBASE300.DAT sha256 2c38779ff00a8b3e",
+ "closeups": [
+  {
+   "id": "D300V:000000C",
+   "resource": "DBASE300.DAT@0xC",
+   "context": "黑桃 A 特写，牌面手写字",
+   "text_role": "other",
+   "source_sha256": "bf3fd033d4cb87f1e09f37ed597226b4b4d1b120a95915dafb304eb68dcf1870",
+   "target": "亚当，开始了",
+   "disposition": "translated",
+   "review": "draft",
+   "review_source_sha256": null,
+   "reason": "",
+   "scope": "included",
+   "image_sha256": "9802180d80312c1db9e976cbcca55f08be32c837b62d65343e08f812f8f60cf2"
+  },
+  {
+   "id": "D300V:00843C4",
+   "resource": "DBASE300.DAT@0x843C4",
+   "context": "旧书特写，封面书名",
+   "text_role": "other",
+   "source_sha256": "29a05e8dfe367b72c8d92e3443ea349c8ee4c4f23ef285b94bd0e1e73339792c",
+   "target": "悲伤剖析",
+   "disposition": "translated",
+   "review": "draft",
+   "review_source_sha256": null,
+   "reason": "",
+   "scope": "included",
+   "note": "GRIEF 只有约 12 像素宽，读法不完全确定；作者名看不清，保留原样",
+   "image_sha256": "1dbe980c06a52b10efe3a3e72f14c3af4d56184bf51f27ff94f5fae4ca6adb79"
+  },
+  {
+   "id": "D300V:009E16C",
+   "resource": "DBASE300.DAT@0x9E16C",
+   "context": "旧书特写，封面书名",
+   "text_role": "other",
+   "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "target": null,
+   "disposition": "keep_source",
+   "review": "draft",
+   "review_source_sha256": null,
+   "reason": "书名高 5 像素，放大和逐帧对照后仍认不出字母",
+   "scope": "excluded",
+   "image_sha256": "5c60efef1eb1c455456cc884fa1279dc47d60303f44657ad8f1c9676ca8fad04"
+  },
+  {
+   "id": "D300V:00A8544",
+   "resource": "DBASE300.DAT@0xA8544",
+   "context": "旧书特写，封面书名",
+   "text_role": "other",
+   "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "target": null,
+   "disposition": "keep_source",
+   "review": "draft",
+   "review_source_sha256": null,
+   "reason": "书名与皮纹混在一起，放大和逐帧对照后仍认不出完整单词",
+   "scope": "excluded",
+   "image_sha256": "164714bc1bb700db44f3b628005680e1d4cd7dcafd33ddd8ed82502b477c57d3"
+  },
+  {
+   "id": "D300V:00B8404",
+   "resource": "DBASE300.DAT@0xB8404",
+   "context": "旧书特写，封面和书脊",
+   "text_role": "other",
+   "source_sha256": "e5599c68b6a4d68ac3085319f93cb0e17a7adf714985229bd7903cce6a0808f3",
+   "target": "陷坑与钟摆\n埃德加·爱伦·坡",
+   "disposition": "translated",
+   "review": "draft",
+   "review_source_sha256": null,
+   "reason": "",
+   "scope": "included",
+   "image_sha256": "70962308a2d6c7d4cfc1f13d3ba398feac5c96d92e276a67a348ebd55f24d83d"
+  },
+  {
+   "id": "D300V:0F73CD4",
+   "resource": "DBASE300.DAT@0xF73CD4",
+   "context": "剪报特写，标题和副标题",
+   "text_role": "other",
+   "source_sha256": "2f8ac618eb249c1ddd9fd9b2e1f33bd642445dc491b001e051f28ba57aec5dd1",
+   "target": "麦田怪圈难倒专家\n灵异专家赴康沃尔调查",
+   "disposition": "translated",
+   "review": "draft",
+   "review_source_sha256": null,
+   "reason": "",
+   "scope": "included",
+   "note": "正文高 3 像素，作为版面纹理保留",
+   "image_sha256": "022e293d16d61d83a5af14e120ac1fe9443aeb54bdec78d2da28f34ad8da558c"
+  }
+ ]
+}

@@ -1,0 +1,524 @@
+{
+ "video": "MOVIE",
+ "fps": 12,
+ "color": 125,
+ "note": "ASR (faster-whisper small.en) + manual translation; review: draft",
+ "cues": [
+  {
+   "start": 17.3,
+   "end": 20.88,
+   "source": "We tried to produce a horror film, design a game that could scare people.",
+   "target": "我们想做的是一部恐怖片，一款能把人吓到的游戏。"
+  },
+  {
+   "start": 21.2,
+   "end": 24.03,
+   "source": "But without being silly and gory, it's got to be something that had a nice story and you felt it was like you were living in a scary house, for example.",
+   "target": "但不能靠无聊的血腥，得有个好故事"
+  },
+  {
+   "start": 24.03,
+   "end": 27.04,
+   "source": "But without being silly and gory, it's got to be something that had a nice story and you felt it was like you were living in a scary house, for example.",
+   "target": "让你觉得自己就像住在一栋鬼屋里。"
+  },
+  {
+   "start": 28.82,
+   "end": 31.26,
+   "source": "We pushed it one step further, it's never been pushed before.",
+   "target": "我们又往前推进了一步，这是以前从没人做到过的。"
+  },
+  {
+   "start": 31.92,
+   "end": 34.06,
+   "source": "And I'm very pleased the way it's come out in that sense.",
+   "target": "从这个意义上说，我对最后的效果非常满意。"
+  },
+  {
+   "start": 34.4,
+   "end": 36.56,
+   "source": "There's not a lot out there that's competing with it.",
+   "target": "市面上能和它竞争的作品并不多。"
+  },
+  {
+   "start": 36.78,
+   "end": 37.98,
+   "source": "There are very simple shoot-mups.",
+   "target": "有些只是很简单的射击游戏。"
+  },
+  {
+   "start": 38.28,
+   "end": 40.1,
+   "source": "We've got that plus lots more in there.",
+   "target": "这些我们都有，而且还有更多内容。"
+  },
+  {
+   "start": 40.5,
+   "end": 41.3,
+   "source": "We've tied them well.",
+   "target": "我们把它们结合得很好。"
+  },
+  {
+   "start": 41.44,
+   "end": 44.26,
+   "source": "They don't feel as though you would just stick doom in there and try and stick some crude logic in there.",
+   "target": "它们不会让人觉得，只是把《毁灭战士》塞进来"
+  },
+  {
+   "start": 44.26,
+   "end": 45.74,
+   "source": "They don't feel as though you would just stick doom in there and try and stick some crude logic in there.",
+   "target": "再硬加点粗糙的逻辑。"
+  },
+  {
+   "start": 45.74,
+   "end": 48.26,
+   "source": "It's really good logic and it works well and fits well with the game.",
+   "target": "逻辑设计得非常好，运作顺畅，和游戏融为一体。"
+  },
+  {
+   "start": 48.8,
+   "end": 49.7,
+   "source": "And so you can't see the drawings.",
+   "target": "所以你看不到那些设计图。"
+  },
+  {
+   "start": 50.3,
+   "end": 53.42,
+   "source": "And if you feel happy when you play it, you think, I've done something for a change.",
+   "target": "玩的时候你会很满足，会觉得：这回我总算做成了点什么。"
+  },
+  {
+   "start": 53.52,
+   "end": 55.6,
+   "source": "Rather than just killing monsters, I've actually done something.",
+   "target": "不只是杀怪物，而是真正做成了一件事。"
+  },
+  {
+   "start": 56.76,
+   "end": 60.83,
+   "source": "Production designer, designer of characters, backgrounds, all props, storyboarded, most of...",
+   "target": "我是美术设计，负责设计角色、场景、"
+  },
+  {
+   "start": 60.83,
+   "end": 64.9,
+   "source": "Production designer, designer of characters, backgrounds, all props, storyboarded, most of...",
+   "target": "所有道具，大部分分镜也是我画的……"
+  },
+  {
+   "start": 64.9,
+   "end": 68.2,
+   "source": "that was the whole thing, as in script-wise for live-action sequences.",
+   "target": "真人拍摄部分的整体脚本也是这样。"
+  },
+  {
+   "start": 69.36,
+   "end": 70.04,
+   "source": "Storyboarded the intro.",
+   "target": "开场动画的分镜是我画的。"
+  },
+  {
+   "start": 70.5,
+   "end": 73.71,
+   "source": "I think it says a lot about what's to come for the game, the actual promise.",
+   "target": "我觉得它很能说明这款游戏接下来会带来什么"
+  },
+  {
+   "start": 73.71,
+   "end": 75.0,
+   "source": "I think it says a lot about what's to come for the game, the actual promise.",
+   "target": "它真正的潜力。"
+  },
+  {
+   "start": 75.4,
+   "end": 76.52,
+   "source": "And the actual game itself is 3D graphics and the silicon graphics.",
+   "target": "游戏本身是 3D 图形"
+  },
+  {
+   "start": 76.52,
+   "end": 79.18,
+   "source": "And the actual game itself is 3D graphics and the silicon graphics.",
+   "target": "还用了 Silicon Graphics 工作站。"
+  },
+  {
+   "start": 79.52,
+   "end": 80.54,
+   "source": "Very impressive indeed.",
+   "target": "效果非常惊人。"
+  },
+  {
+   "start": 81.72,
+   "end": 85.16,
+   "source": "They've kept very true, God bless them, to my design.",
+   "target": "感谢上帝，他们非常忠实地还原了我的设计。"
+  },
+  {
+   "start": 85.96,
+   "end": 87.67,
+   "source": "I actually construct physically the rooms themselves, build them up using the Wrath Editor.",
+   "target": "房间是我亲手搭出来的"
+  },
+  {
+   "start": 87.67,
+   "end": 90.76,
+   "source": "I actually construct physically the rooms themselves, build them up using the Wrath Editor.",
+   "target": "用 ROTH 编辑器一点点建起来。"
+  },
+  {
+   "start": 91.46,
+   "end": 94.51,
+   "source": "And then after that, put the actual textures on the wall, develop them in D-Pain and 3DS and Photoshop.",
+   "target": "然后给墙面贴上材质，材质是用 DPaint、"
+  },
+  {
+   "start": 94.51,
+   "end": 97.14,
+   "source": "And then after that, put the actual textures on the wall, develop them in D-Pain and 3DS and Photoshop.",
+   "target": "3DS 和 Photoshop 做的。"
+  },
+  {
+   "start": 97.94,
+   "end": 99.38,
+   "source": "They just build the entire environment.",
+   "target": "他们就这样搭出了整个环境。"
+  },
+  {
+   "start": 100.8,
+   "end": 103.06,
+   "source": "It's a really sort of interesting feature of the game that you can go from such extremes of one location to the other.",
+   "target": "游戏有个很有意思的特点："
+  },
+  {
+   "start": 103.06,
+   "end": 107.38,
+   "source": "It's a really sort of interesting feature of the game that you can go from such extremes of one location to the other.",
+   "target": "你能从一个极端的场景走到另一个截然不同的场景。"
+  },
+  {
+   "start": 108.06,
+   "end": 112.1,
+   "source": "Realms of the Wanting is played in the first-person narrative, first-person perspective.",
+   "target": "《幽冥领域》采用第一人称叙事、第一人称视角。"
+  },
+  {
+   "start": 112.94,
+   "end": 115.51,
+   "source": "It's a cross, really. It's a hybrid between you shooting up arcade-style games and your traditional adventure-style games.",
+   "target": "它其实是一种混合体"
+  },
+  {
+   "start": 115.51,
+   "end": 121.22,
+   "source": "It's a cross, really. It's a hybrid between you shooting up arcade-style games and your traditional adventure-style games.",
+   "target": "介于街机式射击游戏和传统冒险游戏之间。"
+  },
+  {
+   "start": 121.58,
+   "end": 123.34,
+   "source": "It's a point-and-click as well.",
+   "target": "同时它也是点击式的。"
+  },
+  {
+   "start": 124.24,
+   "end": 126.56,
+   "source": "Call it 45. Semi-automatic handgun.",
+   "target": "柯尔特 .45 半自动手枪。"
+  },
+  {
+   "start": 127.76,
+   "end": 129.72,
+   "source": "It's a huge game. Massive.",
+   "target": "这是个巨大的游戏，非常庞大。"
+  },
+  {
+   "start": 131.32,
+   "end": 135.16,
+   "source": "Sound-wise, it's a very rich project indeed.",
+   "target": "在音效方面，这个项目的内容确实非常丰富。"
+  },
+  {
+   "start": 143.63,
+   "end": 144.65,
+   "source": "Hundreds of strange sounds.",
+   "target": "几百种怪异的声音。"
+  },
+  {
+   "start": 144.75,
+   "end": 152.27,
+   "source": "I mean, they're all make-believe sound effects for the most part, but the picture ambience...",
+   "target": "大部分都是凭想象做出来的音效，不过场景氛围……"
+  },
+  {
+   "start": 154.42,
+   "end": 159.5,
+   "source": "We've got well over two hours of live-action video footage in Realms.",
+   "target": "《幽冥领域》里有远超两小时的真人影像。"
+  },
+  {
+   "start": 159.9,
+   "end": 163.12,
+   "source": "Before you say that's nothing to write home about, let me just tell you about it.",
+   "target": "你可能觉得这没什么大不了，那就听我说说。"
+  },
+  {
+   "start": 168.19,
+   "end": 174.23,
+   "source": "Basically, it's been a seven-week shoot, which is the length of a feature film.",
+   "target": "总的来说，我们拍了七周，相当于一部故事片的拍摄周期。"
+  },
+  {
+   "start": 176.76,
+   "end": 181.52,
+   "source": "It's turned out to be very interesting, very different each shoot day.",
+   "target": "结果非常有意思，每天的拍摄都很不一样。"
+  },
+  {
+   "start": 181.7,
+   "end": 186.52,
+   "source": "It's been very different from next, because there are so many things going on in the story.",
+   "target": "每天都跟下一天不同，因为故事里发生的事情太多了。"
+  },
+  {
+   "start": 186.82,
+   "end": 190.52,
+   "source": "It's great fun when you've got so many different feature roles, so many villains,",
+   "target": "有这么多不同的重要角色、这么多反派，真的很好玩。"
+  },
+  {
+   "start": 190.82,
+   "end": 194.52,
+   "source": "in that one week you might have Florentine around, next week you have Belial.",
+   "target": "可能这周弗洛伦廷在片场，下周就换成了彼列。"
+  },
+  {
+   "start": 195.08,
+   "end": 199.36,
+   "source": "And each of these actors come in, and they're very entertaining, and they have a great time.",
+   "target": "每位演员来了都很有意思，他们玩得很开心。"
+  },
+  {
+   "start": 199.36,
+   "end": 205.2,
+   "source": "They really love working on a horror project, because it's very different, very out of the ordinary.",
+   "target": "他们特别喜欢拍恐怖题材，因为这很不一样，很不寻常。"
+  },
+  {
+   "start": 206.48,
+   "end": 212.45,
+   "source": "Apparently, there's four or five people putting in a bid for Adam's jacket, but it's cold for me.",
+   "target": "听说有四五个人在争着要亚当那件夹克，不过那件归我了。"
+  },
+  {
+   "start": 213.93,
+   "end": 215.07,
+   "source": "And Florentine's cane.",
+   "target": "还有弗洛伦廷的手杖。"
+  },
+  {
+   "start": 215.29,
+   "end": 216.61,
+   "source": "Yes, I think I might take it.",
+   "target": "对，我想我会把它带走。"
+  },
+  {
+   "start": 220.51,
+   "end": 225.47,
+   "source": "I'm not used to acting for two minutes and then standing around for 35 minutes.",
+   "target": "我不太习惯演两分钟，然后站着等三十五分钟。"
+  },
+  {
+   "start": 225.69,
+   "end": 229.67,
+   "source": "Once the mould's made, we inject a liquid foam latex.",
+   "target": "模具做好以后，我们往里面注入液态泡沫乳胶。"
+  },
+  {
+   "start": 230.23,
+   "end": 234.97,
+   "source": "Bake it in an oven, and you'll get an appliance which comes out, which is soft and pliable,",
+   "target": "放进烤箱里烤，就能得到一块柔软有弹性的假体，"
+  },
+  {
+   "start": 235.85,
+   "end": 237.37,
+   "source": "which you can glue onto an actor's face.",
+   "target": "可以粘到演员脸上。"
+  },
+  {
+   "start": 238.23,
+   "end": 241.69,
+   "source": "The other props we've done, we've got the designs from Gremlin.",
+   "target": "其他道具是按照 Gremlin 给的设计做的。"
+  },
+  {
+   "start": 243.33,
+   "end": 249.69,
+   "source": "The hardest effect was two feathers to drop in front of a camera, which took about a day to do.",
+   "target": "最难的特效是让两根羽毛落到镜头前，花了差不多一整天。"
+  },
+  {
+   "start": 250.33,
+   "end": 253.81,
+   "source": "We're constantly trying to drop these feathers at Adam's feet and Rebecca's feet.",
+   "target": "我们一直想让这些羽毛落在亚当和丽贝卡的脚边。"
+  },
+  {
+   "start": 253.81,
+   "end": 256.69,
+   "source": "We had a special design, feather-dropping stick, which basically was a pole with two holes in it,",
+   "target": "我们专门设计了一根掉羽毛的棍子"
+  },
+  {
+   "start": 256.69,
+   "end": 259.57,
+   "source": "We had a special design, feather-dropping stick, which basically was a pole with two holes in it,",
+   "target": "其实就是一根带两个孔的杆子，"
+  },
+  {
+   "start": 259.65,
+   "end": 262.09,
+   "source": "and we used to rotate it and shake it, and the feathers would drop out.",
+   "target": "转一转、摇一摇，羽毛就会掉下来。"
+  },
+  {
+   "start": 262.75,
+   "end": 265.97,
+   "source": "It was probably the hardest shot we had to do.",
+   "target": "那大概是我们拍过最难的一个镜头。"
+  },
+  {
+   "start": 266.57,
+   "end": 268.71,
+   "source": "As soon as you get into the blue screen room, it all goes up in the air,",
+   "target": "一进蓝幕棚，一切都乱了套，"
+  },
+  {
+   "start": 269.27,
+   "end": 272.95,
+   "source": "because then you suddenly start to realise that the shots that you've conceived,",
+   "target": "因为你会突然发现，你构思的那些镜头，"
+  },
+  {
+   "start": 273.09,
+   "end": 277.15,
+   "source": "you've conceived in a conventional way, and you're now in an unconventional environment,",
+   "target": "都是按传统方式构思的，而现在你身处一个非传统的环境，"
+  },
+  {
+   "start": 277.39,
+   "end": 278.35,
+   "source": "and you have to readjust.",
+   "target": "只能重新调整。"
+  },
+  {
+   "start": 279.01,
+   "end": 282.19,
+   "source": "You don't have to be computer literate, but you have to be aware of what the ultimate can achieve,",
+   "target": "你不必是电脑高手，但必须清楚最终能做到什么，"
+  },
+  {
+   "start": 282.19,
+   "end": 285.21,
+   "source": "what the game engine is capable of doing,",
+   "target": "游戏引擎能做到什么，"
+  },
+  {
+   "start": 285.79,
+   "end": 287.97,
+   "source": "and images can be used in certain sequence,",
+   "target": "哪些画面可以用在哪些片段里，"
+  },
+  {
+   "start": 288.85,
+   "end": 290.49,
+   "source": "what sprites can be imported,",
+   "target": "哪些精灵图可以导入，"
+  },
+  {
+   "start": 290.81,
+   "end": 297.11,
+   "source": "or a variety of things that are indigenous to the computer environment.",
+   "target": "还有各种电脑环境特有的东西。"
+  },
+  {
+   "start": 298.77,
+   "end": 305.65,
+   "source": "We applied with backgrounds in the game,",
+   "target": "我们把人物和游戏里的背景合成在一起，"
+  },
+  {
+   "start": 306.53,
+   "end": 312.17,
+   "source": "removed the blue screen from the characters so that they're actually capable characters,",
+   "target": "把人物身上的蓝幕抠掉，让他们成为能放进游戏的角色，"
+  },
+  {
+   "start": 312.17,
+   "end": 318.47,
+   "source": "add the special effects, and make the whole scene look as though it does exist.",
+   "target": "再加上特效，让整个场景看起来像真的存在一样。"
+  },
+  {
+   "start": 319.77,
+   "end": 323.53,
+   "source": "The level of sophistication is increasing all the time.",
+   "target": "技术水平一直在不断提高。"
+  },
+  {
+   "start": 323.83,
+   "end": 329.35,
+   "source": "Realms of the Haunting has got a huge amount of live action footage incorporated within the gameplay.",
+   "target": "《幽冥领域》的游戏过程中融入了大量真人影像。"
+  },
+  {
+   "start": 330.27,
+   "end": 332.21,
+   "source": "This is pretty new stuff.",
+   "target": "这是相当新的东西。"
+  },
+  {
+   "start": 332.59,
+   "end": 335.89,
+   "source": "It's very ambitious in the amount of it that it has, and it's a good mix.",
+   "target": "它的真人影像量非常有野心，而且搭配得很好。"
+  },
+  {
+   "start": 336.31,
+   "end": 339.15,
+   "source": "It seems that it's going to link very well with the gameplay.",
+   "target": "看起来它会和游戏玩法结合得非常好。"
+  },
+  {
+   "start": 339.15,
+   "end": 341.69,
+   "source": "I think that's going to happen more often.",
+   "target": "我想以后这种做法会越来越常见。"
+  },
+  {
+   "start": 342.31,
+   "end": 344.65,
+   "source": "Productions are going to become larger, they're going to become more complex,",
+   "target": "制作规模会越来越大，越来越复杂，"
+  },
+  {
+   "start": 345.13,
+   "end": 351.31,
+   "source": "and the qualities that you see in film and television will be expected in CD-ROM projects.",
+   "target": "人们会期待在光盘作品里看到电影和电视的品质。"
+  },
+  {
+   "start": 351.75,
+   "end": 353.77,
+   "source": "What have we got here?",
+   "target": "我们这里有什么？"
+  },
+  {
+   "start": 354.57,
+   "end": 361.11,
+   "source": "Realms of the Haunting is an exciting horror, scary action adventure.",
+   "target": "《幽冥领域》是一款刺激的恐怖动作冒险游戏。"
+  }
+ ]
+}

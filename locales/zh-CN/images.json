@@ -1,0 +1,950 @@
+{
+ "schema_version": 1,
+ "locale": "zh-CN",
+ "assets": [
+  {
+   "id": "D300P:0073EC0",
+   "resource": "DBASE300.DAT@0x73EC0",
+   "scope": "included",
+   "data": "pages.json"
+  },
+  {
+   "id": "D300P:01879C8",
+   "resource": "DBASE300.DAT@0x1879C8",
+   "scope": "included",
+   "data": "pages.json"
+  },
+  {
+   "id": "D300P:07518E8",
+   "resource": "DBASE300.DAT@0x7518E8",
+   "scope": "included",
+   "data": "pages.json"
+  },
+  {
+   "id": "D300P:0770A98",
+   "resource": "DBASE300.DAT@0x770A98",
+   "scope": "included",
+   "data": "pages.json"
+  },
+  {
+   "id": "D300P:0791300",
+   "resource": "DBASE300.DAT@0x791300",
+   "scope": "included",
+   "data": "pages.json"
+  },
+  {
+   "id": "D300P:07ADF58",
+   "resource": "DBASE300.DAT@0x7ADF58",
+   "scope": "included",
+   "data": "pages.json"
+  },
+  {
+   "id": "D300P:07CC260",
+   "resource": "DBASE300.DAT@0x7CC260",
+   "scope": "included",
+   "data": "pages.json"
+  },
+  {
+   "id": "D300P:07E75E0",
+   "resource": "DBASE300.DAT@0x7E75E0",
+   "scope": "included",
+   "data": "pages.json"
+  },
+  {
+   "id": "D300P:0806C80",
+   "resource": "DBASE300.DAT@0x806C80",
+   "scope": "included",
+   "data": "pages.json"
+  },
+  {
+   "id": "D300P:0826F58",
+   "resource": "DBASE300.DAT@0x826F58",
+   "scope": "included",
+   "data": "pages.json"
+  },
+  {
+   "id": "D300P:0844050",
+   "resource": "DBASE300.DAT@0x844050",
+   "scope": "included",
+   "data": "pages.json"
+  },
+  {
+   "id": "D300P:0861320",
+   "resource": "DBASE300.DAT@0x861320",
+   "scope": "included",
+   "data": "pages.json"
+  },
+  {
+   "id": "D300P:087DF20",
+   "resource": "DBASE300.DAT@0x87DF20",
+   "scope": "included",
+   "data": "pages.json"
+  },
+  {
+   "id": "D300P:089AE40",
+   "resource": "DBASE300.DAT@0x89AE40",
+   "scope": "included",
+   "data": "pages.json"
+  },
+  {
+   "id": "D300P:08B7BC0",
+   "resource": "DBASE300.DAT@0x8B7BC0",
+   "scope": "included",
+   "data": "pages.json"
+  },
+  {
+   "id": "D300P:08D7B68",
+   "resource": "DBASE300.DAT@0x8D7B68",
+   "scope": "included",
+   "data": "pages.json"
+  },
+  {
+   "id": "D300P:08F4AE8",
+   "resource": "DBASE300.DAT@0x8F4AE8",
+   "scope": "included",
+   "data": "pages.json"
+  },
+  {
+   "id": "D300P:0914C18",
+   "resource": "DBASE300.DAT@0x914C18",
+   "scope": "included",
+   "data": "pages.json"
+  },
+  {
+   "id": "D300P:0931C38",
+   "resource": "DBASE300.DAT@0x931C38",
+   "scope": "included",
+   "data": "pages.json"
+  },
+  {
+   "id": "D300P:0951FA8",
+   "resource": "DBASE300.DAT@0x951FA8",
+   "scope": "included",
+   "data": "pages.json"
+  },
+  {
+   "id": "D300P:0A6B298",
+   "resource": "DBASE300.DAT@0xA6B298",
+   "scope": "included",
+   "data": "pages.json"
+  },
+  {
+   "id": "D300P:0A87E68",
+   "resource": "DBASE300.DAT@0xA87E68",
+   "scope": "included",
+   "data": "pages.json"
+  },
+  {
+   "id": "D300P:0AA73D8",
+   "resource": "DBASE300.DAT@0xAA73D8",
+   "scope": "included",
+   "data": "pages.json"
+  },
+  {
+   "id": "D300P:0AC4908",
+   "resource": "DBASE300.DAT@0xAC4908",
+   "scope": "included",
+   "data": "pages.json"
+  },
+  {
+   "id": "D300P:0AE1418",
+   "resource": "DBASE300.DAT@0xAE1418",
+   "scope": "included",
+   "data": "pages.json"
+  },
+  {
+   "id": "D300P:0BDDE18",
+   "resource": "DBASE300.DAT@0xBDDE18",
+   "scope": "included",
+   "data": "pages.json"
+  },
+  {
+   "id": "D300P:0C2C788",
+   "resource": "DBASE300.DAT@0xC2C788",
+   "scope": "included",
+   "data": "pages.json"
+  },
+  {
+   "id": "D300P:0D5A408",
+   "resource": "DBASE300.DAT@0xD5A408",
+   "scope": "included",
+   "data": "pages.json"
+  },
+  {
+   "id": "D300P:0E12340",
+   "resource": "DBASE300.DAT@0xE12340",
+   "scope": "included",
+   "data": "pages.json"
+  },
+  {
+   "id": "D300P:0E32588",
+   "resource": "DBASE300.DAT@0xE32588",
+   "scope": "included",
+   "data": "pages.json"
+  },
+  {
+   "id": "D300P:0EEA8B8",
+   "resource": "DBASE300.DAT@0xEEA8B8",
+   "scope": "included",
+   "data": "pages.json"
+  },
+  {
+   "id": "D300P:0F7F960",
+   "resource": "DBASE300.DAT@0xF7F960",
+   "scope": "included",
+   "data": "pages.json"
+  },
+  {
+   "id": "D300P:0F91430",
+   "resource": "DBASE300.DAT@0xF91430",
+   "scope": "included",
+   "data": "pages.json"
+  },
+  {
+   "id": "D300P:0F97990",
+   "resource": "DBASE300.DAT@0xF97990",
+   "scope": "included",
+   "data": "pages.json"
+  },
+  {
+   "id": "D300P:0F9F528",
+   "resource": "DBASE300.DAT@0xF9F528",
+   "scope": "included",
+   "data": "pages.json"
+  },
+  {
+   "id": "D300P:0FAB1A0",
+   "resource": "DBASE300.DAT@0xFAB1A0",
+   "scope": "included",
+   "data": "pages.json"
+  },
+  {
+   "id": "D300P:0FB6190",
+   "resource": "DBASE300.DAT@0xFB6190",
+   "scope": "included",
+   "data": "pages.json"
+  },
+  {
+   "id": "D300P:0FC2448",
+   "resource": "DBASE300.DAT@0xFC2448",
+   "scope": "included",
+   "data": "pages.json"
+  },
+  {
+   "id": "D300P:1011008",
+   "resource": "DBASE300.DAT@0x1011008",
+   "scope": "included",
+   "data": "pages.json"
+  },
+  {
+   "id": "D300P:102D980",
+   "resource": "DBASE300.DAT@0x102D980",
+   "scope": "included",
+   "data": "pages.json"
+  },
+  {
+   "id": "D300P:1048C60",
+   "resource": "DBASE300.DAT@0x1048C60",
+   "scope": "included",
+   "data": "pages.json"
+  },
+  {
+   "id": "D300P:10650A0",
+   "resource": "DBASE300.DAT@0x10650A0",
+   "scope": "included",
+   "data": "pages.json"
+  },
+  {
+   "id": "D300P:107FBE8",
+   "resource": "DBASE300.DAT@0x107FBE8",
+   "scope": "included",
+   "data": "pages.json"
+  },
+  {
+   "id": "D300P:10A2200",
+   "resource": "DBASE300.DAT@0x10A2200",
+   "scope": "included",
+   "data": "pages.json"
+  },
+  {
+   "id": "D300P:10C3048",
+   "resource": "DBASE300.DAT@0x10C3048",
+   "scope": "included",
+   "data": "pages.json"
+  },
+  {
+   "id": "D300P:1367280",
+   "resource": "DBASE300.DAT@0x1367280",
+   "scope": "included",
+   "data": "pages.json"
+  },
+  {
+   "id": "D300P:1387258",
+   "resource": "DBASE300.DAT@0x1387258",
+   "scope": "included",
+   "data": "pages.json"
+  },
+  {
+   "id": "D300P:13A7620",
+   "resource": "DBASE300.DAT@0x13A7620",
+   "scope": "included",
+   "data": "pages.json"
+  },
+  {
+   "id": "D300P:13F6C78",
+   "resource": "DBASE300.DAT@0x13F6C78",
+   "scope": "included",
+   "data": "pages.json"
+  },
+  {
+   "id": "GDV:CHPTR1",
+   "resource": "DATA/GDV/CHPTR1.GDV",
+   "scope": "included",
+   "data": "films.json"
+  },
+  {
+   "id": "GDV:CHPTR2",
+   "resource": "DATA/GDV/CHPTR2.GDV",
+   "scope": "included",
+   "data": "films.json"
+  },
+  {
+   "id": "GDV:CHPTR3",
+   "resource": "DATA/GDV/CHPTR3.GDV",
+   "scope": "included",
+   "data": "films.json"
+  },
+  {
+   "id": "GDV:CHPTR4",
+   "resource": "DATA/GDV/CHPTR4.GDV",
+   "scope": "included",
+   "data": "films.json"
+  },
+  {
+   "id": "GDV:CHPTR5",
+   "resource": "DATA/GDV/CHPTR5.GDV",
+   "scope": "included",
+   "data": "films.json"
+  },
+  {
+   "id": "GDV:CHPTR6",
+   "resource": "DATA/GDV/CHPTR6.GDV",
+   "scope": "included",
+   "data": "films.json"
+  },
+  {
+   "id": "GDV:CHPTR7",
+   "resource": "DATA/GDV/CHPTR7.GDV",
+   "scope": "included",
+   "data": "films.json"
+  },
+  {
+   "id": "GDV:CHPTR8",
+   "resource": "DATA/GDV/CHPTR8.GDV",
+   "scope": "included",
+   "data": "films.json"
+  },
+  {
+   "id": "GDV:CHPTR9",
+   "resource": "DATA/GDV/CHPTR9.GDV",
+   "scope": "included",
+   "data": "films.json"
+  },
+  {
+   "id": "GDV:CHPTR10",
+   "resource": "DATA/GDV/CHPTR10.GDV",
+   "scope": "included",
+   "data": "films.json"
+  },
+  {
+   "id": "GDV:CHPTR11",
+   "resource": "DATA/GDV/CHPTR11.GDV",
+   "scope": "included",
+   "data": "films.json"
+  },
+  {
+   "id": "GDV:CHPTR12",
+   "resource": "DATA/GDV/CHPTR12.GDV",
+   "scope": "included",
+   "data": "films.json"
+  },
+  {
+   "id": "GDV:CHPTR13",
+   "resource": "DATA/GDV/CHPTR13.GDV",
+   "scope": "included",
+   "data": "films.json"
+  },
+  {
+   "id": "GDV:CHPTR14",
+   "resource": "DATA/GDV/CHPTR14.GDV",
+   "scope": "included",
+   "data": "films.json"
+  },
+  {
+   "id": "GDV:CHPTR15",
+   "resource": "DATA/GDV/CHPTR15.GDV",
+   "scope": "included",
+   "data": "films.json"
+  },
+  {
+   "id": "GDV:CHPTR16",
+   "resource": "DATA/GDV/CHPTR16.GDV",
+   "scope": "included",
+   "data": "films.json"
+  },
+  {
+   "id": "GDV:CHPTR17",
+   "resource": "DATA/GDV/CHPTR17.GDV",
+   "scope": "included",
+   "data": "films.json"
+  },
+  {
+   "id": "GDV:CHPTR18",
+   "resource": "DATA/GDV/CHPTR18.GDV",
+   "scope": "included",
+   "data": "films.json"
+  },
+  {
+   "id": "GDV:CHPTR19",
+   "resource": "DATA/GDV/CHPTR19.GDV",
+   "scope": "included",
+   "data": "films.json"
+  },
+  {
+   "id": "GDV:CHPTR20",
+   "resource": "DATA/GDV/CHPTR20.GDV",
+   "scope": "included",
+   "data": "films.json"
+  },
+  {
+   "id": "GDV:BELEXTRA",
+   "resource": "DATA/GDV/BELEXTRA.GDV",
+   "scope": "included",
+   "data": "films.json"
+  },
+  {
+   "id": "GDV:INTRO/0",
+   "resource": "DATA/GDV/INTRO.GDV",
+   "scope": "included",
+   "data": "films.json"
+  },
+  {
+   "id": "GDV:INTRO/1",
+   "resource": "DATA/GDV/INTRO.GDV",
+   "scope": "included",
+   "data": "films.json"
+  },
+  {
+   "id": "DAS:DEMO4:2646",
+   "resource": "ROTH/M/DEMO4.DAS",
+   "scope": "included",
+   "data": "textures.json"
+  },
+  {
+   "id": "DAS:DEMO4:2647+DEMO4:2648",
+   "resource": "ROTH/M/DEMO4.DAS",
+   "scope": "included",
+   "data": "textures.json"
+  },
+  {
+   "id": "DAS:DEMO4:2649+DEMO4:2650",
+   "resource": "ROTH/M/DEMO4.DAS",
+   "scope": "included",
+   "data": "textures.json"
+  },
+  {
+   "id": "DAS:DEMO1:139",
+   "resource": "ROTH/M/DEMO1.DAS",
+   "scope": "included",
+   "data": "textures.json"
+  },
+  {
+   "id": "DAS:DEMO4:2165",
+   "resource": "ROTH/M/DEMO4.DAS",
+   "scope": "included",
+   "data": "textures.json"
+  },
+  {
+   "id": "DAS:DEMO:313+DEMO4:313",
+   "resource": "ROTH/M/DEMO.DAS",
+   "scope": "included",
+   "data": "textures.json"
+  },
+  {
+   "id": "DAS:DEMO4:2805+DEMO4:2806",
+   "resource": "ROTH/M/DEMO4.DAS",
+   "scope": "included",
+   "data": "textures.json"
+  },
+  {
+   "id": "DAS:DEMO4:2359",
+   "resource": "ROTH/M/DEMO4.DAS",
+   "scope": "included",
+   "data": "textures.json"
+  },
+  {
+   "id": "DAS:DEMO4:2360",
+   "resource": "ROTH/M/DEMO4.DAS",
+   "scope": "included",
+   "data": "textures.json"
+  },
+  {
+   "id": "DAS:DEMO4:2426",
+   "resource": "ROTH/M/DEMO4.DAS",
+   "scope": "included",
+   "data": "textures.json"
+  },
+  {
+   "id": "DAS:DEMO1:616",
+   "resource": "ROTH/M/DEMO1.DAS",
+   "scope": "included",
+   "data": "textures.json"
+  },
+  {
+   "id": "DAS:DEMO1:631",
+   "resource": "ROTH/M/DEMO1.DAS",
+   "scope": "included",
+   "data": "textures.json"
+  },
+  {
+   "id": "DAS:DEMO1:632",
+   "resource": "ROTH/M/DEMO1.DAS",
+   "scope": "included",
+   "data": "textures.json"
+  },
+  {
+   "id": "DAS:DEMO1:633",
+   "resource": "ROTH/M/DEMO1.DAS",
+   "scope": "included",
+   "data": "textures.json"
+  },
+  {
+   "id": "DAS:DEMO1:698",
+   "resource": "ROTH/M/DEMO1.DAS",
+   "scope": "included",
+   "data": "textures.json"
+  },
+  {
+   "id": "DAS:DEMO4:2270",
+   "resource": "ROTH/M/DEMO4.DAS",
+   "scope": "included",
+   "data": "textures.json"
+  },
+  {
+   "id": "DAS:DEMO4:2395",
+   "resource": "ROTH/M/DEMO4.DAS",
+   "scope": "included",
+   "data": "textures.json"
+  },
+  {
+   "id": "DAS:DEMO4:2424",
+   "resource": "ROTH/M/DEMO4.DAS",
+   "scope": "included",
+   "data": "textures.json"
+  },
+  {
+   "id": "DAS:DEMO4:4252",
+   "resource": "ROTH/M/DEMO4.DAS",
+   "scope": "included",
+   "data": "textures.json"
+  },
+  {
+   "id": "DAS:DEMO4:4300",
+   "resource": "ROTH/M/DEMO4.DAS",
+   "scope": "included",
+   "data": "textures.json"
+  },
+  {
+   "id": "DAS:DEMO4:4301",
+   "resource": "ROTH/M/DEMO4.DAS",
+   "scope": "included",
+   "data": "textures.json"
+  },
+  {
+   "id": "DAS:DEMO4:4302",
+   "resource": "ROTH/M/DEMO4.DAS",
+   "scope": "included",
+   "data": "textures.json"
+  },
+  {
+   "id": "DAS:DEMO4:4303",
+   "resource": "ROTH/M/DEMO4.DAS",
+   "scope": "included",
+   "data": "textures.json"
+  },
+  {
+   "id": "DAS:DEMO4:4304",
+   "resource": "ROTH/M/DEMO4.DAS",
+   "scope": "included",
+   "data": "textures.json"
+  },
+  {
+   "id": "DAS:DEMO4:4305",
+   "resource": "ROTH/M/DEMO4.DAS",
+   "scope": "included",
+   "data": "textures.json"
+  },
+  {
+   "id": "DAS:DEMO:521",
+   "resource": "ROTH/M/DEMO.DAS",
+   "scope": "included",
+   "data": "textures.json"
+  },
+  {
+   "id": "DAS:DEMO:191",
+   "resource": "ROTH/M/DEMO.DAS",
+   "scope": "included",
+   "data": "textures.json"
+  },
+  {
+   "id": "DAS:DEMO:538",
+   "resource": "ROTH/M/DEMO.DAS",
+   "scope": "included",
+   "data": "textures.json"
+  },
+  {
+   "id": "D300V:000000C",
+   "resource": "DBASE300.DAT@0xC",
+   "scope": "included",
+   "data": "closeups.json"
+  },
+  {
+   "id": "D300V:00843C4",
+   "resource": "DBASE300.DAT@0x843C4",
+   "scope": "included",
+   "data": "closeups.json"
+  },
+  {
+   "id": "D300V:009E16C",
+   "resource": "DBASE300.DAT@0x9E16C",
+   "scope": "excluded",
+   "reason": "书名高 5 像素，放大和逐帧对照后仍认不出字母"
+  },
+  {
+   "id": "D300V:00A8544",
+   "resource": "DBASE300.DAT@0xA8544",
+   "scope": "excluded",
+   "reason": "书名与皮纹混在一起，放大和逐帧对照后仍认不出完整单词"
+  },
+  {
+   "id": "D300V:00B8404",
+   "resource": "DBASE300.DAT@0xB8404",
+   "scope": "included",
+   "data": "closeups.json"
+  },
+  {
+   "id": "D300V:0F73CD4",
+   "resource": "DBASE300.DAT@0xF73CD4",
+   "scope": "included",
+   "data": "closeups.json"
+  },
+  {
+   "id": "D300P:06A6C28",
+   "resource": "DBASE300.DAT",
+   "scope": "excluded",
+   "text": "The Shrine of P…（标题）和旁注",
+   "reason": "草图旁注潦草，标题里的地名也认不全"
+  },
+  {
+   "id": "D300P:1313AA0",
+   "resource": "DBASE300.DAT",
+   "scope": "excluded",
+   "text": "AGLA，…on the other side",
+   "reason": "剑的草图，AGLA 是符咒缩写，其余是残句"
+  },
+  {
+   "id": "D300P:12FFC18",
+   "resource": "DBASE300.DAT",
+   "scope": "excluded",
+   "text": "潦草旁注",
+   "reason": "放大后仍认不出字"
+  },
+  {
+   "id": "D300P:134D798",
+   "resource": "DBASE300.DAT",
+   "scope": "excluded",
+   "text": "潦草旁注",
+   "reason": "放大后仍认不出字"
+  },
+  {
+   "id": "D300P:0730740",
+   "resource": "DBASE300.DAT",
+   "scope": "excluded",
+   "text": "",
+   "reason": "没有可读文字"
+  },
+  {
+   "id": "D300P:0C46C08",
+   "resource": "DBASE300.DAT",
+   "scope": "excluded",
+   "text": "",
+   "reason": "没有可读文字"
+  },
+  {
+   "id": "D300P:0CA26B8",
+   "resource": "DBASE300.DAT",
+   "scope": "excluded",
+   "text": "",
+   "reason": "没有可读文字"
+  },
+  {
+   "id": "D300P:0CFDEA0",
+   "resource": "DBASE300.DAT",
+   "scope": "excluded",
+   "text": "",
+   "reason": "没有可读文字"
+  },
+  {
+   "id": "D300P:0DB6B40",
+   "resource": "DBASE300.DAT",
+   "scope": "excluded",
+   "text": "",
+   "reason": "没有可读文字"
+  },
+  {
+   "id": "D300P:0E8D640",
+   "resource": "DBASE300.DAT",
+   "scope": "excluded",
+   "text": "",
+   "reason": "没有可读文字"
+  },
+  {
+   "id": "D300P:0C2C788/rest",
+   "resource": "DBASE300.DAT",
+   "scope": "excluded",
+   "text": "其余旁注，如 … Room",
+   "reason": "同一张图里认得出的 8 处已重画，这些认不全"
+  },
+  {
+   "id": "D300P:0EEA8B8/rest",
+   "resource": "DBASE300.DAT",
+   "scope": "excluded",
+   "text": "其余旁注",
+   "reason": "同一张图里认得出的 2 处已重画，这些认不全"
+  },
+  {
+   "id": "D300V:other",
+   "resource": "DBASE300.DAT",
+   "scope": "excluded",
+   "text": "另外 128 段物品特写",
+   "reason": "逐段看过首帧和中间帧，没有可读文字，信件和日志正文小于 3 像素"
+  },
+  {
+   "id": "DAS:DEMO:316",
+   "resource": "ROTH/M/DEMO.DAS",
+   "scope": "excluded",
+   "text": "符文",
+   "reason": "不是英文，也认不出"
+  },
+  {
+   "id": "DAS:DEMO:648",
+   "resource": "ROTH/M/DEMO.DAS",
+   "scope": "excluded",
+   "text": "RIP",
+   "reason": "墓碑通用缩写，字高不足 5 像素"
+  },
+  {
+   "id": "DAS:DEMO4:2251",
+   "resource": "ROTH/M/DEMO4.DAS",
+   "scope": "excluded",
+   "text": "RIP",
+   "reason": "墓碑通用缩写，字高不足 5 像素"
+  },
+  {
+   "id": "DAS:DEMO4:2252",
+   "resource": "ROTH/M/DEMO4.DAS",
+   "scope": "excluded",
+   "text": "RIP",
+   "reason": "墓碑通用缩写，字高不足 5 像素"
+  },
+  {
+   "id": "DAS:DEMO:646",
+   "resource": "ROTH/M/DEMO.DAS",
+   "scope": "excluded",
+   "text": "墓碑刻字",
+   "reason": "认不出"
+  },
+  {
+   "id": "DAS:DEMO1:599",
+   "resource": "ROTH/M/DEMO1.DAS",
+   "scope": "excluded",
+   "text": "涂鸦",
+   "reason": "认不出"
+  },
+  {
+   "id": "DAS:DEMO1:608",
+   "resource": "ROTH/M/DEMO1.DAS",
+   "scope": "excluded",
+   "text": "涂鸦",
+   "reason": "认不出"
+  },
+  {
+   "id": "DAS:DEMO1:705",
+   "resource": "ROTH/M/DEMO1.DAS",
+   "scope": "excluded",
+   "text": "涂鸦",
+   "reason": "认不出"
+  },
+  {
+   "id": "DAS:DEMO1:766",
+   "resource": "ROTH/M/DEMO1.DAS",
+   "scope": "excluded",
+   "text": "涂鸦",
+   "reason": "认不出"
+  },
+  {
+   "id": "DAS:DEMO1:718",
+   "resource": "ROTH/M/DEMO1.DAS",
+   "scope": "excluded",
+   "text": "涂鸦",
+   "reason": "认不出"
+  },
+  {
+   "id": "DAS:DEMO1:839",
+   "resource": "ROTH/M/DEMO1.DAS",
+   "scope": "excluded",
+   "text": "涂鸦",
+   "reason": "认不出"
+  },
+  {
+   "id": "DAS:DEMO1:821",
+   "resource": "ROTH/M/DEMO1.DAS",
+   "scope": "excluded",
+   "text": "涂鸦",
+   "reason": "认不出"
+  },
+  {
+   "id": "DAS:DEMO1:817",
+   "resource": "ROTH/M/DEMO1.DAS",
+   "scope": "excluded",
+   "text": "CRUD …",
+   "reason": "海报底边字高 4 像素，词不完整"
+  },
+  {
+   "id": "DAS:DEMO1:616/letters",
+   "resource": "ROTH/M/DEMO1.DAS",
+   "scope": "excluded",
+   "text": "A R O V I B G",
+   "reason": "五芒星各角的单个字母，是谜题符号"
+  },
+  {
+   "id": "DAS:DEMO4:2709",
+   "resource": "ROTH/M/DEMO4.DAS",
+   "scope": "excluded",
+   "text": "铭牌",
+   "reason": "认不出"
+  },
+  {
+   "id": "DAS:DEMO4:2542",
+   "resource": "ROTH/M/DEMO4.DAS",
+   "scope": "excluded",
+   "text": "桌上纸张",
+   "reason": "认不出"
+  },
+  {
+   "id": "DAS:DEMO4:2666",
+   "resource": "ROTH/M/DEMO4.DAS",
+   "scope": "excluded",
+   "text": "墙上图表",
+   "reason": "认不出"
+  },
+  {
+   "id": "DAS:DEMO4:2439",
+   "resource": "ROTH/M/DEMO4.DAS",
+   "scope": "excluded",
+   "text": "石棺动画",
+   "reason": "认不出"
+  },
+  {
+   "id": "DAS:DEMO4:2435",
+   "resource": "ROTH/M/DEMO4.DAS",
+   "scope": "excluded",
+   "text": "带问号的示意图",
+   "reason": "只有问号"
+  },
+  {
+   "id": "DAS:DEMO4:2795",
+   "resource": "ROTH/M/DEMO4.DAS",
+   "scope": "excluded",
+   "text": "带问号的示意图",
+   "reason": "只有问号"
+  },
+  {
+   "id": "DAS:DEMO4:4300-4305/body",
+   "resource": "ROTH/M/DEMO4.DAS",
+   "scope": "excluded",
+   "text": "剪报正文",
+   "reason": "字高 1 至 2 像素，是版面纹理。标题已重画"
+  },
+  {
+   "id": "DAS:animated",
+   "resource": "ROTH/M/*.DAS",
+   "scope": "excluded",
+   "text": "带动画的贴图",
+   "reason": "逐个看过首帧，没有可读文字"
+  },
+  {
+   "id": "GDV:GAUL01/card",
+   "resource": "DATA/GDV/GAUL01.GDV",
+   "scope": "undetermined",
+   "text": "Adam. Now it begins.（约 772 至 835 帧）",
+   "reason": "能看清，计划下一版重画。现在有中文字幕"
+  },
+  {
+   "id": "GDV:EPILOGUE/ward",
+   "resource": "DATA/GDV/EPILOGUE.GDV",
+   "scope": "undetermined",
+   "text": "WARD 5G，OPEN（约 325 至 420 帧、877 至 945 帧）",
+   "reason": "能看清，计划下一版重画"
+  },
+  {
+   "id": "GDV:ECREDITS",
+   "resource": "DATA/GDV/ECREDITS.GDV",
+   "scope": "undetermined",
+   "text": "片尾名单的职务和鸣谢",
+   "reason": "能看清，计划下一版重画职务，人名保留"
+  },
+  {
+   "id": "GDV:INTRO/credits",
+   "resource": "DATA/GDV/INTRO.GDV",
+   "scope": "undetermined",
+   "text": "片头叠印的人名、职务和版权行",
+   "reason": "能看清，计划下一版判断"
+  },
+  {
+   "id": "GDV:MOVIE/captions",
+   "resource": "DATA/GDV/MOVIE.GDV",
+   "scope": "undetermined",
+   "text": "幕后花絮的人名和职务",
+   "reason": "能看清，计划下一版判断"
+  },
+  {
+   "id": "GDV:other",
+   "resource": "DATA/GDV/",
+   "scope": "undetermined",
+   "text": "其余过场视频",
+   "reason": "每段只抽查 8 帧，没有逐帧看"
+  },
+  {
+   "id": "ICONS:90",
+   "resource": "DATA/ICONS.ALL",
+   "scope": "undetermined",
+   "text": "MS",
+   "reason": "图标含义没有在游戏里确认"
+  },
+  {
+   "id": "ICONS:108",
+   "resource": "DATA/ICONS.ALL",
+   "scope": "excluded",
+   "text": "游戏标志",
+   "reason": "标志保留原样"
+  },
+  {
+   "id": "DBASE200",
+   "resource": "DBASE200.DAT",
+   "scope": "excluded",
+   "text": "物品和武器图标",
+   "reason": "看过全部 144 张图标和 16 组武器动画，没有文字"
+  }
+ ]
+}

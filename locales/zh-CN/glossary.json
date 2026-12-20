@@ -1,0 +1,166 @@
+{
+ "schema_version": 1,
+ "locale": "zh-CN",
+ "terms": [
+  {
+   "match": "Adam",
+   "target": "亚当"
+  },
+  {
+   "match": "Rebecca",
+   "target": "丽贝卡"
+  },
+  {
+   "match": "Randall",
+   "target": "兰德尔"
+  },
+  {
+   "match": "Trevisard",
+   "target": "特雷维萨德"
+  },
+  {
+   "match": "Florentine",
+   "target": "弗洛伦廷",
+   "note": "名为克劳德",
+   "exceptions": {
+    "D400:22DA6/23": "译文换了断句，词在相邻一句",
+    "D400:296FA/24": "译文换了断句，词在相邻一句"
+   }
+  },
+  {
+   "match": "Elias Camber",
+   "target": "伊莱亚斯·坎伯"
+  },
+  {
+   "match": "Hawk",
+   "target": "霍克",
+   "exceptions": {
+    "D400:04754": "按上下文指高尔一方，原文疑似口误"
+   }
+  },
+  {
+   "match": "Gaul",
+   "target": "高尔"
+  },
+  {
+   "match": "Belial",
+   "target": "彼列"
+  },
+  {
+   "match": "Aelf",
+   "target": "艾尔夫",
+   "exceptions": {
+    "D400:01834": "已用“他”指代"
+   }
+  },
+  {
+   "match": "Raphael",
+   "target": "拉斐尔"
+  },
+  {
+   "match": "Raysiel",
+   "target": "雷西尔"
+  },
+  {
+   "match": "Abaddon",
+   "target": "亚巴顿"
+  },
+  {
+   "match": "Gnarl",
+   "target": "纳尔"
+  },
+  {
+   "match": "Pelador",
+   "target": "佩拉多"
+  },
+  {
+   "match": "Dodger",
+   "target": "道奇"
+  },
+  {
+   "match": "Ire",
+   "target": "怒灵",
+   "exceptions": {
+    "D400:1DADE/47": "译文换了断句，词在相邻一句"
+   }
+  },
+  {
+   "match": "Almaz",
+   "target": "阿尔马兹"
+  },
+  {
+   "match": "Shrive",
+   "target": "赦刃",
+   "also": [
+    "持刃者"
+   ],
+   "note": "武器名。Shrive bearer 译作“持刃者”"
+  },
+  {
+   "match": "Soulstone|SOULSTONE",
+   "target": "魂石",
+   "exceptions": {
+    "D400:27B14/13": "译文换了断句，词在相邻一句"
+   }
+  },
+  {
+   "match": "Heled",
+   "target": "赫勒德"
+  },
+  {
+   "match": "Raquia",
+   "target": "拉奎亚",
+   "note": "正文里也写作“拉奎亚界”"
+  },
+  {
+   "match": "Arqua",
+   "target": "阿尔夸"
+  },
+  {
+   "match": "Sheol",
+   "target": "冥府",
+   "exceptions": {
+    "D400:27B14/11": "译文换了断句，词在相邻一句"
+   }
+  },
+  {
+   "match": "Tower Gates?",
+   "target": "塔门"
+  },
+  {
+   "match": "Observatory",
+   "target": "天文台"
+  },
+  {
+   "match": "Mausoleum",
+   "target": "陵墓"
+  },
+  {
+   "match": "Falshire",
+   "target": "法尔郡"
+  },
+  {
+   "match": "Seals",
+   "target": "封印",
+   "exceptions": {
+    "D400:27F26/11": "译文换了断句，词在相邻一句"
+   }
+  },
+  {
+   "match": "Tishtrya",
+   "target": "提什特里亚"
+  },
+  {
+   "match": "Satan|SATAN",
+   "target": "撒旦"
+  },
+  {
+   "match": "Cornwall",
+   "target": "康沃尔"
+  },
+  {
+   "match": "Templar",
+   "target": "圣殿骑士"
+  }
+ ]
+}

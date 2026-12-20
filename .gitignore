@@ -1,0 +1,28 @@
+# 游戏原文件和构建产物
+/orig/
+/work/
+/build/
+/work_dis.txt
+*.exe
+*.zip
+*.DAT
+*.DAS
+*.GDV
+
+# 第三方文件按 inputs.json 另行下载，仓库里只留授权文本
+/third_party/**/*.ttf
+/third_party/**/*.bdf
+/third_party/dl/
+/third_party/dosbox-staging/
+
+# 带游戏英文原文的完整数据，用 tools/sources.py 还原
+/locales/zh-CN/catalog.json
+/locales/zh-CN/batches/
+/locales/zh-CN/pages/
+/locales/zh-CN/films/
+/locales/zh-CN/textures/
+/locales/zh-CN/closeups/
+
+__pycache__/
+*.pyc
+*.log
