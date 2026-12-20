@@ -346,6 +346,36 @@ l_done:
 '''
 
 
+TAB_HOOK = CODE_BASE + 0x880     # key reader in which Tab counts as I (inventory)
+GET_KEY = 0x1299A                # next scancode from the key queue, ZF set when empty
+# the in-game key table, the inventory, its item window and its page window;
+# text entry has its own reader, so Tab types nothing into a save name
+TAB_CALLS = (0x1452A, 0x1A8F3, 0x18D88, 0x19A74)
+TAB_ASM = '''
+    call 0x1299a
+    cmp al, 0x0f
+    jne t_done
+    mov al, 0x17
+t_done:
+    test ax, 0xff
+    ret
+'''
+
+
+def call_rel(frm, to):
+    return b'\xe8' + struct.pack('<i', to - (frm + 5))
+
+
+def patch_tab(b):
+    ks = keystone.Ks(keystone.KS_ARCH_X86, keystone.KS_MODE_32)
+    enc, _ = ks.asm(TAB_ASM, TAB_HOOK)
+    assert not any(b.read(TAB_HOOK, len(enc))), 'space for the Tab hook is taken'
+    b.write_raw(TAB_HOOK, bytes(enc))
+    for a in TAB_CALLS:
+        assert b.src.read(a, 5) == call_rel(a, GET_KEY), hex(a)
+        b.write(a, call_rel(a, TAB_HOOK))
+
+
 def patch_look(b):
     ks = keystone.Ks(keystone.KS_ARCH_X86, keystone.KS_MODE_32)
     enc, _ = ks.asm(LOOK_ASM, LOOK_HOOK)
@@ -444,6 +474,7 @@ def build(orig_path, glyph_blob, out_path, moved=()):
     b.write(0x1E925, jmp_rel(0x1E925, labels['hook_redirect'], 8))
     patch_keys(b)
     patch_look(b)
+    patch_tab(b)
     patch_strings(b, moved)
     # line height 11 -> 12
     b.write(0x1F547, bytes([LINE_H]))

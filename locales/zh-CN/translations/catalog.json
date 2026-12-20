@@ -981,7 +981,7 @@
    "context": "interface string #81",
    "text_role": "other",
    "source_sha256": "f9d70ce4a1c459c72a578c129e3aeb36fec434b424872d07ead9bebfb726c3e5",
-   "target": "——幽魂之境——^^按键：^^F1 - 显示/隐藏武器^^F2 - 字幕开/关^^F3 - 游戏难度 简单/普通^^F5 - 交换鼠标按键^^F6 - 切换画面模式^^WS - 进退，AD - 平移，QE - 转身^^Shift - 奔跑，空格 - 跳，C - 蹲^^Ctrl - 开火，按住右键 - 鼠标视角^^i - 物品栏开/关，[ 和 ] - 亮度^^1-6 - 选择武器",
+   "target": "——幽魂之境——^^按键：^^F1 - 显示/隐藏武器^^F2 - 字幕开/关^^F3 - 游戏难度 简单/普通^^F5 - 交换鼠标按键^^F6 - 切换画面模式^^WS - 进退，AD - 平移，QE - 转身^^Shift - 奔跑，空格 - 跳，C - 蹲^^Ctrl - 开火，按住右键 - 鼠标视角^^Tab 或 i - 物品栏开/关，[ 和 ] - 亮度^^1-6 - 选择武器",
    "disposition": "translated",
    "review": "reviewed",
    "review_source_sha256": "f9d70ce4a1c459c72a578c129e3aeb36fec434b424872d07ead9bebfb726c3e5",

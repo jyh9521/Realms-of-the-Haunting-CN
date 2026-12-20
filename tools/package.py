@@ -56,6 +56,7 @@ GUIDE = '''《幽魂之境》简体中文补丁 {label}
   powershell -ExecutionPolicy Bypass -File .\\install.ps1 -GameDir "游戏安装目录"
 
 按键：W/S 前进后退，A/D 左右平移，Q/E 左右转身，空格跳跃，C 下蹲，
+      Tab 或 I 打开和关闭物品栏，
       [ 调暗画面，] 调亮画面，F6 切换画面分辨率，Alt+Enter 切换全屏和窗口。
 
 画面分辨率（F6）：每按一次换一种，屏幕上会显示当前是哪一种。
