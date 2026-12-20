@@ -44,7 +44,7 @@ THIRD_PARTY = '''本补丁附带以下第三方软件，均按其原授权再分
    授权：SIL Open Font License 1.1，见 font-license\\pages\\
 '''
 
-GUIDE = '''《幽冥领域》简体中文补丁 {label}
+GUIDE = '''《幽魂之境》简体中文补丁 {label}
 
 安装：先退出游戏，右键“安装汉化.bat”，选择“以管理员身份运行”，完成后照常从 Steam 启动。
       装过旧测试版的可以直接覆盖安装。

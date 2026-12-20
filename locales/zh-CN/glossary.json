@@ -3,164 +3,1221 @@
  "locale": "zh-CN",
  "terms": [
   {
+   "category": "作品",
+   "en": "Realms of the Haunting",
+   "target": "幽魂之境",
+   "match": "Realms of the Haunting"
+  },
+  {
+   "category": "作品",
+   "en": "The Making of Realms",
+   "target": "《幽魂之境》幕后制作",
+   "note": "游戏内的花絮视频"
+  },
+  {
+   "category": "人物与存在",
+   "en": "Adam Randall",
+   "target": "亚当·兰德尔",
+   "note": "主角",
    "match": "Adam",
-   "target": "亚当"
+   "check": "亚当"
   },
   {
-   "match": "Rebecca",
-   "target": "丽贝卡"
+   "category": "人物与存在",
+   "en": "Rebecca",
+   "target": "丽贝卡",
+   "match": "Rebecca"
   },
   {
-   "match": "Randall",
-   "target": "兰德尔"
+   "category": "人物与存在",
+   "en": "Father Randall",
+   "target": "兰德尔神父",
+   "note": "亚当的父亲，剪报中提到"
   },
   {
+   "category": "人物与存在",
+   "en": "Rebecca Trevisard",
+   "target": "丽贝卡·特雷维萨德",
+   "note": "全名中间名为简（Jane）",
    "match": "Trevisard",
-   "target": "特雷维萨德"
+   "check": "特雷维萨德"
   },
   {
-   "match": "Florentine",
+   "category": "人物与存在",
+   "en": "Florentine",
    "target": "弗洛伦廷",
    "note": "名为克劳德",
+   "match": "Florentine",
    "exceptions": {
     "D400:22DA6/23": "译文换了断句，词在相邻一句",
     "D400:296FA/24": "译文换了断句，词在相邻一句"
    }
   },
   {
-   "match": "Elias Camber",
-   "target": "伊莱亚斯·坎伯"
+   "category": "人物与存在",
+   "en": "Elias Camber",
+   "target": "伊莱亚斯·坎伯",
+   "note": "弗洛伦廷的化名",
+   "match": "Camber",
+   "check": "坎伯"
   },
   {
-   "match": "Hawk",
+   "category": "人物与存在",
+   "en": "Belial",
+   "target": "彼列",
+   "note": "日志里有时误拼为 Belail",
+   "match": "Belial"
+  },
+  {
+   "category": "人物与存在",
+   "en": "Gaul",
+   "target": "高尔",
+   "match": "Gaul"
+  },
+  {
+   "category": "人物与存在",
+   "en": "Hawk",
    "target": "霍克",
+   "match": "Hawk",
    "exceptions": {
     "D400:04754": "按上下文指高尔一方，原文疑似口误"
    }
   },
   {
-   "match": "Gaul",
-   "target": "高尔"
-  },
-  {
-   "match": "Belial",
-   "target": "彼列"
-  },
-  {
-   "match": "Aelf",
+   "category": "人物与存在",
+   "en": "Aelf",
    "target": "艾尔夫",
+   "match": "Aelf",
    "exceptions": {
     "D400:01834": "已用“他”指代"
    }
   },
   {
-   "match": "Raphael",
-   "target": "拉斐尔"
+   "category": "人物与存在",
+   "en": "Raphael",
+   "target": "拉斐尔",
+   "match": "Raphael"
   },
   {
-   "match": "Raysiel",
-   "target": "雷西尔"
+   "category": "人物与存在",
+   "en": "Raysiel",
+   "target": "雷西尔",
+   "note": "拉奎亚之主",
+   "match": "Raysiel"
   },
   {
-   "match": "Abaddon",
-   "target": "亚巴顿"
+   "category": "人物与存在",
+   "en": "Abaddon",
+   "target": "亚巴顿",
+   "match": "Abaddon"
   },
   {
-   "match": "Gnarl",
-   "target": "纳尔"
+   "category": "人物与存在",
+   "en": "Michael",
+   "target": "米迦勒",
+   "note": "大天使",
+   "match": "Michael"
   },
   {
-   "match": "Pelador",
-   "target": "佩拉多"
+   "category": "人物与存在",
+   "en": "Lucifer",
+   "target": "路西法",
+   "match": "Lucifer"
   },
   {
-   "match": "Dodger",
-   "target": "道奇"
+   "category": "人物与存在",
+   "en": "Satan",
+   "target": "撒旦",
+   "match": "Satan|SATAN"
   },
   {
-   "match": "Ire",
+   "category": "人物与存在",
+   "en": "Tishtrya",
+   "target": "提什特里亚",
+   "match": "Tishtrya"
+  },
+  {
+   "category": "人物与存在",
+   "en": "Hafaza",
+   "target": "哈法札"
+  },
+  {
+   "category": "人物与存在",
+   "en": "The Ire",
    "target": "怒灵",
+   "match": "Ire",
    "exceptions": {
     "D400:1DADE/47": "译文换了断句，词在相邻一句"
    }
   },
   {
+   "category": "人物与存在",
+   "en": "The Dodger",
+   "target": "道奇",
+   "match": "Dodger"
+  },
+  {
+   "category": "人物与存在",
+   "en": "The Gnarl",
+   "target": "纳尔",
+   "match": "Gnarl"
+  },
+  {
+   "category": "人物与存在",
+   "en": "The Gardeners",
+   "target": "园丁",
+   "match": "Gardeners?"
+  },
+  {
+   "category": "人物与存在",
+   "en": "The Jailer",
+   "target": "狱卒"
+  },
+  {
+   "category": "人物与存在",
+   "en": "Almaz Dazaar",
+   "target": "阿尔马兹·达扎尔",
+   "note": "晨星神殿第一祭司",
    "match": "Almaz",
-   "target": "阿尔马兹"
+   "check": "阿尔马兹"
   },
   {
-   "match": "Shrive",
-   "target": "赦刃",
-   "also": [
-    "持刃者"
-   ],
-   "note": "武器名。Shrive bearer 译作“持刃者”"
+   "category": "人物与存在",
+   "en": "Pelador",
+   "target": "佩拉多",
+   "match": "Pelador"
   },
   {
-   "match": "Soulstone|SOULSTONE",
-   "target": "魂石",
-   "exceptions": {
-    "D400:27B14/13": "译文换了断句，词在相邻一句"
-   }
+   "category": "人物与存在",
+   "en": "Thomas",
+   "target": "托马斯"
   },
   {
-   "match": "Heled",
-   "target": "赫勒德"
+   "category": "人物与存在",
+   "en": "The Vine",
+   "target": "维恩"
   },
   {
-   "match": "Raquia",
+   "category": "人物与存在",
+   "en": "Gaziel",
+   "target": "加齐尔",
+   "note": "仆魔"
+  },
+  {
+   "category": "人物与存在",
+   "en": "Fecor",
+   "target": "费科尔",
+   "note": "仆魔"
+  },
+  {
+   "category": "人物与存在",
+   "en": "Anarazel",
+   "target": "阿纳拉泽尔",
+   "note": "仆魔"
+  },
+  {
+   "category": "人物与存在",
+   "en": "Minion",
+   "target": "仆魔"
+  },
+  {
+   "category": "人物与存在",
+   "en": "Yielder",
+   "target": "屈从者"
+  },
+  {
+   "category": "人物与存在",
+   "en": "Urge",
+   "target": "冲动者"
+  },
+  {
+   "category": "人物与存在",
+   "en": "Slanderer",
+   "target": "诽谤者"
+  },
+  {
+   "category": "人物与存在",
+   "en": "Servitor",
+   "target": "仆从"
+  },
+  {
+   "category": "人物与存在",
+   "en": "The Watchers",
+   "target": "守望者"
+  },
+  {
+   "category": "人物与存在",
+   "en": "Elohim",
+   "target": "埃洛希姆"
+  },
+  {
+   "category": "人物与存在",
+   "en": "Cherubim",
+   "target": "基路伯"
+  },
+  {
+   "category": "人物与存在",
+   "en": "Falshire Knights",
+   "target": "法尔郡骑士",
+   "match": "Falshire Knights"
+  },
+  {
+   "category": "人物与存在",
+   "en": "Templar",
+   "target": "圣殿骑士",
+   "match": "Templar"
+  },
+  {
+   "category": "人物与存在",
+   "en": "Supremacists of Revelation",
+   "target": "启示录至上派"
+  },
+  {
+   "category": "人物与存在",
+   "en": "Scroll Bearer",
+   "target": "持卷者",
+   "match": "Scroll Bearer"
+  },
+  {
+   "category": "人物与存在",
+   "en": "Shrive bearer",
+   "target": "持刃者"
+  },
+  {
+   "category": "人物与存在",
+   "en": "Sir Henry Godwin",
+   "target": "亨利·戈德温爵士",
+   "note": "剪报中的天文学家"
+  },
+  {
+   "category": "人物与存在",
+   "en": "Martin Clune",
+   "target": "马丁·克卢恩",
+   "note": "剪报中的记者"
+  },
+  {
+   "category": "人物与存在",
+   "en": "Ahriman",
+   "target": "阿里曼"
+  },
+  {
+   "category": "人物与存在",
+   "en": "Odysseus",
+   "target": "奥德修斯"
+  },
+  {
+   "category": "人物与存在",
+   "en": "Uther Pendragon",
+   "target": "尤瑟·潘德拉贡"
+  },
+  {
+   "category": "人物与存在",
+   "en": "Gorlois",
+   "target": "戈洛伊斯"
+  },
+  {
+   "category": "人物与存在",
+   "en": "Igerna",
+   "target": "伊格赖因"
+  },
+  {
+   "category": "人物与存在",
+   "en": "Merlin",
+   "target": "梅林"
+  },
+  {
+   "category": "人物与存在",
+   "en": "King Arthur",
+   "target": "亚瑟王"
+  },
+  {
+   "category": "人物与存在",
+   "en": "Parson Dodge",
+   "target": "道奇牧师"
+  },
+  {
+   "category": "人物与存在",
+   "en": "Lovelis",
+   "target": "洛弗利斯",
+   "note": "家族姓氏"
+  },
+  {
+   "category": "地点",
+   "en": "The Tower",
+   "target": "高塔"
+  },
+  {
+   "category": "地点",
+   "en": "Tower Gate",
+   "target": "塔门",
+   "match": "Tower Gates?"
+  },
+  {
+   "category": "地点",
+   "en": "Raysiel's Tower",
+   "target": "雷西尔之塔"
+  },
+  {
+   "category": "地点",
+   "en": "Heled",
+   "target": "赫勒德",
+   "note": "即人间",
+   "match": "Heled"
+  },
+  {
+   "category": "地点",
+   "en": "Raquia",
    "target": "拉奎亚",
-   "note": "正文里也写作“拉奎亚界”"
+   "match": "Raquia"
   },
   {
-   "match": "Arqua",
-   "target": "阿尔夸"
+   "category": "地点",
+   "en": "Arqua",
+   "target": "阿尔夸",
+   "match": "Arqua"
   },
   {
-   "match": "Sheol",
+   "category": "地点",
+   "en": "Sheol",
    "target": "冥府",
+   "match": "Sheol",
    "exceptions": {
     "D400:27B14/11": "译文换了断句，词在相邻一句"
    }
   },
   {
-   "match": "Tower Gates?",
-   "target": "塔门"
+   "category": "地点",
+   "en": "Divine Realm",
+   "target": "神性之界",
+   "match": "Divine Realm|Realm of Divinity"
   },
   {
-   "match": "Observatory",
-   "target": "天文台"
+   "category": "地点",
+   "en": "The Abyss",
+   "target": "深渊",
+   "match": "Abyss"
   },
   {
-   "match": "Mausoleum",
-   "target": "陵墓"
+   "category": "地点",
+   "en": "The Void",
+   "target": "虚空"
   },
   {
-   "match": "Falshire",
-   "target": "法尔郡"
+   "category": "地点",
+   "en": "Temple of the Morning Star",
+   "target": "晨星神殿",
+   "match": "Temple of the Morning Star"
   },
   {
-   "match": "Seals",
+   "category": "地点",
+   "en": "Chamber of the Soulstone",
+   "target": "魂石之室"
+  },
+  {
+   "category": "地点",
+   "en": "Observatory",
+   "target": "天文台",
+   "match": "Observatory"
+  },
+  {
+   "category": "地点",
+   "en": "Mausoleum",
+   "target": "陵墓",
+   "match": "Mausoleum"
+  },
+  {
+   "category": "地点",
+   "en": "Armoury",
+   "target": "军械库",
+   "match": "Armoury"
+  },
+  {
+   "category": "地点",
+   "en": "Lady Chapel",
+   "target": "圣母堂"
+  },
+  {
+   "category": "地点",
+   "en": "Ring of Eight",
+   "target": "八之环"
+  },
+  {
+   "category": "地点",
+   "en": "Falshire",
+   "target": "法尔郡",
+   "match": "Falshire"
+  },
+  {
+   "category": "地点",
+   "en": "St. Michael's",
+   "target": "圣米迦勒教堂"
+  },
+  {
+   "category": "地点",
+   "en": "St. Michael's Mount",
+   "target": "圣米迦勒山"
+  },
+  {
+   "category": "地点",
+   "en": "Cornwall",
+   "target": "康沃尔",
+   "match": "Cornwall"
+  },
+  {
+   "category": "地点",
+   "en": "Helston",
+   "target": "赫尔斯顿",
+   "match": "Helston"
+  },
+  {
+   "category": "地点",
+   "en": "Tintagel",
+   "target": "廷塔杰尔"
+  },
+  {
+   "category": "地点",
+   "en": "Castle Damelioc",
+   "target": "达梅利奥克城堡"
+  },
+  {
+   "category": "地点",
+   "en": "Talland",
+   "target": "塔兰"
+  },
+  {
+   "category": "地点",
+   "en": "Trewoofe",
+   "target": "特鲁夫"
+  },
+  {
+   "category": "地点",
+   "en": "Carn Kenidjack",
+   "target": "卡恩肯尼杰克"
+  },
+  {
+   "category": "地点",
+   "en": "Land's End",
+   "target": "兰兹角"
+  },
+  {
+   "category": "地点",
+   "en": "Lyonesse",
+   "target": "莱昂内斯"
+  },
+  {
+   "category": "地点",
+   "en": "Port Isaac",
+   "target": "艾萨克港"
+  },
+  {
+   "category": "地点",
+   "en": "Bornholm",
+   "target": "博恩霍尔姆岛"
+  },
+  {
+   "category": "地点",
+   "en": "Creed County",
+   "target": "克里德县"
+  },
+  {
+   "category": "地点",
+   "en": "Arkham",
+   "target": "阿卡姆"
+  },
+  {
+   "category": "地点",
+   "en": "The Delberry",
+   "target": "德尔伯里"
+  },
+  {
+   "category": "地点",
+   "en": "Rue de la Lenygoini",
+   "target": "勒尼戈因街",
+   "note": "另一封信拼作 Lenygoigne"
+  },
+  {
+   "category": "物品",
+   "en": "The Shrive",
+   "target": "赦刃",
+   "match": "Shrive",
+   "also": [
+    "持刃者"
+   ]
+  },
+  {
+   "category": "物品",
+   "en": "Eternity, the Dragon Sword",
+   "target": "“永恒”，龙之剑"
+  },
+  {
+   "category": "物品",
+   "en": "Sword of the Dragon",
+   "target": "龙之剑",
+   "match": "Dragon Sword|Sword of the Dragon"
+  },
+  {
+   "category": "物品",
+   "en": "Sword Eternal",
+   "target": "永恒之剑",
+   "match": "Sword Eternal"
+  },
+  {
+   "category": "物品",
+   "en": "The Dragon Helm",
+   "target": "龙盔",
+   "match": "Dragon Helm"
+  },
+  {
+   "category": "物品",
+   "en": "Aelf's Blade",
+   "target": "艾尔夫之刃"
+  },
+  {
+   "category": "物品",
+   "en": "Aelf's Dagger",
+   "target": "艾尔夫的匕首"
+  },
+  {
+   "category": "物品",
+   "en": "Aelf's Breastplate",
+   "target": "艾尔夫的胸甲"
+  },
+  {
+   "category": "物品",
+   "en": "The Soulstone",
+   "target": "魂石",
+   "match": "Soulstone|SOULSTONE",
+   "exceptions": {
+    "D400:27B14/13": "译文换了断句，词在相邻一句"
+   }
+  },
+  {
+   "category": "物品",
+   "en": "The Key of Tears",
+   "target": "泪之钥",
+   "match": "Key of Tears"
+  },
+  {
+   "category": "物品",
+   "en": "The Spirit Ring",
+   "target": "灵魂戒指",
+   "match": "Spirit Ring"
+  },
+  {
+   "category": "物品",
+   "en": "Device of Passing",
+   "target": "通行之器",
+   "match": "Device of Passing"
+  },
+  {
+   "category": "物品",
+   "en": "Florentine's Staff",
+   "target": "弗洛伦廷的法杖"
+  },
+  {
+   "category": "物品",
+   "en": "Florentine's Tower Mask",
+   "target": "弗洛伦廷的高塔面具"
+  },
+  {
+   "category": "物品",
+   "en": "Perdition Shield",
+   "target": "毁灭之盾"
+  },
+  {
+   "category": "物品",
+   "en": "Power of Dominion",
+   "target": "统御之力"
+  },
+  {
+   "category": "物品",
+   "en": "Wings of Angels",
+   "target": "天使之翼"
+  },
+  {
+   "category": "物品",
+   "en": "Holy Relics",
+   "target": "圣物"
+  },
+  {
+   "category": "物品",
+   "en": "Seal Fragments",
+   "target": "封印碎片"
+  },
+  {
+   "category": "物品",
+   "en": "Colt-45",
+   "target": "柯尔特 .45"
+  },
+  {
+   "category": "物品",
+   "en": "Colt-45 magazine",
+   "target": "柯尔特 .45 弹匣"
+  },
+  {
+   "category": "物品",
+   "en": "Shotgun",
+   "target": "霰弹枪"
+  },
+  {
+   "category": "物品",
+   "en": "Cartridges",
+   "target": "霰弹"
+  },
+  {
+   "category": "物品",
+   "en": "Bullet",
+   "target": "子弹"
+  },
+  {
+   "category": "物品",
+   "en": "Magical Torch",
+   "target": "魔法火把"
+  },
+  {
+   "category": "物品",
+   "en": "Wand",
+   "target": "魔杖"
+  },
+  {
+   "category": "物品",
+   "en": "Staff",
+   "target": "法杖"
+  },
+  {
+   "category": "物品",
+   "en": "Sword",
+   "target": "剑"
+  },
+  {
+   "category": "物品",
+   "en": "Shield",
+   "target": "盾牌"
+  },
+  {
+   "category": "物品",
+   "en": "Helm",
+   "target": "头盔"
+  },
+  {
+   "category": "物品",
+   "en": "Mask",
+   "target": "面具"
+  },
+  {
+   "category": "物品",
+   "en": "Tiara",
+   "target": "冠冕"
+  },
+  {
+   "category": "物品",
+   "en": "Armlet",
+   "target": "臂环"
+  },
+  {
+   "category": "物品",
+   "en": "Ring",
+   "target": "戒指"
+  },
+  {
+   "category": "物品",
+   "en": "Pendant",
+   "target": "吊坠"
+  },
+  {
+   "category": "物品",
+   "en": "Spectacles",
+   "target": "眼镜"
+  },
+  {
+   "category": "物品",
+   "en": "Earplugs",
+   "target": "耳塞"
+  },
+  {
+   "category": "物品",
+   "en": "Orb",
+   "target": "宝珠"
+  },
+  {
+   "category": "物品",
+   "en": "Gem",
+   "target": "宝石"
+  },
+  {
+   "category": "物品",
+   "en": "Coloured Gem",
+   "target": "彩色宝石"
+  },
+  {
+   "category": "物品",
+   "en": "Jewel",
+   "target": "珠宝"
+  },
+  {
+   "category": "物品",
+   "en": "Amber",
+   "target": "琥珀"
+  },
+  {
+   "category": "物品",
+   "en": "Crystal",
+   "target": "水晶"
+  },
+  {
+   "category": "物品",
+   "en": "The Green Crystals",
+   "target": "绿水晶"
+  },
+  {
+   "category": "物品",
+   "en": "Statuette",
+   "target": "小雕像"
+  },
+  {
+   "category": "物品",
+   "en": "Chalice",
+   "target": "圣杯"
+  },
+  {
+   "category": "物品",
+   "en": "Mortar",
+   "target": "研钵"
+  },
+  {
+   "category": "物品",
+   "en": "Pestle",
+   "target": "研杵"
+  },
+  {
+   "category": "物品",
+   "en": "Mortar and Pestle",
+   "target": "研钵与研杵"
+  },
+  {
+   "category": "物品",
+   "en": "Flask",
+   "target": "烧瓶"
+  },
+  {
+   "category": "物品",
+   "en": "Flask and Powder",
+   "target": "烧瓶与粉末"
+  },
+  {
+   "category": "物品",
+   "en": "Vial",
+   "target": "小瓶"
+  },
+  {
+   "category": "物品",
+   "en": "Bowl and Powder",
+   "target": "碗与粉末"
+  },
+  {
+   "category": "物品",
+   "en": "Bowl and Snow",
+   "target": "碗与雪"
+  },
+  {
+   "category": "物品",
+   "en": "Water-pipe",
+   "target": "水烟壶"
+  },
+  {
+   "category": "物品",
+   "en": "Tinder",
+   "target": "火绒"
+  },
+  {
+   "category": "物品",
+   "en": "Flint",
+   "target": "燧石"
+  },
+  {
+   "category": "物品",
+   "en": "Cylinder",
+   "target": "圆筒"
+  },
+  {
+   "category": "物品",
+   "en": "Matchbox",
+   "target": "火柴盒"
+  },
+  {
+   "category": "物品",
+   "en": "Lamp",
+   "target": "灯"
+  },
+  {
+   "category": "物品",
+   "en": "Magnifying Glass",
+   "target": "放大镜"
+  },
+  {
+   "category": "物品",
+   "en": "Fan",
+   "target": "扇子"
+  },
+  {
+   "category": "物品",
+   "en": "Feather",
+   "target": "羽毛"
+  },
+  {
+   "category": "物品",
+   "en": "Pipes",
+   "target": "排箫"
+  },
+  {
+   "category": "物品",
+   "en": "Quill & Ink",
+   "target": "羽毛笔与墨水"
+  },
+  {
+   "category": "物品",
+   "en": "Coin",
+   "target": "硬币"
+  },
+  {
+   "category": "物品",
+   "en": "Die",
+   "target": "骰子"
+  },
+  {
+   "category": "物品",
+   "en": "Beer",
+   "target": "啤酒"
+  },
+  {
+   "category": "物品",
+   "en": "Haunch",
+   "target": "腿肉"
+  },
+  {
+   "category": "物品",
+   "en": "Goo",
+   "target": "黏液"
+  },
+  {
+   "category": "物品",
+   "en": "Brain",
+   "target": "大脑"
+  },
+  {
+   "category": "物品",
+   "en": "Ace of Spades",
+   "target": "黑桃 A"
+  },
+  {
+   "category": "物品",
+   "en": "Key",
+   "target": "钥匙"
+  },
+  {
+   "category": "物品",
+   "en": "Coloured Key",
+   "target": "彩色钥匙"
+  },
+  {
+   "category": "物品",
+   "en": "Study key",
+   "target": "书房钥匙"
+  },
+  {
+   "category": "物品",
+   "en": "Ladies chamber key",
+   "target": "女士卧室钥匙"
+  },
+  {
+   "category": "物品",
+   "en": "Key to cupboard",
+   "target": "橱柜钥匙"
+  },
+  {
+   "category": "物品",
+   "en": "Lever key",
+   "target": "拉杆钥匙"
+  },
+  {
+   "category": "物品",
+   "en": "Outhouse key",
+   "target": "外屋钥匙"
+  },
+  {
+   "category": "物品",
+   "en": "Tiny room key",
+   "target": "小房间钥匙"
+  },
+  {
+   "category": "物品",
+   "en": "Wardrobe key",
+   "target": "衣柜钥匙"
+  },
+  {
+   "category": "文件与地图",
+   "en": "Journal",
+   "target": "日志"
+  },
+  {
+   "category": "文件与地图",
+   "en": "Florentines Journal (part 3)",
+   "target": "弗洛伦廷的日志（第三部分）"
+  },
+  {
+   "category": "文件与地图",
+   "en": "Notebook",
+   "target": "笔记本"
+  },
+  {
+   "category": "文件与地图",
+   "en": "Scrapbook",
+   "target": "剪贴簿"
+  },
+  {
+   "category": "文件与地图",
+   "en": "News Cutting",
+   "target": "剪报"
+  },
+  {
+   "category": "文件与地图",
+   "en": "Letter",
+   "target": "信"
+  },
+  {
+   "category": "文件与地图",
+   "en": "Cottage Letter",
+   "target": "农舍信件"
+  },
+  {
+   "category": "文件与地图",
+   "en": "Note",
+   "target": "便条"
+  },
+  {
+   "category": "文件与地图",
+   "en": "Parchment",
+   "target": "羊皮纸"
+  },
+  {
+   "category": "文件与地图",
+   "en": "Scroll",
+   "target": "卷轴"
+  },
+  {
+   "category": "文件与地图",
+   "en": "List",
+   "target": "名单"
+  },
+  {
+   "category": "文件与地图",
+   "en": "Sketch",
+   "target": "草图"
+  },
+  {
+   "category": "文件与地图",
+   "en": "Starchart",
+   "target": "星图"
+  },
+  {
+   "category": "文件与地图",
+   "en": "Rune guide",
+   "target": "符文指南"
+  },
+  {
+   "category": "文件与地图",
+   "en": "Map of the House",
+   "target": "宅邸地图"
+  },
+  {
+   "category": "文件与地图",
+   "en": "Map of the Mausoleum",
+   "target": "陵墓地图"
+  },
+  {
+   "category": "文件与地图",
+   "en": "Map of Graveyard Maze",
+   "target": "墓地迷宫地图"
+  },
+  {
+   "category": "文件与地图",
+   "en": "Map of Raquia Maze",
+   "target": "拉奎亚迷宫地图"
+  },
+  {
+   "category": "文件与地图",
+   "en": "Map of Caverns",
+   "target": "洞穴地图"
+  },
+  {
+   "category": "文件与地图",
+   "en": "Map of Tower (incomplete)",
+   "target": "高塔地图（不完整）"
+  },
+  {
+   "category": "文件与地图",
+   "en": "Map of Tower (complete)",
+   "target": "高塔地图（完整）"
+  },
+  {
+   "category": "文件与地图",
+   "en": "The Pit and the Pendulum",
+   "target": "陷坑与钟摆",
+   "note": "埃德加·爱伦·坡"
+  },
+  {
+   "category": "文件与地图",
+   "en": "The Anatomy of Grief",
+   "target": "悲伤剖析",
+   "note": "原书脊难以辨认"
+  },
+  {
+   "category": "概念",
+   "en": "Realm",
+   "target": "界",
+   "note": "单独出现时也用“界域”"
+  },
+  {
+   "category": "概念",
+   "en": "The Seven Seals",
+   "target": "七道封印"
+  },
+  {
+   "category": "概念",
+   "en": "Seal",
    "target": "封印",
+   "match": "Seals",
    "exceptions": {
     "D400:27F26/11": "译文换了断句，词在相邻一句"
    }
   },
   {
-   "match": "Tishtrya",
-   "target": "提什特里亚"
+   "category": "概念",
+   "en": "Shard",
+   "target": "碎片"
   },
   {
-   "match": "Satan|SATAN",
-   "target": "撒旦"
+   "category": "概念",
+   "en": "The One Power",
+   "target": "唯一之力",
+   "match": "One Power"
   },
   {
-   "match": "Cornwall",
-   "target": "康沃尔"
+   "category": "概念",
+   "en": "Power of the Light",
+   "target": "光明之力"
   },
   {
-   "match": "Templar",
-   "target": "圣殿骑士"
+   "category": "概念",
+   "en": "The Balance",
+   "target": "平衡"
+  },
+  {
+   "category": "概念",
+   "en": "Prophecy",
+   "target": "预言",
+   "match": "Prophecy"
+  },
+  {
+   "category": "概念",
+   "en": "The Gathering",
+   "target": "聚合",
+   "match": "Gathering"
+  },
+  {
+   "category": "概念",
+   "en": "The Thread",
+   "target": "命丝"
+  },
+  {
+   "category": "概念",
+   "en": "The Weave",
+   "target": "命网",
+   "match": "the Weave"
+  },
+  {
+   "category": "概念",
+   "en": "Host",
+   "target": "宿主"
+  },
+  {
+   "category": "概念",
+   "en": "Right of Passage",
+   "target": "通行之权",
+   "match": "Right of Passage"
+  },
+  {
+   "category": "概念",
+   "en": "Ward",
+   "target": "结界",
+   "note": "指护身之物时译作“守护符”"
+  },
+  {
+   "category": "概念",
+   "en": "Guardian",
+   "target": "守护者"
+  },
+  {
+   "category": "概念",
+   "en": "Brand",
+   "target": "烙印"
+  },
+  {
+   "category": "概念",
+   "en": "Sensitive",
+   "target": "灵感者"
+  },
+  {
+   "category": "概念",
+   "en": "Faculty 'X'",
+   "target": "X 能力"
+  },
+  {
+   "category": "概念",
+   "en": "Psychokinesis",
+   "target": "念动力"
+  },
+  {
+   "category": "概念",
+   "en": "Intuition",
+   "target": "直觉"
+  },
+  {
+   "category": "概念",
+   "en": "The Noosphere",
+   "target": "心智圈",
+   "match": "Noosphere"
+  },
+  {
+   "category": "概念",
+   "en": "Lucid Dreams",
+   "target": "清醒梦"
+  },
+  {
+   "category": "概念",
+   "en": "Rite of Inperception",
+   "target": "隐匿仪式"
+  },
+  {
+   "category": "概念",
+   "en": "Last Rite",
+   "target": "最后仪式"
+  },
+  {
+   "category": "概念",
+   "en": "Third Periapt of the Assembly",
+   "target": "议会第三护符",
+   "note": "R.J. 的头衔"
+  },
+  {
+   "category": "概念",
+   "en": "Prince of Light",
+   "target": "光明之君"
+  },
+  {
+   "category": "概念",
+   "en": "Prince of Darkness",
+   "target": "黑暗之君"
   }
  ]
 }

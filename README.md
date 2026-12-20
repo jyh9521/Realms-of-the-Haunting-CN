@@ -1,14 +1,14 @@
-# 《幽冥领域》简体中文补丁
+# 《幽魂之境》简体中文补丁
 
 1996 年的 DOS 游戏 *Realms of the Haunting* 的非官方简体中文补丁，针对 Steam 版制作。
 
-当前是测试版 9：界面、对白、物品说明、过场字幕、文档页、地图、墙面文字、章节标题和开场引言都已译成中文，离线检查通过，**还没有完整通关测试**，译文也还在校对。
+当前是测试版 10：界面、对白、物品说明、过场字幕、文档页、地图、墙面文字、章节标题和开场引言都已译成中文，离线检查通过，**还没有完整通关测试**，译文也还在校对。
 
 ## 安装
 
 需要 Steam 版游戏，文件未经其他补丁修改。安装脚本会逐个核对，不符就停下，不动任何文件。
 
-1. 退出游戏，解压 `ROTH-CN-test9.zip`
+1. 退出游戏，解压 `ROTH-CN-test10.zip`
 2. 右键 `安装汉化.bat`，选择“以管理员身份运行”
 3. 照常从 Steam 启动
 
@@ -57,6 +57,7 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1 -GameDir "D:\SteamLibrary
 - [图片文字](docs/image-text.md)
 - [已知问题](docs/KNOWN_ISSUES.md)
 - [测试记录](docs/ACCEPTANCE.md)
+- [名词表](docs/GLOSSARY.md)
 - [译文风格](locales/zh-CN/STYLE.md)
 - [进度与待办](docs/PROGRESS.md)
 

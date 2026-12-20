@@ -43,11 +43,11 @@ work/img-venv/Scripts/python tools/film_text.py "<游戏目录>/DATA/GDV" locale
 3. 生成游戏文件并读回核对
 
 ```powershell
-python tools/build.py --orig orig --catalog locales/zh-CN/catalog.json --font third_party/GameHanFont-12px/GameHanFont-12px.bdf --pages work/pages_cn --closeups work/closeups --out work/build9
+python tools/build.py --orig orig --catalog locales/zh-CN/catalog.json --font third_party/GameHanFont-12px/GameHanFont-12px.bdf --pages work/pages_cn --closeups work/closeups --out work/build10
 ```
 
 ```powershell
-python tools/verify.py --orig orig --catalog locales/zh-CN/catalog.json --build work/build9 --pages work/pages_cn --closeups work/closeups
+python tools/verify.py --orig orig --catalog locales/zh-CN/catalog.json --build work/build10 --pages work/pages_cn --closeups work/closeups
 ```
 
 ```powershell
@@ -57,7 +57,7 @@ python tools/film_check.py orig/ROTH.EXE "<游戏目录>/DATA/GDV" work/films
 4. 打包
 
 ```powershell
-python tools/package.py work/build9 work/films work/textures build/ROTH-CN-test9 "测试版 9（图片文字、物品栏残留）"
+python tools/package.py work/build10 work/films work/textures build/ROTH-CN-test10 "测试版 10（译名、按键说明、名词表）"
 ```
 
 改了译文或排版后要重跑对应的绘制步骤，`build.py` 只检查图片是否齐全，不会发现图片过期。文档页和贴图可以在命令末尾加编号只画那几张，预览图里依次是原图、去字底图和中文版。贴图只画一部分时不会更新补丁数据，打包前要完整跑一次。

@@ -1,6 +1,6 @@
 #Requires -Version 5.1
 <#
-  《幽冥领域》(Realms of the Haunting) 简体中文补丁安装/卸载脚本
+  《幽魂之境》(Realms of the Haunting) 简体中文补丁安装/卸载脚本
   用法（需要管理员权限的 PowerShell）：
     安装：  .\install.ps1 [-GameDir "游戏安装目录"]
     卸载：  .\install.ps1 -Uninstall [-GameDir "游戏安装目录"]

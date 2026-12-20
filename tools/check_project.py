@@ -56,14 +56,23 @@ def main():
 
     terms = load('glossary.json')['terms']
     used = 0
+    names = {u['source'].strip().rstrip('.'): u['target'] for u in units if 'item name' in u['context']}
     for t in terms:
+        # a name shown in the inventory or topic list has to be exactly the agreed one
+        if t['en'] in names and names[t['en']].strip('“”') != t['target'].strip('“”') and not names[t['en']].startswith(t['target']):
+            errors.append('glossary: %s is shown as %s' % (t['en'], names[t['en']]))
+        if 'match' not in t:
+            continue
         rx = re.compile(r'\b(?:%s)\b' % t['match'])
         for u in units:
             if u['disposition'] != 'translated' or not rx.search(u['source']):
                 continue
             used += 1
-            if not any(z in u['target'].replace('\n', '') for z in [t['target']] + t.get('also', [])) and u['id'] not in t.get('exceptions', {}):
-                errors.append('%s: "%s" is not %s' % (u['id'], rx.search(u['source']).group(), t['target']))
+            if not any(z in u['target'].replace('\n', '') for z in [t.get('check', t['target'])] + t.get('also', [])) and u['id'] not in t.get('exceptions', {}):
+                errors.append('%s: "%s" is not %s' % (u['id'], rx.search(u['source']).group(), t.get('check', t['target'])))
+    import glossary
+    if not os.path.exists(glossary.OUT) or open(glossary.OUT, encoding='utf-8').read() != glossary.text():
+        errors.append('docs/GLOSSARY.md is out of date: run tools/glossary.py')
     print('glossary: %d terms, %d uses checked' % (len(terms), used))
 
     inv = load('images.json')['assets']
