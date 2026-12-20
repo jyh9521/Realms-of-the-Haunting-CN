@@ -51,13 +51,17 @@ python tools/verify.py --orig orig --catalog locales/zh-CN/catalog.json --build 
 ```
 
 ```powershell
+python tools/subtitle_check.py work/build11/ROTH.EXE locales/zh-CN/catalog.json
+```
+
+```powershell
 python tools/film_check.py orig/ROTH.EXE "<游戏目录>/DATA/GDV" work/films
 ```
 
 4. 打包
 
 ```powershell
-python tools/package.py work/build11 work/films work/textures build/ROTH-CN-test14 "测试版 14（Tab 开关物品栏）"
+python tools/package.py work/build11 work/films work/textures build/ROTH-CN-test15 "测试版 15（放大过场字幕）"
 ```
 
 改了译文或排版后要重跑对应的绘制步骤，`build.py` 只检查图片是否齐全，不会发现图片过期。文档页和贴图可以在命令末尾加编号只画那几张，预览图里依次是原图、去字底图和中文版。贴图只画一部分时不会更新补丁数据，打包前要完整跑一次。视频可以在末尾加名字只重画那几段，如 `ECREDITS`，补丁数据会一起更新。

@@ -44,6 +44,7 @@ EXPECT = {
     0x1EE94: bytes.fromhex('b816000000'),
     **{a: bytes.fromhex('b90b000000') for a in (0x24534, 0x245B7, 0x245D4, 0x24778)},
     0x1FE64: bytes.fromhex('8d47ff'),
+    0x1FDDE: bytes.fromhex('6a028d95b0fbffff'),
     FONT_HDR + 2: bytes.fromhex('0b00'),
 }
 
@@ -422,11 +423,170 @@ def patch_strings(b, moved):
     """moved: [(address of the imm32 that points at the string, new bytes)]."""
     p = MOVED_STRINGS
     for ref, text in moved:
-        assert p + len(text) + 1 <= CODE_BASE + 4096, 'no room for moved strings'
+        assert p + len(text) + 1 <= FILM_HOOK, 'no room for moved strings'
         b.write_raw(p, text + b'\0')
         b.write(ref, b'\0' * 4)   # drops the old fixup
         b.add_fixup(ref, p)
         p += len(text) + 1
+
+
+FILM_HOOK = CODE_BASE + 0xC00    # film subtitles at twice the size on 640-pixel screens
+FILM_BUF = 0xD0000               # object 5: one subtitle at its normal size, 320 x 32
+FILM_WRAP = 330                  # the layout keeps 12 pixels free, so 26 characters fit
+# The film itself is doubled on these screens, the subtitle was not. It is laid out
+# and drawn at the normal size, then doubled with the Scale2x rule, which rounds
+# the corners of slanted strokes. At [0x91cac] is the height of the film: a picture
+# taller than the usual 280 rows gets its line below it, if there is room.
+FILM_ASM = """
+    cmp dword ptr [0x85498], 640
+    jb f_small
+    cmp dword ptr [0x854a0], 400
+    jae f_big
+f_small:
+    push 2
+    lea edx, [ebp - 0x450]
+    jmp 0x1fde6
+f_big:
+    movzx eax, bl
+    mov al, byte ptr [eax + 0x83b4c]
+    mov byte ptr [0x82040], al
+    push esi
+    mov edi, dword ptr [0x854a0]
+    shr edi, 1
+    add edi, 144
+    cmp dword ptr [0x854a0], 480
+    jb f_film
+    add edi, 8
+f_film:
+    mov eax, dword ptr [0x91cac]
+    cmp eax, 280
+    jbe f_placed
+    add eax, dword ptr [0x854a0]
+    shr eax, 1
+    inc eax
+    inc eax
+    lea edx, [eax + 28]
+    cmp edx, dword ptr [0x854a0]
+    ja f_placed
+    mov edi, eax
+f_placed:
+    push 2
+    lea edx, [ebp - 0x450]
+    mov ebx, dword ptr [ebp - 0xc]
+    mov ecx, {wrap}
+    lea eax, [ebp - 0x50]
+    call 0x1f3d3
+    push edi
+    xor eax, eax
+    mov edi, {buf}
+    mov ecx, 2560
+    rep stosd dword ptr es:[edi], eax
+    mov eax, dword ptr [ebp - 0x40]
+    mov edx, {buf}
+    sub edx, {shift}
+    mov ebx, 320
+    mov ecx, 12
+    call 0x14d04
+    mov edi, dword ptr [esp]
+    inc edi
+    mov edx, dword ptr [0x85498]
+    imul edi, edx
+    add edi, dword ptr [0x90a98]
+    lea eax, [edx - 640]
+    shr eax, 1
+    mov dword ptr [ebp - 0x14], eax
+    add edi, eax
+    mov esi, {buf}
+    add esi, 320
+    mov eax, dword ptr [esp]
+    add eax, 2
+    mov dword ptr [ebp - 4], eax
+    mov eax, dword ptr [ebp - 0x48]
+    inc eax
+    push eax
+f_row:
+    mov eax, dword ptr [ebp - 4]
+    cmp eax, dword ptr [0x854a0]
+    jae f_drawn
+    push edi
+    push 320
+f_pixel:
+    mov al, byte ptr [esi]
+    mov ah, al
+    mov bl, byte ptr [esi - 320]
+    mov bh, byte ptr [esi + 320]
+    mov cl, byte ptr [esi - 1]
+    mov ch, byte ptr [esi + 1]
+    mov word ptr [edi], ax
+    mov word ptr [edi + edx], ax
+    cmp bl, bh
+    je f_next
+    cmp cl, ch
+    je f_next
+    cmp cl, bl
+    jne f_tr
+    mov byte ptr [edi], cl
+f_tr:
+    cmp ch, bl
+    jne f_bl
+    mov byte ptr [edi + 1], ch
+f_bl:
+    cmp cl, bh
+    jne f_br
+    mov byte ptr [edi + edx], cl
+f_br:
+    cmp ch, bh
+    jne f_next
+    mov byte ptr [edi + edx + 1], ch
+f_next:
+    inc esi
+    add edi, 2
+    dec dword ptr [esp]
+    jnz f_pixel
+    pop eax
+    pop edi
+    lea edi, [edi + edx*2]
+    add dword ptr [ebp - 4], 2
+    dec dword ptr [esp]
+    jnz f_row
+f_drawn:
+    pop eax
+    sub dword ptr [ebp - 4], 2
+    mov ecx, dword ptr [ebp - 0x14]
+    mov eax, dword ptr [ebp - 0x50]
+    sub eax, {shift}
+    lea eax, [ecx + eax*2]
+    mov dword ptr [ebp - 0x14], eax
+    mov ebx, dword ptr [ebp - 0x4c]
+    sub ebx, {shift}
+    lea ebx, [ecx + ebx*2]
+    cmp ebx, edx
+    jbe f_right
+    mov ebx, edx
+f_right:
+    mov dword ptr [ebp - 0x10], ebx
+    pop edi
+    inc edi
+    pop esi
+    jmp 0x1fe6e
+"""
+
+
+def patch_film(b):
+    ks = keystone.Ks(keystone.KS_ARCH_X86, keystone.KS_MODE_32)
+    src = FILM_ASM.format(wrap=FILM_WRAP, shift=(FILM_WRAP - 320) // 2, buf=FILM_BUF)
+    enc = bytes(ks.asm(src, FILM_HOOK)[0])
+    assert FILM_HOOK + len(enc) <= CODE_BASE + 4096
+    assert b.add_object(FILM_BUF, bytes(3 * 4096)) == 4
+    b.write_raw(FILM_HOOK, enc)
+    for val, count in ((0x85498, 2), (0x854A0, 6), (0x83B4C, 1), (0x82040, 1),
+                       (0x91CAC, 1), (0x90A98, 1), (FILM_BUF, 3)):
+        pat = struct.pack('<I', val)
+        at = [i for i in range(len(enc) - 3) if enc[i:i + 4] == pat]
+        assert len(at) == count, (hex(val), len(at))
+        for i in at:
+            b.add_fixup(FILM_HOOK + i, val)
+    b.write(0x1FDDE, jmp_rel(0x1FDDE, FILM_HOOK, 8))
 
 
 def jmp_rel(frm, to, total):
@@ -476,6 +636,7 @@ def build(orig_path, glyph_blob, out_path, moved=()):
     patch_look(b)
     patch_tab(b)
     patch_strings(b, moved)
+    patch_film(b)
     # line height 11 -> 12
     b.write(0x1F547, bytes([LINE_H]))
     b.write(0x1F603, bytes([LINE_H]))
