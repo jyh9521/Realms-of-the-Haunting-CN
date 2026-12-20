@@ -52,28 +52,56 @@ def strength(rgb, fill, core, colour):
     return float(np.clip(((rgb[core] - fill[core]) * d).sum() / max((d * d).sum(), 1), 0, 1))
 
 
+def shift(rgb, c, mask, box, grey):
+    """Movement of the surroundings of the caption since frame `c`, as one affine map."""
+    y0, y1, x0, x1 = box
+    seen = cv2.erode((mask == 0).astype(np.uint8), np.ones((5, 5), np.uint8))[y0:y1, x0:x1] * 255
+    m = np.eye(2, 3, dtype=np.float32)
+    try:
+        _, m = cv2.findTransformECC(grey(rgb)[y0:y1, x0:x1], grey(c)[y0:y1, x0:x1], m, cv2.MOTION_AFFINE,
+                                    (cv2.TERM_CRITERIA_COUNT | cv2.TERM_CRITERIA_EPS, 120, 1e-5), seen, 5)
+    except cv2.error:
+        return None
+    yy, xx = np.mgrid[:rgb.shape[0], :rgb.shape[1]].astype(np.float32)
+    u, v = xx - x0, yy - y0
+    return np.dstack([m[0, 0] * u + m[0, 1] * v + m[0, 2] - u, m[1, 0] * u + m[1, 1] * v + m[1, 2] - v])
+
+
 def carry(rgb, fill, mask, clean):
     """Fill the strokes from neighbouring frames of the shot that have no caption.
 
     The frame closest to this one is bent to follow the movement since then.
+    Strokes on something that was not there in that frame are filled from their rims.
     """
     grey = lambda a: cv2.GaussianBlur(np.clip(a, 0, 255).astype(np.uint8), (0, 0), 1.2)[..., 1]
     near = (cv2.dilate(mask, np.ones((9, 9), np.uint8)) > 0) & (mask == 0)
+    ys, xs = np.nonzero(mask)
+    box = max(0, ys.min() - 40), min(mask.shape[0], ys.max() + 40), max(0, xs.min() - 30), min(mask.shape[1], xs.max() + 30)
+    out = mask > 0
+    w = cv2.GaussianBlur((~out).astype(np.float32), (0, 0), 5) + 1e-4
+    yy, xx = np.mgrid[:rgb.shape[0], :rgb.shape[1]].astype(np.float32)
     best = None
     for c in clean:
         flow = cv2.calcOpticalFlowFarneback(grey(fill), grey(c), None, 0.5, 4, 21, 4, 7, 1.5, 0)
-        out = mask > 0
-        w = cv2.GaussianBlur((~out).astype(np.float32), (0, 0), 5) + 1e-4
         flow = np.dstack([np.where(out, cv2.GaussianBlur(flow[..., i] * ~out, (0, 0), 5) / w, flow[..., i]) for i in (0, 1)])
-        yy, xx = np.mgrid[:rgb.shape[0], :rgb.shape[1]].astype(np.float32)
-        got = cv2.remap(c.astype(np.float32), xx + flow[..., 0].astype(np.float32), yy + flow[..., 1].astype(np.float32),
-                        cv2.INTER_NEAREST, borderMode=cv2.BORDER_REPLICATE)
-        diff = rgb - got
-        off = cv2.GaussianBlur(diff * ~out[..., None], (0, 0), 5) / w[..., None]
-        score = np.abs(diff - off)[near].mean()
-        if best is None or score < best[0]:
-            best = score, np.where(out[..., None], got + np.clip(off, -60, 60), rgb)
-    return best[1]
+        for f in (flow, shift(rgb, c, mask, box, grey)):
+            if f is None:
+                continue
+            got = cv2.remap(c.astype(np.float32), xx + f[..., 0].astype(np.float32), yy + f[..., 1].astype(np.float32),
+                            cv2.INTER_NEAREST, borderMode=cv2.BORDER_REPLICATE)
+            diff = rgb - got
+            off = cv2.GaussianBlur(diff * ~out[..., None], (0, 0), 5) / w[..., None]
+            score = np.abs(diff - off)[near].mean()
+            if best is None or score < best[0]:
+                best = score, np.where(out[..., None], got + np.clip(off, -60, 60), rgb), np.abs(diff).mean(2)
+    got, miss = best[1], best[2]
+    n, lab = cv2.connectedComponents(mask, connectivity=8)
+    for i in range(1, n):
+        part = (lab == i).astype(np.uint8)
+        rim = (cv2.dilate(part, np.ones((7, 7), np.uint8)) > 0) & ~out
+        if rim.any() and miss[rim].mean() > 45 and rgb[rim].mean(1).std() < miss[rim].mean():
+            got = np.where(part[..., None] > 0, fill, got)
+    return got
 
 
 def overlay(film, spec, target, root):
@@ -101,7 +129,7 @@ def overlay(film, spec, target, root):
         step = h // idx.shape[0]
         rgb = rgb_of(pal, idx)
         o, n = old[::step], new.reshape(-1, step, W).mean(1)
-        mask = cv2.dilate((o > 0.12).astype(np.uint8), np.ones((3, 3), np.uint8))
+        mask = cv2.dilate((o > 0.12).astype(np.uint8), np.ones((5, 5) if style.get('clean') else (3, 3), np.uint8))
         fill = cv2.inpaint(np.clip(rgb, 0, 255).astype(np.uint8), mask, 3, cv2.INPAINT_TELEA).astype(np.float32)
         if plate:
             clean = film.rgb(plate)

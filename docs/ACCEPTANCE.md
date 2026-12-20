@@ -1,10 +1,10 @@
 # 测试记录
 
-## 测试版 12
+## 测试版 13
 
 | 项目 | 值 |
 |---|---|
-| 安装包 | `ROTH-CN-test12.zip`，SHA-256 `9b32eaa5768a5ca59da9c68481a63274f6d9b8cd3e929a5ef99e914e26622c34` |
+| 安装包 | `ROTH-CN-test13.zip`，SHA-256 `578fd5f2b23bc78cb6dff0cdee77e7424b9c734a6d5f86967ceed7926610896e` |
 | 原始输入 | `inputs.json` 列出的 Steam 版文件 |
 | 环境 | Windows 11 Pro 26300，Python 3.15.2，Windows PowerShell 5.1 |
 | 日期 | 2026-12-20 |

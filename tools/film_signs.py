@@ -93,6 +93,26 @@ def track(film, ref, quad, frames, motion=cv2.MOTION_HOMOGRAPHY, sigma=1.5, regi
     return found
 
 
+def follow(film, ref, outline, frames, sigma=1.5):
+    """Like `track`, for an object that only shifts and turns a little: every frame is searched on its own."""
+    base = grey(canvas(film, ref), sigma)
+    region = np.zeros((CH, CW), np.uint8)
+    cv2.fillPoly(region, [np.int32(outline)], 1)
+    (x0, y0), (x1, y1) = np.min(outline, 0), np.max(outline, 0)
+    found = {}
+    for k in frames:
+        target = grey(canvas(film, k), sigma)
+        r = cv2.matchTemplate(cv2.copyMakeBorder(target, 60, 60, 60, 60, cv2.BORDER_REPLICATE), base[y0:y1, x0:x1],
+                              cv2.TM_CCOEFF_NORMED, mask=region[y0:y1, x0:x1].astype(np.float32))
+        r[~np.isfinite(r)] = -1
+        x, y = cv2.minMaxLoc(r)[3]
+        m = np.float32([[1, 0, x - 60 - x0], [0, 1, y - 60 - y0]])
+        _, m = cv2.findTransformECC(base, target, m, cv2.MOTION_AFFINE,
+                                    (cv2.TERM_CRITERIA_EPS | cv2.TERM_CRITERIA_COUNT, 300, 1e-6), region, 3)
+        found[k] = np.vstack([m, [0, 0, 1]]).astype(np.float32)
+    return found
+
+
 SS = 4
 
 
@@ -216,7 +236,7 @@ def card(film, text, root):
          60, (110, 198), (74, -18), (-7, -80)),
     ]
     for ref, frames, outline, writing, depth, o, u, v in shots:
-        path = track(film, ref, outline, frames, cv2.MOTION_AFFINE, leap=40)
+        path = follow(film, ref, outline, frames) if ref == 738 else track(film, ref, outline, frames, cv2.MOTION_AFFINE, leap=40)
         a = canvas(film, ref)
         area = polygon(writing)
         marks = dark_strokes(a, area, depth, 25 if ref == 800 else 11)
@@ -350,14 +370,19 @@ def ward(film, text, name, opened, root):
         path[k] = tag[k] @ np.linalg.inv(tag[433]) @ path[433]
     area = polygon([(288, 105), (340, 93), (386, 84), (394, 130), (352, 131), (340, 136), (292, 146)])
     a = cv2.GaussianBlur(canvas(film, ref), (0, 0), 0.7)
-    marks = area & ((a[..., 0] - a[..., 2] < 42) | (a.mean(2) < 72))
+    metal = lambda a: (a[..., 0] - a[..., 2] < 42) | (a.mean(2) < 72)
+    marks = area & metal(a)
+    around = polygon([(274, 100), (340, 84), (392, 72), (408, 76), (408, 132), (394, 134), (352, 133), (340, 138), (292, 154), (274, 154)])
     o, u, v = np.float32((301, 131)), (42, -9), (4, -36)
     face = lettering(root, opened, SANS, o, u, v, 800)
     side = np.zeros_like(face)
     for i in range(1, 9):
         side = np.maximum(side, lettering(root, opened, SANS, o + np.float32([-0.55, 0.85]) * i, u, v, 800))
     for k, m in path.items():
-        place(film, k, m, marks, [(side, (44, 42, 34)), (face, (168, 168, 166))], polygon([(288, 60), (400, 60), (400, 140), (288, 146)]), None, grow=(5, 5), offset=(5, -44))
+        back = cv2.warpPerspective(canvas(film, k), m, (CW, CH), flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP)
+        seen = cv2.warpPerspective(np.ones((CH, CW), np.uint8), m, (CW, CH), flags=cv2.WARP_INVERSE_MAP) > 0
+        here = marks | (around & seen & metal(cv2.GaussianBlur(back, (0, 0), 0.7)))
+        place(film, k, m, here, [(side, (44, 42, 34)), (face, (168, 168, 166))], polygon([(288, 60), (400, 60), (400, 140), (288, 146)]), None, grow=(5, 5), offset=(5, -44))
     print('open', min(path), max(path), int(marks.sum()))
     # name on the card in the holder
     ref = 446

@@ -73,7 +73,7 @@ def closing(film, text, root):
         _, pal, idx = film.frames[k]
         rgb = rgb_of(pal, idx)
         level = float(np.median(rgb[solid].min(1)))
-        if level < 10:
+        if level < 16:          # the still background itself reaches 12
             continue
         out = idx.copy()
         ys, xs = np.nonzero(wide)

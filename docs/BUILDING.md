@@ -57,7 +57,7 @@ python tools/film_check.py orig/ROTH.EXE "<游戏目录>/DATA/GDV" work/films
 4. 打包
 
 ```powershell
-python tools/package.py work/build11 work/films work/textures build/ROTH-CN-test12 "测试版 12（门牌和贴图底色修复）"
+python tools/package.py work/build11 work/films work/textures build/ROTH-CN-test13 "测试版 13（重画图片全面复查）"
 ```
 
 改了译文或排版后要重跑对应的绘制步骤，`build.py` 只检查图片是否齐全，不会发现图片过期。文档页和贴图可以在命令末尾加编号只画那几张，预览图里依次是原图、去字底图和中文版。贴图只画一部分时不会更新补丁数据，打包前要完整跑一次。视频可以在末尾加名字只重画那几段，如 `ECREDITS`，补丁数据会一起更新。
