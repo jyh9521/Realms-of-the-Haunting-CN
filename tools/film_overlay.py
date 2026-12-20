@@ -67,10 +67,11 @@ def shift(rgb, c, mask, box, grey):
     return np.dstack([m[0, 0] * u + m[0, 1] * v + m[0, 2] - u, m[1, 0] * u + m[1, 1] * v + m[1, 2] - v])
 
 
-def carry(rgb, fill, mask, clean):
+def carry(rgb, fill, mask, clean, name):
     """Fill the strokes from neighbouring frames of the shot that have no caption.
 
     The frame closest to this one is bent to follow the movement since then.
+    `name` marks other lettering, whose colour must not spread into the strokes.
     Strokes on something that was not there in that frame are filled from their rims.
     """
     grey = lambda a: cv2.GaussianBlur(np.clip(a, 0, 255).astype(np.uint8), (0, 0), 1.2)[..., 1]
@@ -90,7 +91,8 @@ def carry(rgb, fill, mask, clean):
             got = cv2.remap(c.astype(np.float32), xx + f[..., 0].astype(np.float32), yy + f[..., 1].astype(np.float32),
                             cv2.INTER_NEAREST, borderMode=cv2.BORDER_REPLICATE)
             diff = rgb - got
-            off = cv2.GaussianBlur(diff * ~out[..., None], (0, 0), 5) / w[..., None]
+            same = (~out & ~name).astype(np.float32)
+            off = cv2.GaussianBlur(diff * same[..., None], (0, 0), 5) / (cv2.GaussianBlur(same, (0, 0), 5) + 1e-2)[..., None]
             score = np.abs(diff - off)[near].mean()
             if best is None or score < best[0]:
                 best = score, np.where(out[..., None], got + np.clip(off, -60, 60), rgb), np.abs(diff).mean(2)
@@ -122,6 +124,14 @@ def overlay(film, spec, target, root):
     clean_frames = {}
     for j in style.get('clean', ()):
         clean_frames.setdefault(film.frames[j][2].shape[0], []).append(film.rgb(j))
+    differs = None
+    for k in range(full[0], full[1] + 1, 3) if clean_frames else ():     # other lettering: differs from the clean shot in every frame
+        a = film.rgb(k)
+        for c in clean_frames.get(a.shape[0], ()):
+            d = np.abs(a - c).max(2).repeat(h // a.shape[0], 0)
+            differs = d if differs is None else np.minimum(differs, d)
+    if clean_frames:
+        other = cv2.dilate((differs > 40).astype(np.uint8), np.ones((3, 3), np.uint8)) > 0
     level = []
     for k in range(first, last + 1):
         _, pal, _ = film.frames[k]
@@ -137,7 +147,7 @@ def overlay(film, spec, target, root):
             a = float(np.abs(rgb - clean)[o > 0].mean() > 0.6 * np.abs(film.rgb(full[0]) - clean)[o > 0].mean())
         else:
             if style.get('clean'):
-                fill = carry(rgb, fill, mask, clean_frames[idx.shape[0]])
+                fill = carry(rgb, fill, mask, clean_frames[idx.shape[0]], other[::step])
             a = strength(rgb, fill, o > 0.9, colour)
         level.append(a)
         if a < 0.03:
