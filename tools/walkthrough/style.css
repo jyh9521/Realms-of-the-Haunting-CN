@@ -18,7 +18,7 @@ nav#TOC a { color: #2b2520; text-decoration: none; }
 
 h1 { font-family: "Noto Serif CJK SC", serif; font-size: 20pt; color: #9c2b23; break-after: avoid; margin: 12mm 0 5mm;
   padding-bottom: 2mm; border-bottom: 2px solid #9c2b23; }
-h1#写在前面, h1#第一章-阴影, h1#资料来源 { break-before: page; margin-top: 0; }
+h1.newpage { break-before: page; margin-top: 0; }
 h2 { break-after: avoid; font-size: 13pt; margin: 6mm 0 2mm; color: #2b2520; }
 p { margin: 1.5mm 0 2.5mm; }
 strong { color: #7d1f19; }
