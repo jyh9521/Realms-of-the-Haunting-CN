@@ -32,11 +32,76 @@ DOSBOX_ORIG = {
 
 GUIDE_HEAD = '''《幽魂之境》简体中文补丁 {label}
 
-安装：先退出游戏，运行安装器，确认游戏目录后点“安装汉化”，完成后照常从 Steam 启动。
-      装过旧测试版的可以直接覆盖安装。
+安装：先退出游戏，运行安装器，确认游戏目录后点“安装汉化”，完成后照常从 Steam 启动。装过旧测试版的可以直接覆盖安装。
 卸载：运行安装器，点“卸载汉化”，所有文件还原成英文原版。
-      安装或卸载中途断开时，重新运行一次即可。
+安装或卸载中途断开时，重新运行一次即可。
 DOSBox Staging 需要 64 位 Windows 8 或更新版本，Windows 7 上会继续使用 Steam 自带的 DOSBox 0.74。
+
+'''
+
+GUIDE_KEYS_HINT = '''按键说明：安装完成后会自动打开游戏目录里的 zh-CN-docs\\使用说明.txt，以后也可以在那里找到。
+
+'''
+
+# 安装后打开的使用说明。按键以原版说明书为准，加上补丁改过的部分（WASD、QE、空格跳、C 蹲、Tab、[ ]）
+KEYS = '''【移动】
+W 或 ↑：前进
+S 或 ↓：后退
+A、D 或 <、>：向左、向右平移
+Q、E 或 ←、→：向左、向右转身
+空格：跳跃
+C 或 Z：下蹲
+按住 Shift：奔跑
+CapsLock：奔跑模式开/关（打开后不用按住 Shift）
+PageUp、PageDown：抬头、低头，松开后视角停在原处
+Home、End：视角倾斜
+
+【鼠标】
+按住右键移动鼠标：转动视角，鼠标上下就是抬头低头
+指针亮绿灯：左键使用或拾取物品、开门、拉动机关
+指针亮红灯：左键攻击目标
+指针亮蓝灯：可以互动但离得太远，走近一些
+指针出现眼睛图标：右键查看，听亚当的描述
+指针出现手形图标：左键点击，还有另一段描述可听
+指针移到左上角：出现亚当的头像，点击打开物品栏
+F5：交换鼠标左右键
+
+【战斗】
+Ctrl：开火或使用当前武器
+1：空手出拳
+2 到 6：选择武器
+F1：显示或隐藏手中的武器
+
+【物品栏】
+Tab 或 I：打开、关闭物品栏
+1 到 5：切换各分类页，也可以点图标
+方向键：选择物品
+Enter：选中物品并退出物品栏
+空格：查看选中的物品
+S：交换物品
+U：使用物品
+D：打开存档菜单
+
+【存档】
+F9：快速存档到 0 号存档位（读档菜单里不会列出这个位置）
+F10：读取 0 号存档位
+存档菜单：方向键选择，Enter 确认，M 打开过场视频回看
+死亡后按空格：读取最近一次存档
+
+【画面和其他】
+[、]：调暗、调亮画面
+-、=：缩小、放大画面边框
+F2：字幕开/关
+F3：难度简单/普通。简单难度下，需要用到物品栏里的东西时会自动选上；普通难度要自己拿到手里再用
+F6：切换画面分辨率，屏幕上会显示当前是哪一种
+H：显示游戏内的按键帮助
+Alt+Enter：切换全屏和窗口
+Ctrl+F10：锁定或释放鼠标指针
+
+【画面分辨率（F6）】
+数值越大，3D 画面越清晰，需要的模拟性能也越高。推荐 640x480，觉得卡顿就往小调。
+320x200 有 VGA 和 Mode-X 两种，画面一样粗，只是旧显卡的输出方式不同，现在没有必要用。
+400x300 到 800x600 是 VESA 模式。“VESA 兼容模式”画面相同，只在显卡不支持前一种时出现。
 
 '''
 
@@ -177,9 +242,11 @@ def main(pkg, out, label=None):
     stage = os.path.join(WORK, 'stage')
     docs = stage_payload(pkg, stage)
     label = label or json.load(open(os.path.join(pkg, 'payload', 'manifest.json'), encoding='utf-8'))['label']
-    guide = GUIDE_HEAD.format(label=label) + '按键：' + package.GUIDE.split('按键：', 1)[1]
+    head = GUIDE_HEAD.format(label=label)
+    tail = '这是公测版' + package.GUIDE.split('这是公测版', 1)[1]
+    guide = head + GUIDE_KEYS_HINT + tail
     with open(os.path.join(docs, 'readme.txt'), 'w', encoding='utf-8-sig', newline='\r\n') as f:
-        f.write(guide)
+        f.write(head + KEYS + tail)
     with open(os.path.join(docs, 'third-party.txt'), 'w', encoding='utf-8-sig', newline='\r\n') as f:
         f.write(NOTICE)
     text = manifest_text(pkg, stage, label, guide.replace('\r', ''), NOTICE)

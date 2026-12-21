@@ -126,6 +126,7 @@ static struct App {
     HBITMAP frameBmp = NULL;
     int frameW = 0, frameH = 0;
     bool staticDirty = true;
+    bool lastInstall = false;
     std::wstring font;
     std::map<int, std::unique_ptr<Font>> fonts;
 
@@ -373,17 +374,24 @@ static void Button(Graphics& g, Hit id, const RectF& r, const std::wstring& labe
 }
 
 static void Link(Graphics& g, Hit id, float x, float y, const std::wstring& t, ARGB col, bool alignRight) {
-    float w = TextWidth(g, t, 13) + S(8);
-    RectF r(alignRight ? x - w : x, y, w, S(22));
-    A.rc[id] = r;
+    // 按字形实际宽度排版，下划线才和文字对齐（默认排版两侧各留了空白）
+    StringFormat sf(StringFormat::GenericTypographic());
+    sf.SetFormatFlags(sf.GetFormatFlags() | StringFormatFlagsNoWrap);
+    sf.SetLineAlignment(StringAlignmentCenter);
+    Font* f = GetFont(13, FontStyleRegular);
+    RectF m;
+    g.MeasureString(t.c_str(), -1, f, PointF(0, 0), &sf, &m);
+    float tw = m.Width;
+    if (alignRight) x -= S(4);
+    float tx = alignRight ? x - tw : x + S(4);
+    A.rc[id] = RectF(tx - S(4), y, tw + S(8), S(22));
     float h = std::max(A.fx[id].hover.x, A.fx[id].press.x);
     ARGB c = Mix(col, 0xFFFFFFFF, 0.4f * h);
-    Text(g, t, 13, r, c, alignRight ? StringAlignmentFar : StringAlignmentNear, StringAlignmentCenter, FontStyleRegular, StringTrimmingNone);
+    SolidBrush b{Color(c)};
+    g.DrawString(t.c_str(), -1, f, RectF(tx, y, tw + S(2), S(22)), &sf, &b);
     if (h > 0.01f) {
-        float tw = w - S(8);
-        float x0 = alignRight ? r.X + r.Width - tw : r.X + S(2);
         Pen p(Color(WithAlpha(c, h * ((c >> 24) / 255.f))), S(1));
-        g.DrawLine(&p, x0, r.Y + r.Height - S(3), x0 + (tw - S(4)) * h, r.Y + r.Height - S(3));
+        g.DrawLine(&p, tx, y + S(22) - S(3), tx + tw * h, y + S(22) - S(3));
     }
 }
 
@@ -608,6 +616,7 @@ static void Start(bool install) {
         return;
     }
     SetMode(Mode::Busy);
+    A.lastInstall = install;
     A.pct = 0;
     A.step = install ? L"正在准备安装…" : L"正在准备卸载…";
     Kick();
@@ -806,6 +815,11 @@ static LRESULT CALLBACK WndProc(HWND h, UINT m, WPARAM wp, LPARAM lp) {
         A.det = DetectGame(A.dir, A.pkg.man);
         A.staticDirty = true;
         FlashWindow(h, TRUE);
+        if (msg->ok && A.lastInstall) {
+            // 装好后打开游戏目录里的使用说明，里面有详细的按键说明
+            std::wstring readme = JoinPath(JoinPath(NormalizeGameDir(A.dir), L"zh-CN-docs"), L"使用说明.txt");
+            if (PathExists(readme)) ShellExecuteW(h, L"open", readme.c_str(), NULL, NULL, SW_SHOWNORMAL);
+        }
         Kick();
         return 0;
     }
