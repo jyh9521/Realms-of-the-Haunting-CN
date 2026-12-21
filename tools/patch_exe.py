@@ -349,6 +349,16 @@ l_lo:
     mov edx, -16
 l_call:
     call 0x12950
+    mov eax, dword ptr [0x8c108]
+    cmp eax, 64
+    jle l_up
+    mov eax, 64
+l_up:
+    cmp eax, -64
+    jge l_set
+    mov eax, -64
+l_set:
+    mov dword ptr [0x8c108], eax
 l_done:
     jmp 0x12846
 '''
@@ -385,17 +395,7 @@ def patch_tab(b):
 
 
 def patch_look(b):
-    ks = keystone.Ks(keystone.KS_ARCH_X86, keystone.KS_MODE_32)
-    enc, _ = ks.asm(LOOK_ASM, LOOK_HOOK)
-    enc = bytes(enc)
-    b.write_raw(LOOK_HOOK, enc)
-    pat = struct.pack('<I', 0x76874)
-    i, n = enc.find(pat), 0
-    while i >= 0:
-        b.add_fixup(LOOK_HOOK + i, 0x76874)
-        n += 1
-        i = enc.find(pat, i + 1)
-    assert n == 2
+    put_hook(b, LOOK_HOOK, LOOK_ASM, (0x76874, 0x8C108))
     b.write(0x127CE, jmp_rel(0x127CE, LOOK_HOOK, 7))
 
 
@@ -695,7 +695,26 @@ def put_hook(b, addr, asm, refs):
         assert n >= 1, hex(val)
 
 
+# the view eases back to the slope of the floor by up to 3 a tick, which
+# undid every look up or down; with mouse look on, the pitch stays where the
+# mouse put it (LOOK_ASM keeps it within 64 either way)
+LEVEL_HOOK = CODE_BASE + 0xB00
+LEVEL_ASM = """
+    cmp byte ptr [0x7e8d0], 0
+    jne v_keep
+    mov eax, dword ptr [0x8c108]
+    sub eax, esi
+    je v_keep
+    jmp 0x3ed44
+v_keep:
+    jmp 0x3ed68
+"""
+
+
 def patch_free_look(b):
+    put_hook(b, LEVEL_HOOK, LEVEL_ASM, (0x7E8D0, 0x8C108))
+    assert b.src.read(0x3ED3B, 9) == bytes.fromhex('a108c1080029f07424')
+    b.write(0x3ED3B, jmp_rel(0x3ED3B, LEVEL_HOOK, 9))
     put_hook(b, FREE_HOOK, FREE_ASM, FREE_REFS)
     assert b.src.read(0x169CD, 7) == bytes.fromhex('c605d0e8070000')
     b.write(0x169CD, jmp_rel(0x169CD, FREE_HOOK, 7))
