@@ -633,6 +633,77 @@ def jmp_rel(frm, to, total):
     return b'\xe9' + struct.pack('<i', rel) + b'\x90' * (total - 5)
 
 
+# Mouse look without holding a button: while the 3D view runs with no button
+# down, keep the relative mouse mode on and park the cursor in the middle of
+# the view, so it works as a crosshair for using and picking up things.
+# Moving the mouse turns (X) and looks up and down (Y, see LOOK_ASM). Every
+# other screen (inventory, menus, pages) turns the mode off on entry.
+FREE_HOOK = CODE_BASE + 0xA00
+FREE_ASM = """
+    push eax
+    push edx
+    push ecx
+    mov byte ptr [0x7e8d0], 1
+    mov eax, dword ptr [0x85cd8]
+    shr eax, 1
+    add eax, dword ptr [0x85ce0]
+    mov edx, dword ptr [0x85cdc]
+    shr edx, 1
+    add edx, dword ptr [0x85ce4]
+    mov dword ptr [0x707b3], eax
+    mov dword ptr [0x707b7], edx
+    sub eax, dword ptr [0x76888]
+    sub edx, dword ptr [0x7688c]
+    movzx ecx, word ptr [0x707bb]
+    imul eax, ecx
+    imul edx, ecx
+    mov dword ptr [0x7e8c0], eax
+    mov dword ptr [0x7e8c4], edx
+    pop ecx
+    pop edx
+    pop eax
+    jmp 0x169d4
+"""
+FREE_REFS = (0x7E8D0, 0x85CD8, 0x85CE0, 0x85CDC, 0x85CE4, 0x707B3, 0x707B7,
+             0x76888, 0x7688C, 0x707BB, 0x7E8C0, 0x7E8C4)
+# the turning code ran only in cursor state 1 (nothing under the cursor);
+# with the cursor parked on a door or an item the state is 3, 4 or 5
+TURN_HOOK = CODE_BASE + 0xA80
+TURN_ASM = """
+    cmp byte ptr [0x7e932], 0
+    je t_no
+    cmp byte ptr [0x7e932], 2
+    je t_no
+    jmp 0x1275d
+t_no:
+    jmp 0x12846
+"""
+
+
+def put_hook(b, addr, asm, refs):
+    ks = keystone.Ks(keystone.KS_ARCH_X86, keystone.KS_MODE_32)
+    enc = bytes(ks.asm(asm, addr)[0])
+    assert len(enc) <= 0x80 and not any(b.read(addr, len(enc))), hex(addr)
+    b.write_raw(addr, enc)
+    for val in refs:
+        pat = struct.pack('<I', val)
+        i, n = enc.find(pat), 0
+        while i >= 0:
+            b.add_fixup(addr + i, val)
+            n += 1
+            i = enc.find(pat, i + 1)
+        assert n >= 1, hex(val)
+
+
+def patch_free_look(b):
+    put_hook(b, FREE_HOOK, FREE_ASM, FREE_REFS)
+    assert b.src.read(0x169CD, 7) == bytes.fromhex('c605d0e8070000')
+    b.write(0x169CD, jmp_rel(0x169CD, FREE_HOOK, 7))
+    put_hook(b, TURN_HOOK, TURN_ASM, (0x7E932,))
+    assert b.src.read(0x12750, 13) == bytes.fromhex('803d32e90700010f85e9000000')
+    b.write(0x12750, jmp_rel(0x12750, TURN_HOOK, 13))
+
+
 def build(orig_path, glyph_blob, out_path, moved=()):
     data = open(orig_path, 'rb').read()
     h = hashlib.sha256(data).hexdigest()
@@ -677,6 +748,7 @@ def build(orig_path, glyph_blob, out_path, moved=()):
     patch_strings(b, moved)
     patch_film(b)
     patch_menu(b)
+    patch_free_look(b)
     # line height 11 -> 12
     b.write(0x1F547, bytes([LINE_H]))
     b.write(0x1F603, bytes([LINE_H]))
