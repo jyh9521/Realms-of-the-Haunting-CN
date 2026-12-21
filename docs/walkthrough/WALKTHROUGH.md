@@ -483,3 +483,5 @@ subtitle: Realms of the Haunting 全二十章流程
 - [维基百科条目](https://en.wikipedia.org/wiki/Realms_of_the_Haunting)（作品信息）
 
 游戏内文档图片取自本汉化补丁的中文重绘页。
+
+整合者：[伯翎飞云](https://blog.blfy.cc/)
