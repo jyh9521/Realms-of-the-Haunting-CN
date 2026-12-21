@@ -633,53 +633,6 @@ def jmp_rel(frm, to, total):
     return b'\xe9' + struct.pack('<i', rel) + b'\x90' * (total - 5)
 
 
-# Mouse look without holding a button: while the 3D view runs with no button
-# down, keep the relative mouse mode on and park the cursor in the middle of
-# the view, so it works as a crosshair for using and picking up things.
-# Moving the mouse turns (X) and looks up and down (Y, see LOOK_ASM). Every
-# other screen (inventory, menus, pages) turns the mode off on entry.
-FREE_HOOK = CODE_BASE + 0xA00
-FREE_ASM = """
-    push eax
-    push edx
-    push ecx
-    mov byte ptr [0x7e8d0], 1
-    mov eax, dword ptr [0x85cd8]
-    shr eax, 1
-    add eax, dword ptr [0x85ce0]
-    mov edx, dword ptr [0x85cdc]
-    shr edx, 1
-    add edx, dword ptr [0x85ce4]
-    mov dword ptr [0x707b3], eax
-    mov dword ptr [0x707b7], edx
-    sub eax, dword ptr [0x76888]
-    sub edx, dword ptr [0x7688c]
-    movzx ecx, word ptr [0x707bb]
-    imul eax, ecx
-    imul edx, ecx
-    mov dword ptr [0x7e8c0], eax
-    mov dword ptr [0x7e8c4], edx
-    pop ecx
-    pop edx
-    pop eax
-    jmp 0x169d4
-"""
-FREE_REFS = (0x7E8D0, 0x85CD8, 0x85CE0, 0x85CDC, 0x85CE4, 0x707B3, 0x707B7,
-             0x76888, 0x7688C, 0x707BB, 0x7E8C0, 0x7E8C4)
-# the turning code ran only in cursor state 1 (nothing under the cursor);
-# with the cursor parked on a door or an item the state is 3, 4 or 5
-TURN_HOOK = CODE_BASE + 0xA80
-TURN_ASM = """
-    cmp byte ptr [0x7e932], 0
-    je t_no
-    cmp byte ptr [0x7e932], 2
-    je t_no
-    jmp 0x1275d
-t_no:
-    jmp 0x12846
-"""
-
-
 def put_hook(b, addr, asm, refs):
     ks = keystone.Ks(keystone.KS_ARCH_X86, keystone.KS_MODE_32)
     enc = bytes(ks.asm(asm, addr)[0])
@@ -696,31 +649,11 @@ def put_hook(b, addr, asm, refs):
 
 
 # the view eases back to the slope of the floor by up to 3 a tick, which
-# undid every look up or down; with mouse look on, the pitch stays where the
-# mouse put it (LOOK_ASM keeps it within 64 either way)
-LEVEL_HOOK = CODE_BASE + 0xB00
-LEVEL_ASM = """
-    cmp byte ptr [0x7e8d0], 0
-    jne v_keep
-    mov eax, dword ptr [0x8c108]
-    sub eax, esi
-    je v_keep
-    jmp 0x3ed44
-v_keep:
-    jmp 0x3ed68
-"""
-
-
-def patch_free_look(b):
-    put_hook(b, LEVEL_HOOK, LEVEL_ASM, (0x7E8D0, 0x8C108))
+# undid every look up or down made with the mouse or the keys; the pitch now
+# stays where it was put (LOOK_ASM keeps mouse look within 64 either way)
+def patch_keep_pitch(b):
     assert b.src.read(0x3ED3B, 9) == bytes.fromhex('a108c1080029f07424')
-    b.write(0x3ED3B, jmp_rel(0x3ED3B, LEVEL_HOOK, 9))
-    put_hook(b, FREE_HOOK, FREE_ASM, FREE_REFS)
-    assert b.src.read(0x169CD, 7) == bytes.fromhex('c605d0e8070000')
-    b.write(0x169CD, jmp_rel(0x169CD, FREE_HOOK, 7))
-    put_hook(b, TURN_HOOK, TURN_ASM, (0x7E932,))
-    assert b.src.read(0x12750, 13) == bytes.fromhex('803d32e90700010f85e9000000')
-    b.write(0x12750, jmp_rel(0x12750, TURN_HOOK, 13))
+    b.write(0x3ED3B, jmp_rel(0x3ED3B, 0x3ED68, 9))
 
 
 def build(orig_path, glyph_blob, out_path, moved=()):
@@ -767,7 +700,7 @@ def build(orig_path, glyph_blob, out_path, moved=()):
     patch_strings(b, moved)
     patch_film(b)
     patch_menu(b)
-    patch_free_look(b)
+    patch_keep_pitch(b)
     # line height 11 -> 12
     b.write(0x1F547, bytes([LINE_H]))
     b.write(0x1F603, bytes([LINE_H]))
