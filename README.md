@@ -56,6 +56,7 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1 -GameDir "D:\SteamLibrary
 - [已知问题](docs/KNOWN_ISSUES.md)
 - [测试记录](docs/ACCEPTANCE.md)
 - [名词表](docs/GLOSSARY.md)
+- [中文攻略](docs/walkthrough/WALKTHROUGH.md)（[PDF](docs/walkthrough/幽魂之境中文攻略.pdf)）
 - [译文风格](locales/zh-CN/STYLE.md)
 - [进度与待办](docs/PROGRESS.md)
 

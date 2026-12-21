@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 690 410" width="690" height="410" font-family="'Noto Sans CJK SC','Noto Sans SC','WenQuanYi Zen Hei','Microsoft YaHei',sans-serif" fill="#2b2520">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9c2b23"/></marker><marker id="arrg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a8178"/></marker></defs>
+<rect width="690" height="410" rx="10" fill="#fbf8f2"/>
+<path d="M220.0,60.0 L285.1,345.1 L102.7,116.5 L366.2,243.4 L73.8,243.4 L337.3,116.5 L154.9,345.1 L220.0,60.0 Z" fill="none" stroke="#d9d0c3" stroke-width="2"/>
+<circle cx="220.0" cy="60.0" r="22" fill="#c0392b" stroke="#fff" stroke-width="3"/>
+<text x="220.0" y="60.0" font-size="16" text-anchor="middle" dominant-baseline="central" fill="#fff" font-weight="bold">R</text>
+<circle cx="337.3" cy="116.5" r="22" fill="#e67e22" stroke="#fff" stroke-width="3"/>
+<text x="337.3" y="116.5" font-size="16" text-anchor="middle" dominant-baseline="central" fill="#fff" font-weight="bold">O</text>
+<circle cx="366.2" cy="243.4" r="22" fill="#f1c40f" stroke="#fff" stroke-width="3"/>
+<text x="366.2" y="243.4" font-size="16" text-anchor="middle" dominant-baseline="central" fill="#fff" font-weight="bold">Y</text>
+<circle cx="285.1" cy="345.1" r="22" fill="#27ae60" stroke="#fff" stroke-width="3"/>
+<text x="285.1" y="345.1" font-size="16" text-anchor="middle" dominant-baseline="central" fill="#fff" font-weight="bold">G</text>
+<circle cx="154.9" cy="345.1" r="22" fill="#48c9b0" stroke="#fff" stroke-width="3"/>
+<text x="154.9" y="345.1" font-size="16" text-anchor="middle" dominant-baseline="central" fill="#fff" font-weight="bold">B</text>
+<circle cx="73.8" cy="243.4" r="22" fill="#3b4a8c" stroke="#fff" stroke-width="3"/>
+<text x="73.8" y="243.4" font-size="16" text-anchor="middle" dominant-baseline="central" fill="#fff" font-weight="bold">I</text>
+<circle cx="102.7" cy="116.5" r="22" fill="#5b2c6f" stroke="#fff" stroke-width="3"/>
+<text x="102.7" y="116.5" font-size="16" text-anchor="middle" dominant-baseline="central" fill="#fff" font-weight="bold">V</text>
+<text x="440.0" y="60.0" font-size="14" text-anchor="start" dominant-baseline="central" fill="#2b2520" font-weight="bold">地上字母 → 放哪颗宝石</text>
+<circle cx="450" cy="96" r="10" fill="#c0392b"/>
+<text x="470.0" y="96.0" font-size="14" text-anchor="start" dominant-baseline="central" fill="#2b2520" font-weight="normal">R（红）：红</text>
+<circle cx="450" cy="130" r="10" fill="#e67e22"/>
+<text x="470.0" y="130.0" font-size="14" text-anchor="start" dominant-baseline="central" fill="#2b2520" font-weight="normal">O（橙）：橙</text>
+<circle cx="450" cy="164" r="10" fill="#f1c40f"/>
+<text x="470.0" y="164.0" font-size="14" text-anchor="start" dominant-baseline="central" fill="#2b2520" font-weight="normal">Y（黄）：黄</text>
+<circle cx="450" cy="198" r="10" fill="#27ae60"/>
+<text x="470.0" y="198.0" font-size="14" text-anchor="start" dominant-baseline="central" fill="#2b2520" font-weight="normal">G（绿）：绿</text>
+<circle cx="450" cy="232" r="10" fill="#48c9b0"/>
+<text x="470.0" y="232.0" font-size="14" text-anchor="start" dominant-baseline="central" fill="#2b2520" font-weight="normal">B（蓝）：浅青绿色</text>
+<circle cx="450" cy="266" r="10" fill="#3b4a8c"/>
+<text x="470.0" y="266.0" font-size="14" text-anchor="start" dominant-baseline="central" fill="#2b2520" font-weight="normal">I（靛）：发灰的蓝宝石</text>
+<circle cx="450" cy="300" r="10" fill="#5b2c6f"/>
+<text x="470.0" y="300.0" font-size="14" text-anchor="start" dominant-baseline="central" fill="#2b2520" font-weight="normal">V（紫）：最深、不太圆</text>
+<text x="440.0" y="340.0" font-size="13" text-anchor="start" dominant-baseline="central" fill="#8a8178" font-weight="normal">尖角位置为示意，以地上字母为准</text>
+</svg>

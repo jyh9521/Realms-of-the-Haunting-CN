@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 642 476" width="642" height="476" font-family="'Noto Sans CJK SC','Noto Sans SC','WenQuanYi Zen Hei','Microsoft YaHei',sans-serif" fill="#2b2520">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9c2b23"/></marker><marker id="arrg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a8178"/></marker></defs>
+<rect width="642" height="476" rx="10" fill="#fbf8f2"/>
+<text x="68.0" y="116.0" font-size="15" text-anchor="middle" dominant-baseline="central" fill="#8a8178" font-weight="normal">A</text>
+<rect x="90" y="90" width="52" height="52" fill="#f1d9d3" stroke="#d9d0c3"/>
+<text x="116.0" y="116.0" font-size="16" text-anchor="middle" dominant-baseline="central" fill="#9c2b23" font-weight="bold">8</text>
+<rect x="142" y="90" width="52" height="52" fill="#f1d9d3" stroke="#d9d0c3"/>
+<text x="168.0" y="116.0" font-size="16" text-anchor="middle" dominant-baseline="central" fill="#9c2b23" font-weight="bold">9</text>
+<rect x="194" y="90" width="52" height="52" fill="#f1d9d3" stroke="#d9d0c3"/>
+<text x="220.0" y="116.0" font-size="16" text-anchor="middle" dominant-baseline="central" fill="#9c2b23" font-weight="bold">10</text>
+<rect x="246" y="90" width="52" height="52" fill="#f1d9d3" stroke="#d9d0c3"/>
+<text x="272.0" y="116.0" font-size="16" text-anchor="middle" dominant-baseline="central" fill="#9c2b23" font-weight="bold">11</text>
+<rect x="298" y="90" width="52" height="52" fill="#fff" stroke="#d9d0c3"/>
+<rect x="350" y="90" width="52" height="52" fill="#fff" stroke="#d9d0c3"/>
+<text x="68.0" y="168.0" font-size="15" text-anchor="middle" dominant-baseline="central" fill="#8a8178" font-weight="normal">B</text>
+<rect x="90" y="142" width="52" height="52" fill="#f1d9d3" stroke="#d9d0c3"/>
+<text x="116.0" y="168.0" font-size="16" text-anchor="middle" dominant-baseline="central" fill="#9c2b23" font-weight="bold">7</text>
+<rect x="142" y="142" width="52" height="52" fill="#fff" stroke="#d9d0c3"/>
+<rect x="194" y="142" width="52" height="52" fill="#fff" stroke="#d9d0c3"/>
+<rect x="246" y="142" width="52" height="52" fill="#fff" stroke="#d9d0c3"/>
+<rect x="298" y="142" width="52" height="52" fill="#fff" stroke="#d9d0c3"/>
+<rect x="350" y="142" width="52" height="52" fill="#fff" stroke="#d9d0c3"/>
+<text x="68.0" y="220.0" font-size="15" text-anchor="middle" dominant-baseline="central" fill="#8a8178" font-weight="normal">C</text>
+<rect x="90" y="194" width="52" height="52" fill="#f1d9d3" stroke="#d9d0c3"/>
+<text x="116.0" y="220.0" font-size="16" text-anchor="middle" dominant-baseline="central" fill="#9c2b23" font-weight="bold">6</text>
+<rect x="142" y="194" width="52" height="52" fill="#f1d9d3" stroke="#d9d0c3"/>
+<text x="168.0" y="220.0" font-size="16" text-anchor="middle" dominant-baseline="central" fill="#9c2b23" font-weight="bold">5</text>
+<rect x="194" y="194" width="52" height="52" fill="#f1d9d3" stroke="#d9d0c3"/>
+<text x="220.0" y="220.0" font-size="16" text-anchor="middle" dominant-baseline="central" fill="#9c2b23" font-weight="bold">4</text>
+<rect x="246" y="194" width="52" height="52" fill="#fff" stroke="#d9d0c3"/>
+<rect x="298" y="194" width="52" height="52" fill="#fff" stroke="#d9d0c3"/>
+<rect x="350" y="194" width="52" height="52" fill="#fff" stroke="#d9d0c3"/>
+<text x="68.0" y="272.0" font-size="15" text-anchor="middle" dominant-baseline="central" fill="#8a8178" font-weight="normal">D</text>
+<rect x="90" y="246" width="52" height="52" fill="#fff" stroke="#d9d0c3"/>
+<rect x="142" y="246" width="52" height="52" fill="#fff" stroke="#d9d0c3"/>
+<rect x="194" y="246" width="52" height="52" fill="#f1d9d3" stroke="#d9d0c3"/>
+<text x="220.0" y="272.0" font-size="16" text-anchor="middle" dominant-baseline="central" fill="#9c2b23" font-weight="bold">3</text>
+<rect x="246" y="246" width="52" height="52" fill="#fff" stroke="#d9d0c3"/>
+<rect x="298" y="246" width="52" height="52" fill="#fff" stroke="#d9d0c3"/>
+<rect x="350" y="246" width="52" height="52" fill="#fff" stroke="#d9d0c3"/>
+<text x="68.0" y="324.0" font-size="15" text-anchor="middle" dominant-baseline="central" fill="#8a8178" font-weight="normal">E</text>
+<rect x="90" y="298" width="52" height="52" fill="#fff" stroke="#d9d0c3"/>
+<rect x="142" y="298" width="52" height="52" fill="#fff" stroke="#d9d0c3"/>
+<rect x="194" y="298" width="52" height="52" fill="#f1d9d3" stroke="#d9d0c3"/>
+<text x="220.0" y="324.0" font-size="16" text-anchor="middle" dominant-baseline="central" fill="#9c2b23" font-weight="bold">2</text>
+<rect x="246" y="298" width="52" height="52" fill="#fff" stroke="#d9d0c3"/>
+<rect x="298" y="298" width="52" height="52" fill="#fff" stroke="#d9d0c3"/>
+<rect x="350" y="298" width="52" height="52" fill="#fff" stroke="#d9d0c3"/>
+<text x="68.0" y="376.0" font-size="15" text-anchor="middle" dominant-baseline="central" fill="#8a8178" font-weight="normal">F</text>
+<rect x="90" y="350" width="52" height="52" fill="#fff" stroke="#d9d0c3"/>
+<rect x="142" y="350" width="52" height="52" fill="#fff" stroke="#d9d0c3"/>
+<rect x="194" y="350" width="52" height="52" fill="#f1d9d3" stroke="#d9d0c3"/>
+<text x="220.0" y="376.0" font-size="16" text-anchor="middle" dominant-baseline="central" fill="#9c2b23" font-weight="bold">1</text>
+<rect x="246" y="350" width="52" height="52" fill="#fff" stroke="#d9d0c3"/>
+<rect x="298" y="350" width="52" height="52" fill="#fff" stroke="#d9d0c3"/>
+<rect x="350" y="350" width="52" height="52" fill="#fff" stroke="#d9d0c3"/>
+<text x="116.0" y="72.0" font-size="15" text-anchor="middle" dominant-baseline="central" fill="#8a8178" font-weight="normal">1</text>
+<text x="168.0" y="72.0" font-size="15" text-anchor="middle" dominant-baseline="central" fill="#8a8178" font-weight="normal">2</text>
+<text x="220.0" y="72.0" font-size="15" text-anchor="middle" dominant-baseline="central" fill="#8a8178" font-weight="normal">3</text>
+<text x="272.0" y="72.0" font-size="15" text-anchor="middle" dominant-baseline="central" fill="#8a8178" font-weight="normal">4</text>
+<text x="324.0" y="72.0" font-size="15" text-anchor="middle" dominant-baseline="central" fill="#8a8178" font-weight="normal">5</text>
+<text x="376.0" y="72.0" font-size="15" text-anchor="middle" dominant-baseline="central" fill="#8a8178" font-weight="normal">6</text>
+<path d="M220,436 L220,376 L220,324 L220,272 L220,220 L168,220 L116,220 L116,168 L116,116 L168,116 L220,116 L272,116" fill="none" stroke="#9c2b23" stroke-width="3" stroke-opacity=".35"/>
+<text x="220.0" y="450.0" font-size="13" text-anchor="middle" dominant-baseline="central" fill="#9c2b23" font-weight="normal">起点（站在第三格前）</text>
+<path d="M272,102 L272,40" stroke="#9c2b23" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arr)"/>
+<text x="284.0" y="28.0" font-size="14" text-anchor="start" dominant-baseline="central" fill="#9c2b23" font-weight="bold">手印</text>
+<text x="442.0" y="130.0" font-size="14" text-anchor="start" dominant-baseline="central" fill="#2b2520" font-weight="normal">前进 4 格：F3→C3</text>
+<text x="442.0" y="160.0" font-size="14" text-anchor="start" dominant-baseline="central" fill="#2b2520" font-weight="normal">左移 2 格：C2→C1</text>
+<text x="442.0" y="190.0" font-size="14" text-anchor="start" dominant-baseline="central" fill="#2b2520" font-weight="normal">前进 2 格：B1→A1</text>
+<text x="442.0" y="220.0" font-size="14" text-anchor="start" dominant-baseline="central" fill="#2b2520" font-weight="normal">右移 3 格：A2→A4</text>
+<text x="442.0" y="250.0" font-size="14" text-anchor="start" dominant-baseline="central" fill="#2b2520" font-weight="normal">按手印，转身跑过</text>
+<text x="442.0" y="280.0" font-size="14" text-anchor="start" dominant-baseline="central" fill="#2b2520" font-weight="normal">黏液并射击光幕</text>
+</svg>
