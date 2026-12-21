@@ -1,0 +1,27 @@
+#include <windows.h>
+1 ICON "icon.ico"
+101 RCDATA "logo-ui.png"
+CREATEPROCESS_MANIFEST_RESOURCE_ID RT_MANIFEST "installer.manifest"
+
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION 1,0,0,0
+PRODUCTVERSION 1,0,0,0
+FILEOS VOS_NT_WINDOWS32
+FILETYPE VFT_APP
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "080404b0"
+    BEGIN
+      VALUE "CompanyName", "伯翎飞云"
+      VALUE "FileDescription", "幽魂之境简体中文汉化补丁安装器"
+      VALUE "FileVersion", "1.0.0.0"
+      VALUE "ProductName", "Realms of the Haunting zh-CN"
+      VALUE "ProductVersion", "1.0.0.0"
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x804, 1200
+  END
+END

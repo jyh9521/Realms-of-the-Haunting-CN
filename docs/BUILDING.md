@@ -64,6 +64,22 @@ python tools/film_check.py orig/ROTH.EXE "<游戏目录>/DATA/GDV" work/films
 python tools/package.py work/build17 work/films work/textures build/ROTH-CN-test17 "测试版 17（抬头低头不再自动回正）"
 ```
 
+5. 生成安装器
+
+```powershell
+python tools/make_installer.py build/ROTH-CN-test17 build/ROTH-CN-test17-setup.exe
+```
+
+需要 Visual Studio 2022 生成工具（C++ 桌面开发）和 Pillow。安装器源码在 `installer/gui/`：原生 Win32 加 GDI+，编译成 32 位程序并静态链接运行库；补丁数据用系统自带的 `makecab` 以 LZX 压缩成 cab 附在 exe 末尾，安装时用系统的 `cabinet.dll` 解压到临时目录。只用 Windows 7 就有的系统组件，不需要 .NET 或 VC 运行库。安装和卸载逻辑与 `installer/install.ps1` 一一对应，备份格式相同，两者可以互相接手。调试界面时设置环境变量 `ROTH_REUSE_CAB=1` 可以跳过重新压缩。
+
+安装器也能不显示界面运行，供自动测试用：
+
+```powershell
+.\ROTH-CN-test17-setup.exe /silent /run install /dir "<游戏目录>" /log result.txt
+```
+
+`/run` 可以是 `install` 或 `uninstall`，加 `/nostaging` 不装 DOSBox Staging。退出码 0 表示成功，结果说明写在 `/log` 指定的文件里。
+
 改了译文或排版后要重跑对应的绘制步骤，`build.py` 只检查图片是否齐全，不会发现图片过期。文档页和贴图可以在命令末尾加编号只画那几张，预览图里依次是原图、去字底图和中文版。贴图只画一部分时不会更新补丁数据，打包前要完整跑一次。视频可以在末尾加名字只重画那几段，如 `ECREDITS`，补丁数据会一起更新。
 
 ## 改译文
