@@ -197,10 +197,74 @@ def arqua():
     return svg(W, H + 26, b)
 
 
+def ch2_route():
+    W, H = 1080, 740
+    bw, bh = 190, 58
+    N = {
+        "study": (40, 30, "书房", "1–4 · 43"),
+        "lava": (40, 150, "熔岩河平台", "5–6 · 方形凹槽 42"),
+        "pool": (40, 270, "水池房间", "7"),
+        "penta": (320, 270, "五芒星房间", "8–9 拿宝珠"),
+        "small": (320, 150, "小书房（宝珠门）", "10–11 陵墓地图"),
+        "round": (600, 150, "圆形房间（过桥）", "12–14 霰弹枪"),
+        "red": (320, 400, "红色五芒星·石棺", "15–16 枢纽"),
+        "store": (40, 400, "储藏室", "17–21 拿钥匙"),
+        "hands": (600, 400, "手印房间·传送台", "22–24 读墙上的字"),
+        "gate": (320, 520, "吊闸", "25–26"),
+        "boxes": (40, 520, "写字门房·箱子房", "27–28"),
+        "throne": (40, 640, "王座厅", "29 坐王座"),
+        "hall": (600, 520, "双雕像大厅", "30 · 36 念力量之语"),
+        "bridge": (860, 640, "木桥房间", "31–34"),
+        "temple": (860, 400, "神殿", "35 赦刃、法杖"),
+        "flor": (600, 640, "弗洛伦廷", "37–38"),
+        "maus": (320, 640, "陵墓", "39–41 金蛇雕像"),
+    }
+    b = ""
+
+    def c(k):
+        x, y, *_ = N[k]
+        return x + bw / 2, y + bh / 2
+
+    def edge(a, z, label="", dash=False, color=MUTED):
+        (x1, y1), (x2, y2) = c(a), c(z)
+        dx, dy = x2 - x1, y2 - y1
+        # 从方框边缘出发
+        def clip(dx, dy):
+            if dx == 0 and dy == 0:
+                return 0, 0
+            t = min((bw / 2 + 4) / abs(dx) if dx else 9e9, (bh / 2 + 4) / abs(dy) if dy else 9e9)
+            return dx * t, dy * t
+        ox, oy = clip(dx, dy)
+        out = (f'<path d="M{x1 + ox:.0f},{y1 + oy:.0f} L{x2 - ox:.0f},{y2 - oy:.0f}" stroke="{color}" stroke-width="2" '
+               f'{"stroke-dasharray=\"6 4\"" if dash else ""} fill="none" marker-end="url(#{"arr" if color == ACCENT else "arrg"})"/>\n')
+        if label:
+            out += (text((x1 + x2) / 2, (y1 + y2) / 2 - 12, label, 12, fill=color) if abs(dy) < 1 else text((x1 + x2) / 2 + 8, (y1 + y2) / 2, label, 12, anchor="start", fill=color))
+        return out
+
+    for a, z, lab in [("study", "lava", "书柜暗门"), ("lava", "pool", ""), ("pool", "penta", ""),
+                      ("penta", "small", "宝珠"), ("penta", "round", "左通道"), ("penta", "red", "木门左边的门"),
+                      ("red", "store", "拉杆门"), ("red", "hands", "角落拉杆门"), ("red", "gate", "石棺后门"),
+                      ("gate", "boxes", "左门"), ("boxes", "throne", "右楼梯"), ("gate", "hall", "往下的台阶"),
+                      ("hall", "bridge", "右门（拉杆/钥匙）"), ("bridge", "temple", "台阶"),
+                      ("hall", "flor", "雕像后通道"), ("flor", "maus", "赦刃开门")]:
+        b += edge(a, z, lab)
+    mx = N["maus"][0] + bw / 2
+    b += (f'<path d="M{mx:.0f},{N["maus"][1] + bh + 2} L{mx:.0f},716 L14,716 L14,{N["lava"][1] + bh / 2} L{N["lava"][0] - 4},{N["lava"][1] + bh / 2}" '
+          f'stroke="{ACCENT}" stroke-width="2" stroke-dasharray="6 4" fill="none" marker-end="url(#arr)"/>\n')
+    b += text(180, 728, "陵墓 → 原路返回熔岩河平台（第 42 步）", 12, anchor="start", fill=ACCENT)
+    for k, (x, y, name, sub) in N.items():
+        hot = k in ("study", "maus", "temple", "throne")
+        b += (f'<rect x="{x}" y="{y}" width="{bw}" height="{bh}" rx="8" fill="{"#f1d9d3" if hot else "#fff"}" '
+              f'stroke="{ACCENT if hot else LINE}" stroke-width="1.5"/>\n')
+        b += text(x + bw / 2, y + 20, name, 14, weight="bold") + text(x + bw / 2, y + 41, sub, 12, fill=MUTED)
+    b += text(W - 20, H + 4, "区域连接示意，不按实际比例；数字对应正文步骤", 12, anchor="end", fill=MUTED)
+    return svg(W, H + 24, b)
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     for name, fn in [("grid", grid), ("spheres", spheres), ("flames", flames), ("heptagram", heptagram),
-                     ("seven-doors", seven_doors), ("arqua-craft", arqua)]:
+                     ("seven-doors", seven_doors), ("arqua-craft", arqua), ("ch2-route", ch2_route)]:
         (OUT / f"{name}.svg").write_text(fn(), encoding="utf-8")
         print(name)
 

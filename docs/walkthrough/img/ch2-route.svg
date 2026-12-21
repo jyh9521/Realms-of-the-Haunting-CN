@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 764" width="1080" height="764" font-family="'Noto Sans CJK SC','Noto Sans SC','WenQuanYi Zen Hei','Microsoft YaHei',sans-serif" fill="#2b2520">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9c2b23"/></marker><marker id="arrg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a8178"/></marker></defs>
+<rect width="1080" height="764" rx="10" fill="#fbf8f2"/>
+<path d="M135,92 L135,146" stroke="#8a8178" stroke-width="2"  fill="none" marker-end="url(#arrg)"/>
+<text x="143.0" y="119.0" font-size="12" text-anchor="start" dominant-baseline="central" fill="#8a8178" font-weight="normal">书柜暗门</text>
+<path d="M135,212 L135,266" stroke="#8a8178" stroke-width="2"  fill="none" marker-end="url(#arrg)"/>
+<path d="M234,299 L316,299" stroke="#8a8178" stroke-width="2"  fill="none" marker-end="url(#arrg)"/>
+<path d="M415,266 L415,212" stroke="#8a8178" stroke-width="2"  fill="none" marker-end="url(#arrg)"/>
+<text x="423.0" y="239.0" font-size="12" text-anchor="start" dominant-baseline="central" fill="#8a8178" font-weight="normal">宝珠</text>
+<path d="M492,266 L618,212" stroke="#8a8178" stroke-width="2"  fill="none" marker-end="url(#arrg)"/>
+<text x="563.0" y="239.0" font-size="12" text-anchor="start" dominant-baseline="central" fill="#8a8178" font-weight="normal">左通道</text>
+<path d="M415,332 L415,396" stroke="#8a8178" stroke-width="2"  fill="none" marker-end="url(#arrg)"/>
+<text x="423.0" y="364.0" font-size="12" text-anchor="start" dominant-baseline="central" fill="#8a8178" font-weight="normal">木门左边的门</text>
+<path d="M316,429 L234,429" stroke="#8a8178" stroke-width="2"  fill="none" marker-end="url(#arrg)"/>
+<text x="275.0" y="417.0" font-size="12" text-anchor="middle" dominant-baseline="central" fill="#8a8178" font-weight="normal">拉杆门</text>
+<path d="M514,429 L596,429" stroke="#8a8178" stroke-width="2"  fill="none" marker-end="url(#arrg)"/>
+<text x="555.0" y="417.0" font-size="12" text-anchor="middle" dominant-baseline="central" fill="#8a8178" font-weight="normal">角落拉杆门</text>
+<path d="M415,462 L415,516" stroke="#8a8178" stroke-width="2"  fill="none" marker-end="url(#arrg)"/>
+<text x="423.0" y="489.0" font-size="12" text-anchor="start" dominant-baseline="central" fill="#8a8178" font-weight="normal">石棺后门</text>
+<path d="M316,549 L234,549" stroke="#8a8178" stroke-width="2"  fill="none" marker-end="url(#arrg)"/>
+<text x="275.0" y="537.0" font-size="12" text-anchor="middle" dominant-baseline="central" fill="#8a8178" font-weight="normal">左门</text>
+<path d="M135,582 L135,636" stroke="#8a8178" stroke-width="2"  fill="none" marker-end="url(#arrg)"/>
+<text x="143.0" y="609.0" font-size="12" text-anchor="start" dominant-baseline="central" fill="#8a8178" font-weight="normal">右楼梯</text>
+<path d="M514,549 L596,549" stroke="#8a8178" stroke-width="2"  fill="none" marker-end="url(#arrg)"/>
+<text x="555.0" y="537.0" font-size="12" text-anchor="middle" dominant-baseline="central" fill="#8a8178" font-weight="normal">往下的台阶</text>
+<path d="M766,582 L884,636" stroke="#8a8178" stroke-width="2"  fill="none" marker-end="url(#arrg)"/>
+<text x="833.0" y="609.0" font-size="12" text-anchor="start" dominant-baseline="central" fill="#8a8178" font-weight="normal">右门（拉杆/钥匙）</text>
+<path d="M955,636 L955,462" stroke="#8a8178" stroke-width="2"  fill="none" marker-end="url(#arrg)"/>
+<text x="963.0" y="549.0" font-size="12" text-anchor="start" dominant-baseline="central" fill="#8a8178" font-weight="normal">台阶</text>
+<path d="M695,582 L695,636" stroke="#8a8178" stroke-width="2"  fill="none" marker-end="url(#arrg)"/>
+<text x="703.0" y="609.0" font-size="12" text-anchor="start" dominant-baseline="central" fill="#8a8178" font-weight="normal">雕像后通道</text>
+<path d="M596,669 L514,669" stroke="#8a8178" stroke-width="2"  fill="none" marker-end="url(#arrg)"/>
+<text x="555.0" y="657.0" font-size="12" text-anchor="middle" dominant-baseline="central" fill="#8a8178" font-weight="normal">赦刃开门</text>
+<path d="M415,700 L415,716 L14,716 L14,179.0 L36,179.0" stroke="#9c2b23" stroke-width="2" stroke-dasharray="6 4" fill="none" marker-end="url(#arr)"/>
+<text x="180.0" y="728.0" font-size="12" text-anchor="start" dominant-baseline="central" fill="#9c2b23" font-weight="normal">陵墓 → 原路返回熔岩河平台（第 42 步）</text>
+<rect x="40" y="30" width="190" height="58" rx="8" fill="#f1d9d3" stroke="#9c2b23" stroke-width="1.5"/>
+<text x="135.0" y="50.0" font-size="14" text-anchor="middle" dominant-baseline="central" fill="#2b2520" font-weight="bold">书房</text>
+<text x="135.0" y="71.0" font-size="12" text-anchor="middle" dominant-baseline="central" fill="#8a8178" font-weight="normal">1–4 · 43</text>
+<rect x="40" y="150" width="190" height="58" rx="8" fill="#fff" stroke="#d9d0c3" stroke-width="1.5"/>
+<text x="135.0" y="170.0" font-size="14" text-anchor="middle" dominant-baseline="central" fill="#2b2520" font-weight="bold">熔岩河平台</text>
+<text x="135.0" y="191.0" font-size="12" text-anchor="middle" dominant-baseline="central" fill="#8a8178" font-weight="normal">5–6 · 方形凹槽 42</text>
+<rect x="40" y="270" width="190" height="58" rx="8" fill="#fff" stroke="#d9d0c3" stroke-width="1.5"/>
+<text x="135.0" y="290.0" font-size="14" text-anchor="middle" dominant-baseline="central" fill="#2b2520" font-weight="bold">水池房间</text>
+<text x="135.0" y="311.0" font-size="12" text-anchor="middle" dominant-baseline="central" fill="#8a8178" font-weight="normal">7</text>
+<rect x="320" y="270" width="190" height="58" rx="8" fill="#fff" stroke="#d9d0c3" stroke-width="1.5"/>
+<text x="415.0" y="290.0" font-size="14" text-anchor="middle" dominant-baseline="central" fill="#2b2520" font-weight="bold">五芒星房间</text>
+<text x="415.0" y="311.0" font-size="12" text-anchor="middle" dominant-baseline="central" fill="#8a8178" font-weight="normal">8–9 拿宝珠</text>
+<rect x="320" y="150" width="190" height="58" rx="8" fill="#fff" stroke="#d9d0c3" stroke-width="1.5"/>
+<text x="415.0" y="170.0" font-size="14" text-anchor="middle" dominant-baseline="central" fill="#2b2520" font-weight="bold">小书房（宝珠门）</text>
+<text x="415.0" y="191.0" font-size="12" text-anchor="middle" dominant-baseline="central" fill="#8a8178" font-weight="normal">10–11 陵墓地图</text>
+<rect x="600" y="150" width="190" height="58" rx="8" fill="#fff" stroke="#d9d0c3" stroke-width="1.5"/>
+<text x="695.0" y="170.0" font-size="14" text-anchor="middle" dominant-baseline="central" fill="#2b2520" font-weight="bold">圆形房间（过桥）</text>
+<text x="695.0" y="191.0" font-size="12" text-anchor="middle" dominant-baseline="central" fill="#8a8178" font-weight="normal">12–14 霰弹枪</text>
+<rect x="320" y="400" width="190" height="58" rx="8" fill="#fff" stroke="#d9d0c3" stroke-width="1.5"/>
+<text x="415.0" y="420.0" font-size="14" text-anchor="middle" dominant-baseline="central" fill="#2b2520" font-weight="bold">红色五芒星·石棺</text>
+<text x="415.0" y="441.0" font-size="12" text-anchor="middle" dominant-baseline="central" fill="#8a8178" font-weight="normal">15–16 枢纽</text>
+<rect x="40" y="400" width="190" height="58" rx="8" fill="#fff" stroke="#d9d0c3" stroke-width="1.5"/>
+<text x="135.0" y="420.0" font-size="14" text-anchor="middle" dominant-baseline="central" fill="#2b2520" font-weight="bold">储藏室</text>
+<text x="135.0" y="441.0" font-size="12" text-anchor="middle" dominant-baseline="central" fill="#8a8178" font-weight="normal">17–21 拿钥匙</text>
+<rect x="600" y="400" width="190" height="58" rx="8" fill="#fff" stroke="#d9d0c3" stroke-width="1.5"/>
+<text x="695.0" y="420.0" font-size="14" text-anchor="middle" dominant-baseline="central" fill="#2b2520" font-weight="bold">手印房间·传送台</text>
+<text x="695.0" y="441.0" font-size="12" text-anchor="middle" dominant-baseline="central" fill="#8a8178" font-weight="normal">22–24 读墙上的字</text>
+<rect x="320" y="520" width="190" height="58" rx="8" fill="#fff" stroke="#d9d0c3" stroke-width="1.5"/>
+<text x="415.0" y="540.0" font-size="14" text-anchor="middle" dominant-baseline="central" fill="#2b2520" font-weight="bold">吊闸</text>
+<text x="415.0" y="561.0" font-size="12" text-anchor="middle" dominant-baseline="central" fill="#8a8178" font-weight="normal">25–26</text>
+<rect x="40" y="520" width="190" height="58" rx="8" fill="#fff" stroke="#d9d0c3" stroke-width="1.5"/>
+<text x="135.0" y="540.0" font-size="14" text-anchor="middle" dominant-baseline="central" fill="#2b2520" font-weight="bold">写字门房·箱子房</text>
+<text x="135.0" y="561.0" font-size="12" text-anchor="middle" dominant-baseline="central" fill="#8a8178" font-weight="normal">27–28</text>
+<rect x="40" y="640" width="190" height="58" rx="8" fill="#f1d9d3" stroke="#9c2b23" stroke-width="1.5"/>
+<text x="135.0" y="660.0" font-size="14" text-anchor="middle" dominant-baseline="central" fill="#2b2520" font-weight="bold">王座厅</text>
+<text x="135.0" y="681.0" font-size="12" text-anchor="middle" dominant-baseline="central" fill="#8a8178" font-weight="normal">29 坐王座</text>
+<rect x="600" y="520" width="190" height="58" rx="8" fill="#fff" stroke="#d9d0c3" stroke-width="1.5"/>
+<text x="695.0" y="540.0" font-size="14" text-anchor="middle" dominant-baseline="central" fill="#2b2520" font-weight="bold">双雕像大厅</text>
+<text x="695.0" y="561.0" font-size="12" text-anchor="middle" dominant-baseline="central" fill="#8a8178" font-weight="normal">30 · 36 念力量之语</text>
+<rect x="860" y="640" width="190" height="58" rx="8" fill="#fff" stroke="#d9d0c3" stroke-width="1.5"/>
+<text x="955.0" y="660.0" font-size="14" text-anchor="middle" dominant-baseline="central" fill="#2b2520" font-weight="bold">木桥房间</text>
+<text x="955.0" y="681.0" font-size="12" text-anchor="middle" dominant-baseline="central" fill="#8a8178" font-weight="normal">31–34</text>
+<rect x="860" y="400" width="190" height="58" rx="8" fill="#f1d9d3" stroke="#9c2b23" stroke-width="1.5"/>
+<text x="955.0" y="420.0" font-size="14" text-anchor="middle" dominant-baseline="central" fill="#2b2520" font-weight="bold">神殿</text>
+<text x="955.0" y="441.0" font-size="12" text-anchor="middle" dominant-baseline="central" fill="#8a8178" font-weight="normal">35 赦刃、法杖</text>
+<rect x="600" y="640" width="190" height="58" rx="8" fill="#fff" stroke="#d9d0c3" stroke-width="1.5"/>
+<text x="695.0" y="660.0" font-size="14" text-anchor="middle" dominant-baseline="central" fill="#2b2520" font-weight="bold">弗洛伦廷</text>
+<text x="695.0" y="681.0" font-size="12" text-anchor="middle" dominant-baseline="central" fill="#8a8178" font-weight="normal">37–38</text>
+<rect x="320" y="640" width="190" height="58" rx="8" fill="#f1d9d3" stroke="#9c2b23" stroke-width="1.5"/>
+<text x="415.0" y="660.0" font-size="14" text-anchor="middle" dominant-baseline="central" fill="#2b2520" font-weight="bold">陵墓</text>
+<text x="415.0" y="681.0" font-size="12" text-anchor="middle" dominant-baseline="central" fill="#8a8178" font-weight="normal">39–41 金蛇雕像</text>
+<text x="1060.0" y="744.0" font-size="12" text-anchor="end" dominant-baseline="central" fill="#8a8178" font-weight="normal">区域连接示意，不按实际比例；数字对应正文步骤</text>
+</svg>
