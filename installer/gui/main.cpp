@@ -1,5 +1,6 @@
 // 《幽魂之境》简体中文补丁安装器：界面部分。
 // 只用系统自带的 Win32、GDI+、cabinet.dll 和 bcrypt.dll，Windows 7 到 11 都能直接运行。
+// 外观和动效照 Miuix（compose-miuix-ui/miuix）的默认参数，Miuix 没有规定的动效用 Material 3 Expressive 的。
 #include "core.h"
 #include <windowsx.h>
 #include <shellapi.h>
@@ -12,7 +13,6 @@ namespace Gdiplus { using std::min; using std::max; }  // GDI+ 头文件要用 m
 #include <stdio.h>
 #include <math.h>
 #include <memory>
-#include <algorithm>
 
 #pragma comment(lib, "gdiplus.lib")
 #pragma comment(lib, "shlwapi.lib")
@@ -31,10 +31,8 @@ static const wchar_t* kAuthor = L"伯翎飞云";
 static const ARGB kBackground = 0xFFF7F7F7;
 static const ARGB kCard = 0xFFFFFFFF;
 static const ARGB kPrimary = 0xFF3482FF;
-static const ARGB kPrimaryHover = 0xFF2C74EB;
 static const ARGB kPrimaryDisabled = 0xFFC2D9FF;
 static const ARGB kSecondary = 0xFFF0F0F0;
-static const ARGB kSecondaryHover = 0xFFE6E6E6;
 static const ARGB kOnSecondary = 0xFF303030;
 static const ARGB kOnSecondaryDisabled = 0xFFB2B2B2;
 static const ARGB kTrackOff = 0xFFE6E6E6;
@@ -48,14 +46,55 @@ static const ARGB kSuccess = 0xFF2EA043;
 
 static const float W = 680, H = 640;
 
-enum Hit { HNone, HClose, HMin, HChange, HSwitch, HUninstall, HInstall, HBlog, HGuide, HNotice, HOk };
+enum Hit { HNone, HClose, HMin, HChange, HSwitch, HUninstall, HInstall, HBlog, HGuide, HNotice, HOk, HCount };
 enum class Mode { Idle, Busy, Done };
 
 #define WM_APP_PROGRESS (WM_APP + 1)
 #define WM_APP_DONE (WM_APP + 2)
 #define WM_APP_AUTORUN (WM_APP + 3)
+#define TIMER_ANIM 2
 
 struct Msg { int pct; std::wstring text; bool ok; };
+
+// ---- 动效 ----
+// 弹簧：单位质量，刚度 k，阻尼比 damping
+struct Spring {
+    float x = 0, v = 0, t = 0, k = 400, c = 40, eps = 0.001f;
+    void Spec(float damping, float stiffness) { k = stiffness; c = 2 * damping * sqrtf(stiffness); }
+    // Miuix 的 folmeSpring：response 是周期（秒），刚度 = (2π / response)²
+    void Folme(float damping, float response) { float w = 6.2831853f / response; Spec(damping, w * w); }
+    void Snap(float v0) { x = t = v0; v = 0; }
+    bool Done() const { return fabsf(x - t) < eps && fabsf(v) < eps * 10; }
+    void Step(float dt) {
+        if (Done()) { x = t; v = 0; return; }
+        while (dt > 0) {
+            float h = std::min(dt, 0.002f);
+            float a = -k * (x - t) - c * v;
+            v += a * h;
+            x += v * h;
+            dt -= h;
+        }
+        if (Done()) { x = t; v = 0; }
+    }
+};
+
+// 每个可点元素的状态：悬停、按下遮罩（MiuixIndication）和下沉缩放（Miuix SinkFeedback）
+struct Fx {
+    Spring hover, press, sink;
+    bool down = false;
+    double releaseAt = -1;
+};
+
+static double Now() {
+    static LARGE_INTEGER f = {};
+    if (!f.QuadPart) QueryPerformanceFrequency(&f);
+    LARGE_INTEGER c;
+    QueryPerformanceCounter(&c);
+    return (double)c.QuadPart / f.QuadPart;
+}
+
+// Android DecelerateInterpolator(factor)
+static float Decelerate(float t, float factor) { t = std::min(std::max(t, 0.f), 1.f); return 1 - powf(1 - t, 2 * factor); }
 
 static struct App {
     HINSTANCE inst;
@@ -65,25 +104,137 @@ static struct App {
     std::wstring dir;
     Detect det;
     bool staging = true, stagingAllowed = true;
-    float knob = 1;  // 开关滑块位置 0..1
     Mode mode = Mode::Idle;
     int pct = 0;
     std::wstring step, result;
     bool resultOk = true;
     Hit hover = HNone, pressed = HNone;
-    RectF rc[16];
+    RectF rc[HCount];
     bool tracking = false;
     bool roundCorners = false;
     std::wstring autorun;  // 提权后自动执行的操作
     IStream* logoStream = nullptr;
     Bitmap* logo = nullptr;
-    std::unique_ptr<Bitmap> logoScaled;
+    std::unique_ptr<Bitmap> logoScaled, stat, area, frame;
+    HDC frameDc = NULL;
+    HBITMAP frameBmp = NULL;
+    int frameW = 0, frameH = 0;
+    bool staticDirty = true;
     std::wstring font;
+    std::map<int, std::unique_ptr<Font>> fonts;
+
+    // 动效状态
+    Fx fx[HCount];
+    Spring thumb, thumbScale, track;  // 开关
+    Spring progress;                   // 进度条 0..1
+    Spring areaAlpha, areaShift;       // 操作区切换
+    Spring winAlpha, winShift;         // 窗口出现
+    double closeStart = -1;            // 窗口关闭
+    int baseX = 0, baseY = 0;
+    double last = 0;
+    bool animating = false;
 } A;
 
 static float S(float v) { return v * A.s; }
 static RectF R(float x, float y, float w, float h) { return RectF(S(x), S(y), S(w), S(h)); }
 
+static void InitAnim() {
+    for (auto& f : A.fx) {
+        f.sink.Spec(0.8f, 600);  // SinkFeedback 默认 spring(0.8, 600)
+        f.sink.Snap(1);
+        f.hover.Folme(1.0f, 0.6f);
+        f.press.Folme(0.99f, 0.15f);
+    }
+    A.thumb.Folme(0.6f, 0.346f);   // Switch ThumbPositionSpring
+    A.thumbScale.Spec(0.6f, 987);   // Switch ThumbScaleSpring
+    A.thumbScale.Snap(1);
+    A.track.Spec(0.99f, 438.6f);    // Switch TrackColorSpring
+    A.progress.Spec(1.0f, 50);      // Miuix 进度条没有动画，用 Material 3 ProgressAnimationSpec
+    A.progress.eps = 0.0005f;
+    A.areaAlpha.Spec(1.0f, 1600);   // M3 Expressive：默认效果弹簧
+    A.areaShift.Spec(0.8f, 380);    // M3 Expressive：默认空间弹簧
+    A.areaAlpha.Snap(1);
+    A.areaShift.Snap(0);
+    A.winAlpha.Snap(1);
+    A.winShift.Snap(0);
+}
+
+static void SetSwitch(bool on, bool animate) {
+    if (animate) { A.thumb.t = A.track.t = on ? 1.f : 0.f; }
+    else { A.thumb.Snap(on ? 1.f : 0.f); A.track.Snap(on ? 1.f : 0.f); }
+}
+
+static void SetMode(Mode m) {
+    if (m == A.mode) return;
+    A.mode = m;
+    A.areaAlpha.x = 0; A.areaAlpha.v = 0; A.areaAlpha.t = 1;
+    A.areaShift.x = 1; A.areaShift.v = 0; A.areaShift.t = 0;
+    if (m == Mode::Busy) A.progress.Snap(0);
+}
+
+static bool AnimStep() {
+    double now = Now();
+    float dt = (float)std::min(0.05, std::max(0.0, now - A.last));
+    A.last = now;
+    bool busy = false;
+    for (int i = 0; i < HCount; i++) {
+        Fx& f = A.fx[i];
+        bool hov = A.hover == i;
+        float ht = hov ? 1.f : 0.f;
+        if (ht != f.hover.t) { if (hov) f.hover.Folme(1.0f, 0.6f); else f.hover.Folme(0.96f, 0.2f); f.hover.t = ht; }
+        // 松开后按下遮罩再保持 200 毫秒才淡出（MiuixIndication.PRESS_RELEASE_HOLD_MS）
+        bool hold = f.releaseAt >= 0 && now - f.releaseAt < 0.2;
+        if (!hold) f.releaseAt = -1;
+        float pt = (f.down || hold) ? 1.f : 0.f;
+        if (pt != f.press.t) { if (pt > 0) f.press.Folme(0.99f, 0.15f); else f.press.Folme(0.99f, 0.30f); f.press.t = pt; }
+        f.sink.t = f.down ? 0.94f : 1.f;
+        f.hover.Step(dt); f.press.Step(dt); f.sink.Step(dt);
+        busy |= !f.hover.Done() || !f.press.Done() || !f.sink.Done() || hold;
+    }
+    bool swHot = (A.hover == HSwitch || A.fx[HSwitch].down) && A.stagingAllowed && A.mode == Mode::Idle;
+    A.thumbScale.t = swHot ? 1.127f : 1.f;
+    for (Spring* s : {&A.thumb, &A.thumbScale, &A.track, &A.progress, &A.areaAlpha, &A.areaShift, &A.winAlpha, &A.winShift}) {
+        s->Step(dt);
+        busy |= !s->Done();
+    }
+    // 窗口出现：淡入并从下方滑入
+    if (A.closeStart < 0 && (!A.winAlpha.Done() || !A.winShift.Done() || A.winAlpha.x < 1)) {
+        SetLayeredWindowAttributes(A.hwnd, 0, (BYTE)(std::min(std::max(A.winAlpha.x, 0.f), 1.f) * 255), LWA_ALPHA);
+        SetWindowPos(A.hwnd, NULL, A.baseX, A.baseY + (int)S(28 * A.winShift.x), 0, 0, SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE);
+    }
+    // 窗口关闭：200 毫秒减速淡出（Miuix 对话框退出：tween(200, DecelerateEasing(1.5))）
+    if (A.closeStart >= 0) {
+        float t = Decelerate((float)((now - A.closeStart) / 0.2), 1.5f);
+        SetLayeredWindowAttributes(A.hwnd, 0, (BYTE)((1 - t) * 255), LWA_ALPHA);
+        SetWindowPos(A.hwnd, NULL, A.baseX, A.baseY + (int)S(28 * t), 0, 0, SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE);
+        if (now - A.closeStart >= 0.2) { DestroyWindow(A.hwnd); return false; }
+        busy = true;
+    }
+    return busy;
+}
+
+static void Kick() {
+    if (!A.hwnd) return;
+    if (!A.animating) {
+        A.animating = true;
+        A.last = Now();
+        SetTimer(A.hwnd, TIMER_ANIM, 10, NULL);
+    }
+    InvalidateRect(A.hwnd, NULL, FALSE);
+}
+
+static void CloseAnimated() {
+    if (A.closeStart >= 0) return;
+    RECT r;
+    GetWindowRect(A.hwnd, &r);
+    A.baseX = r.left; A.baseY = r.top;
+    SetWindowLongW(A.hwnd, GWL_EXSTYLE, GetWindowLongW(A.hwnd, GWL_EXSTYLE) | WS_EX_LAYERED);
+    SetLayeredWindowAttributes(A.hwnd, 0, 255, LWA_ALPHA);
+    A.closeStart = Now();
+    Kick();
+}
+
+// ---- 绘制工具 ----
 static void RoundRect(GraphicsPath& p, const RectF& r, float rad) {
     float d = std::min(rad * 2, std::min(r.Width, r.Height));
     p.AddArc(r.X, r.Y, d, d, 180, 90);
@@ -93,44 +244,53 @@ static void RoundRect(GraphicsPath& p, const RectF& r, float rad) {
     p.CloseFigure();
 }
 
-static void FillRound(Graphics& g, const RectF& r, float rad, const Brush& b) {
+static void FillRound(Graphics& g, const RectF& r, float rad, ARGB c) {
+    if ((c >> 24) == 0) return;
     GraphicsPath p;
     RoundRect(p, r, rad);
+    SolidBrush b{Color(c)};
     g.FillPath(&b, &p);
 }
 
-static void FillRound(Graphics& g, const RectF& r, float rad, ARGB c) { SolidBrush b{Color(c)}; FillRound(g, r, rad, b); }
-
-static std::unique_ptr<Font> MakeFont(float px, int style = FontStyleRegular) {
-    FontFamily fam(A.font.c_str());
-    return std::unique_ptr<Font>(new Font(&fam, S(px), style, UnitPixel));
+static Font* GetFont(float px, int style = FontStyleRegular) {
+    int key = (int)(px * 10) * 8 + style;
+    auto& f = A.fonts[key];
+    if (!f) {
+        FontFamily fam(A.font.c_str());
+        f.reset(new Font(&fam, S(px), style, UnitPixel));
+    }
+    return f.get();
 }
 
 static void Text(Graphics& g, const std::wstring& t, float px, const RectF& r, ARGB col, StringAlignment h = StringAlignmentNear,
                  StringAlignment v = StringAlignmentCenter, int style = FontStyleRegular, StringTrimming trim = StringTrimmingEllipsisCharacter,
                  bool wrap = false) {
-    auto f = MakeFont(px, style);
     StringFormat sf;
     sf.SetAlignment(h);
     sf.SetLineAlignment(v);
     sf.SetTrimming(trim);
     if (!wrap) sf.SetFormatFlags(StringFormatFlagsNoWrap);
     SolidBrush b{Color(col)};
-    g.DrawString(t.c_str(), -1, f.get(), r, &sf, &b);
+    g.DrawString(t.c_str(), -1, GetFont(px, style), r, &sf, &b);
 }
 
 static float TextWidth(Graphics& g, const std::wstring& t, float px, int style = FontStyleRegular) {
-    auto f = MakeFont(px, style);
     RectF out;
     StringFormat sf;
     sf.SetFormatFlags(StringFormatFlagsNoWrap);
-    g.MeasureString(t.c_str(), -1, f.get(), PointF(0, 0), &sf, &out);
+    g.MeasureString(t.c_str(), -1, GetFont(px, style), PointF(0, 0), &sf, &out);
     return out.Width + S(4);
 }
 
 static ARGB Mix(ARGB a, ARGB b, float t) {
+    t = std::min(std::max(t, 0.f), 1.f);
     auto ch = [&](int sh) { return (ARGB)((float)((a >> sh) & 255) * (1 - t) + (float)((b >> sh) & 255) * t + 0.5f) << sh; };
     return ch(24) | ch(16) | ch(8) | ch(0);
+}
+
+static ARGB WithAlpha(ARGB c, float a) {
+    a = std::min(std::max(a, 0.f), 1.f);
+    return ((ARGB)(a * 255 + 0.5f) << 24) | (c & 0xFFFFFF);
 }
 
 // ---- 状态 ----
@@ -140,12 +300,13 @@ static bool CanUninstall() {
            (A.det.state == GameState::Current || A.det.state == GameState::Other || A.det.backups);
 }
 
-static void Refresh() {
+static void Refresh(bool animate = false) {
     A.det = DetectGame(A.dir, A.pkg.man);
+    A.staticDirty = true;
     if (A.stagingAllowed && A.det.state != GameState::NotFound && A.det.state != GameState::Original && A.det.backups)
         A.staging = A.det.staging;
-    A.knob = A.staging ? 1.f : 0.f;
-    InvalidateRect(A.hwnd, NULL, FALSE);
+    SetSwitch(A.staging, animate);
+    Kick();
 }
 
 static std::wstring StateText(ARGB* col) {
@@ -172,54 +333,87 @@ static void PrepareLogo(int w, int h) {
     g.DrawImage(A.logo, RectF(0, 0, (REAL)w, (REAL)h), 0, 0, (REAL)A.logo->GetWidth(), (REAL)A.logo->GetHeight(), UnitPixel);
 }
 
+// 以 r 的中心为原点缩放，scale 按 Miuix SinkFeedback 的尺寸系数换算
+static void SinkBegin(Graphics& g, Matrix& saved, Hit id, const RectF& r) {
+    g.GetTransform(&saved);
+    float ratio = std::max(1.f, std::max(r.Width, r.Height) / S(160));
+    float strength = 2.f / (1.f + ratio);
+    float sc = 1 + (A.fx[id].sink.x - 1) * strength;
+    if (fabsf(sc - 1) < 0.0005f) return;
+    float cx = r.X + r.Width / 2, cy = r.Y + r.Height / 2;
+    g.TranslateTransform(cx, cy);
+    g.ScaleTransform(sc, sc);
+    g.TranslateTransform(-cx, -cy);
+}
+
+// 悬停和按下遮罩（MiuixIndication）：浅色底用 8% / 20÷255，深色底用 6% / 36÷255
+static ARGB Overlay(Hit id, bool darkBg) {
+    float hover = darkBg ? 0.06f : 0.08f, press = darkBg ? 36.f / 255 : 20.f / 255;
+    float a = hover * A.fx[id].hover.x + press * A.fx[id].press.x;
+    return WithAlpha(darkBg ? 0xFFFFFF : 0x000000, a);
+}
+
 static void Button(Graphics& g, Hit id, const RectF& r, const std::wstring& label, bool primary, bool enabled) {
     A.rc[id] = r;
-    bool hot = enabled && (A.hover == id);
-    bool down = hot && A.pressed == id;
+    Matrix saved;
+    SinkBegin(g, saved, id, r);
     ARGB bg, fg;
-    if (primary) { bg = !enabled ? kPrimaryDisabled : hot ? kPrimaryHover : kPrimary; fg = 0xFFFFFFFF; }
-    else { bg = !enabled ? 0xFFF2F2F2 : hot ? kSecondaryHover : kSecondary; fg = enabled ? kOnSecondary : kOnSecondaryDisabled; }
-    if (down) bg = Mix(bg, 0xFF000000, 0.08f);
+    if (primary) { bg = enabled ? kPrimary : kPrimaryDisabled; fg = 0xFFFFFFFF; }
+    else { bg = enabled ? kSecondary : 0xFFF2F2F2; fg = enabled ? kOnSecondary : kOnSecondaryDisabled; }
     FillRound(g, r, S(16), bg);
-    Text(g, label, 16, r, fg, StringAlignmentCenter, StringAlignmentCenter, primary ? FontStyleBold : FontStyleRegular);
+    FillRound(g, r, S(16), Overlay(id, false));
+    Text(g, label, 16, r, fg, StringAlignmentCenter, StringAlignmentCenter, primary ? FontStyleBold : FontStyleRegular, StringTrimmingNone);
+    g.SetTransform(&saved);
 }
 
 static void Link(Graphics& g, Hit id, float x, float y, const std::wstring& t, ARGB col, bool alignRight) {
     float w = TextWidth(g, t, 13) + S(8);
     RectF r(alignRight ? x - w : x, y, w, S(22));
     A.rc[id] = r;
-    ARGB c = A.hover == id ? Mix(col, 0xFF000000, 0.25f) : col;
+    float h = std::max(A.fx[id].hover.x, A.fx[id].press.x);
+    ARGB c = Mix(col, 0xFF000000, 0.3f * h);
     Text(g, t, 13, r, c, alignRight ? StringAlignmentFar : StringAlignmentNear, StringAlignmentCenter, FontStyleRegular, StringTrimmingNone);
-    if (A.hover == id) {
-        Pen p(Color(c), S(1));
-        g.DrawLine(&p, r.X, r.Y + r.Height - S(3), r.X + r.Width - S(2), r.Y + r.Height - S(3));
+    if (h > 0.01f) {
+        float tw = w - S(8);
+        float x0 = alignRight ? r.X + r.Width - tw : r.X + S(2);
+        Pen p(Color(WithAlpha(c, h * ((c >> 24) / 255.f))), S(1));
+        g.DrawLine(&p, x0, r.Y + r.Height - S(3), x0 + (tw - S(4)) * h, r.Y + r.Height - S(3));
     }
 }
 
-static void Paint(HDC hdc) {
-    RECT cr;
-    GetClientRect(A.hwnd, &cr);
-    int cw = cr.right, ch = cr.bottom;
-    if (cw <= 0 || ch <= 0) return;
-    Bitmap buf(cw, ch, PixelFormat32bppPARGB);
-    Graphics g(&buf);
+static void PaintArea(Graphics& g, float ay) {
+    if (A.mode == Mode::Idle) {
+        bool cur = A.det.state == GameState::Current || A.det.state == GameState::Other;
+        Button(g, HUninstall, R(24, ay, 200, 52), L"卸载汉化", false, CanUninstall());
+        Button(g, HInstall, R(236, ay, W - 260, 52), cur ? L"重新安装汉化" : L"安装汉化", true, CanInstall());
+    } else if (A.mode == Mode::Busy) {
+        Text(g, A.step, 14, R(28, ay, W - 140, 24), kText80);
+        wchar_t p[16];
+        swprintf(p, 16, L"%d%%", (int)(A.progress.x * 100 + 0.5f));
+        Text(g, p, 14, R(W - 128, ay, 100, 24), kPrimary, StringAlignmentFar);
+        RectF bar = R(28, ay + 34, W - 56, 6);
+        FillRound(g, bar, S(3), kSecondary);
+        float pv = std::min(std::max(A.progress.x, 0.f), 1.f);
+        if (pv > 0.001f) FillRound(g, RectF(bar.X, bar.Y, std::max(bar.Height, bar.Width * pv), bar.Height), S(3), kPrimary);
+    } else {
+        Text(g, A.result, 14, R(28, ay - 6, W - 56 - 140, 64), A.resultOk ? kText80 : kDanger, StringAlignmentNear, StringAlignmentCenter,
+             FontStyleRegular, StringTrimmingEllipsisCharacter, true);
+        Button(g, HOk, R(W - 24 - 124, ay, 124, 52), L"好的", true, true);
+    }
+}
+
+static void SetupGraphics(Graphics& g) {
     g.SetSmoothingMode(SmoothingModeAntiAlias);
     g.SetPixelOffsetMode(PixelOffsetModeHalf);
     g.SetTextRenderingHint(TextRenderingHintAntiAliasGridFit);
-    g.Clear(Color(kBackground));
-    for (auto& r : A.rc) r = RectF();
+}
 
-    // 标题栏
+static RectF Card1() { return R(24, 310, W - 48, 78); }
+
+// 不随动效变化的部分画一次缓存起来，每帧只重画会动的部分
+static void PaintStatic(Graphics& g, int cw) {
+    g.Clear(Color(kBackground));
     Text(g, L"汉化补丁安装器", 13, R(28, 8, 300, 30), kSmallTitle);
-    for (Hit id : {HMin, HClose}) {
-        RectF r = id == HClose ? R(W - 50, 6, 36, 34) : R(W - 90, 6, 36, 34);
-        A.rc[id] = r;
-        if (A.hover == id) FillRound(g, r, S(10), A.pressed == id ? 0xFFE0E0E0 : 0xFFEBEBEB);
-        Pen p(Color(kOnSecondary), S(1.3f));
-        float cx = r.X + r.Width / 2, cy = r.Y + r.Height / 2, k = S(5.5f);
-        if (id == HClose) { g.DrawLine(&p, cx - k, cy - k, cx + k, cy + k); g.DrawLine(&p, cx - k, cy + k, cx + k, cy - k); }
-        else g.DrawLine(&p, cx - k, cy, cx + k, cy);
-    }
 
     // 标志：透明底的原图直接贴在背景上
     if (A.logo) {
@@ -231,7 +425,7 @@ static void Paint(HDC hdc) {
 
     // 游戏目录
     Text(g, L"游戏目录", 13, R(36, 284, 300, 24), kSmallTitle);
-    RectF c1 = R(24, 310, W - 48, 78);
+    RectF c1 = Card1();
     FillRound(g, c1, S(16), kCard);
     ARGB stateCol;
     std::wstring st = StateText(&stateCol);
@@ -243,62 +437,123 @@ static void Paint(HDC hdc) {
         g.FillEllipse(&dot, RectF(c1.X + S(20), c1.Y + S(48), S(7), S(7)));
     }
     Text(g, st, 13, RectF(c1.X + S(33), c1.Y + S(40), textW - S(13), S(22)), stateCol == kDanger ? kDanger : kSummary);
-    Button(g, HChange, RectF(c1.X + c1.Width - S(20 + 84), c1.Y + S(19), S(84), S(40)), L"更改", false, A.mode == Mode::Idle);
-
-    // 选项
     Text(g, L"选项", 13, R(36, 400, 300, 24), kSmallTitle);
-    RectF c2 = R(24, 426, W - 48, 78);
-    FillRound(g, c2, S(16), kCard);
-    A.rc[HSwitch] = c2;
-    if (A.hover == HSwitch && A.stagingAllowed && A.mode == Mode::Idle) FillRound(g, c2, S(16), 0x08000000);
-    bool swOn = A.stagingAllowed && A.mode == Mode::Idle;
-    Text(g, L"使用 DOSBox Staging", 16, RectF(c2.X + S(20), c2.Y + S(13), c2.Width - S(100), S(26)), swOn ? kText : 0x66000000);
-    Text(g, A.stagingAllowed ? L"无边框全屏，画面更清晰，F6 切换分辨率；关闭则用 Steam 自带的 DOSBox 0.74"
-                             : L"需要 64 位 Windows 8 或更新版本，本机将使用 Steam 自带的 DOSBox 0.74",
-         13, RectF(c2.X + S(20), c2.Y + S(40), c2.Width - S(110), S(22)), kSummary);
+}
+
+static void EnsureFrame(int cw, int ch) {
+    if (A.frameBmp && A.frameW == cw && A.frameH == ch) return;
+    A.frame.reset();
+    if (A.frameBmp) { DeleteObject(A.frameBmp); A.frameBmp = NULL; }
+    if (!A.frameDc) A.frameDc = CreateCompatibleDC(NULL);
+    BITMAPINFO bi = {};
+    bi.bmiHeader.biSize = sizeof(bi.bmiHeader);
+    bi.bmiHeader.biWidth = cw;
+    bi.bmiHeader.biHeight = -ch;
+    bi.bmiHeader.biPlanes = 1;
+    bi.bmiHeader.biBitCount = 32;
+    void* bits = nullptr;
+    A.frameBmp = CreateDIBSection(NULL, &bi, DIB_RGB_COLORS, &bits, NULL, 0);
+    SelectObject(A.frameDc, A.frameBmp);
+    A.frame.reset(new Bitmap(cw, ch, cw * 4, PixelFormat32bppPARGB, (BYTE*)bits));
+    A.frameW = cw; A.frameH = ch;
+    A.staticDirty = true;
+}
+
+static void Paint(HDC hdc) {
+    RECT cr;
+    GetClientRect(A.hwnd, &cr);
+    int cw = cr.right, ch = cr.bottom;
+    if (cw <= 0 || ch <= 0) return;
+    EnsureFrame(cw, ch);
+    if (A.staticDirty || !A.stat) {
+        if (!A.stat || (int)A.stat->GetWidth() != cw || (int)A.stat->GetHeight() != ch) A.stat.reset(new Bitmap(cw, ch, PixelFormat32bppPARGB));
+        Graphics sg(A.stat.get());
+        SetupGraphics(sg);
+        PaintStatic(sg, cw);
+        A.staticDirty = false;
+    }
     {
-        RectF tr(c2.X + c2.Width - S(20 + 49), c2.Y + (c2.Height - S(28)) / 2, S(49), S(28));
-        ARGB on = swOn ? kPrimary : kPrimaryDisabled, off = swOn ? kTrackOff : 0xFFF0F0F0;
-        FillRound(g, tr, S(14), Mix(off, on, A.knob));
-        SolidBrush th{Color(swOn ? 0xFFFFFFFF : 0xFFFCFCFC)};
-        g.FillEllipse(&th, RectF(tr.X + S(4) + S(21) * A.knob, tr.Y + S(4), S(20), S(20)));
+        Graphics g(A.frame.get());
+        SetupGraphics(g);
+        g.SetCompositingMode(CompositingModeSourceCopy);
+        g.DrawImage(A.stat.get(), 0, 0, cw, ch);
+        g.SetCompositingMode(CompositingModeSourceOver);
+        for (auto& r : A.rc) r = RectF();
+
+        // 标题栏按钮
+        for (Hit id : {HMin, HClose}) {
+            RectF r = id == HClose ? R(W - 50, 6, 36, 34) : R(W - 90, 6, 36, 34);
+            A.rc[id] = r;
+            FillRound(g, r, S(10), Overlay(id, false));
+            Pen p(Color(kOnSecondary), S(1.3f));
+            float cx = r.X + r.Width / 2, cy = r.Y + r.Height / 2, k = S(5.5f);
+            if (id == HClose) { g.DrawLine(&p, cx - k, cy - k, cx + k, cy + k); g.DrawLine(&p, cx - k, cy + k, cx + k, cy - k); }
+            else g.DrawLine(&p, cx - k, cy, cx + k, cy);
+        }
+
+        RectF c1 = Card1();
+        Button(g, HChange, RectF(c1.X + c1.Width - S(20 + 84), c1.Y + S(19), S(84), S(40)), L"更改", false, A.mode == Mode::Idle);
+
+        // 选项：整张卡片可点，按下时整体下沉
+        RectF c2 = R(24, 426, W - 48, 78);
+        A.rc[HSwitch] = c2;
+        {
+            Matrix saved;
+            SinkBegin(g, saved, HSwitch, c2);
+            FillRound(g, c2, S(16), kCard);
+            FillRound(g, c2, S(16), Overlay(HSwitch, false));
+            bool swOn = A.stagingAllowed && A.mode == Mode::Idle;
+            Text(g, L"使用 DOSBox Staging", 16, RectF(c2.X + S(20), c2.Y + S(13), c2.Width - S(100), S(26)), swOn ? kText : 0x66000000);
+            Text(g, A.stagingAllowed ? L"无边框全屏，画面更清晰，F6 切换分辨率；关闭则用 Steam 自带的 DOSBox 0.74"
+                                     : L"需要 64 位 Windows 8 或更新版本，本机将使用 Steam 自带的 DOSBox 0.74",
+                 13, RectF(c2.X + S(20), c2.Y + S(40), c2.Width - S(110), S(22)), kSummary);
+            RectF tr(c2.X + c2.Width - S(20 + 49), c2.Y + (c2.Height - S(28)) / 2, S(49), S(28));
+            ARGB on = swOn ? kPrimary : kPrimaryDisabled, off = swOn ? kTrackOff : 0xFFF0F0F0;
+            FillRound(g, tr, S(14), Mix(off, on, A.track.x));
+            SolidBrush th{Color(swOn ? 0xFFFFFFFF : 0xFFFCFCFC)};
+            float d = S(20) * A.thumbScale.x;
+            float cx = tr.X + S(4 + 10) + S(21) * A.thumb.x, cy = tr.Y + tr.Height / 2;
+            g.FillEllipse(&th, RectF(cx - d / 2, cy - d / 2, d, d));
+            g.SetTransform(&saved);
+        }
+
+        // 操作区：切换时淡入并上移到位（点击区域按最终位置）
+        float ay = 524;
+        if (A.areaAlpha.x >= 0.999f && fabsf(A.areaShift.x) < 0.001f) {
+            PaintArea(g, ay);
+        } else {
+            int top = (int)S(ay - 14), hh = (int)S(80);
+            if (!A.area || (int)A.area->GetWidth() != cw || (int)A.area->GetHeight() != hh) A.area.reset(new Bitmap(cw, hh, PixelFormat32bppPARGB));
+            {
+                Graphics ag(A.area.get());
+                SetupGraphics(ag);
+                ag.Clear(Color(0));
+                ag.TranslateTransform(0, (REAL)-top);
+                PaintArea(ag, ay);
+            }
+            float a = std::min(std::max(A.areaAlpha.x, 0.f), 1.f);
+            ColorMatrix cm = {{{1, 0, 0, 0, 0}, {0, 1, 0, 0, 0}, {0, 0, 1, 0, 0}, {0, 0, 0, a, 0}, {0, 0, 0, 0, 1}}};
+            ImageAttributes ia;
+            ia.SetColorMatrix(&cm);
+            float dy = S(16) * A.areaShift.x;
+            g.DrawImage(A.area.get(), RectF(0, top + dy, (REAL)cw, (REAL)hh), 0, 0, (REAL)cw, (REAL)hh, UnitPixel, &ia);
+        }
+
+        // 页脚
+        float fy = S(H - 36);
+        Link(g, HGuide, S(28), fy, L"使用说明", kSummary, false);
+        Link(g, HNotice, A.rc[HGuide].X + A.rc[HGuide].Width + S(16), fy, L"第三方软件授权", kSummary, false);
+        Link(g, HBlog, S(W - 28), fy, kAuthor, kPrimary, true);
+
+        if (!A.roundCorners) {
+            Pen p(Color(kDivider), 1);
+            g.SetSmoothingMode(SmoothingModeNone);
+            g.DrawRectangle(&p, 0, 0, cw - 1, ch - 1);
+        }
+        g.Flush(FlushIntentionSync);
     }
-
-    // 操作区
-    float ay = 524;
-    if (A.mode == Mode::Idle) {
-        bool cur = A.det.state == GameState::Current || A.det.state == GameState::Other;
-        Button(g, HUninstall, R(24, ay, 200, 52), L"卸载汉化", false, CanUninstall());
-        Button(g, HInstall, R(236, ay, W - 260, 52), cur ? L"重新安装汉化" : L"安装汉化", true, CanInstall());
-    } else if (A.mode == Mode::Busy) {
-        Text(g, A.step, 14, R(28, ay, W - 140, 24), kText80);
-        wchar_t p[16];
-        swprintf(p, 16, L"%d%%", A.pct);
-        Text(g, p, 14, R(W - 128, ay, 100, 24), kPrimary, StringAlignmentFar);
-        RectF bar = R(28, ay + 34, W - 56, 6);
-        FillRound(g, bar, S(3), kSecondary);
-        if (A.pct > 0) FillRound(g, RectF(bar.X, bar.Y, std::max(bar.Height, bar.Width * A.pct / 100), bar.Height), S(3), kPrimary);
-    } else {
-        RectF tr = R(28, ay - 6, W - 56 - 140, 64);
-        Text(g, A.result, 14, tr, A.resultOk ? kText80 : kDanger, StringAlignmentNear, StringAlignmentCenter, A.resultOk ? FontStyleRegular : FontStyleRegular,
-             StringTrimmingEllipsisCharacter, true);
-        Button(g, HOk, R(W - 24 - 124, ay, 124, 52), L"好的", true, true);
-    }
-
-    // 页脚
-    float fy = S(H - 36);
-    Link(g, HGuide, S(28), fy, L"使用说明", kSummary, false);
-    Link(g, HNotice, A.rc[HGuide].X + A.rc[HGuide].Width + S(16), fy, L"第三方软件授权", kSummary, false);
-    Link(g, HBlog, S(W - 28), fy, kAuthor, kPrimary, true);
-
-    if (!A.roundCorners) {
-        Pen p(Color(kDivider), 1);
-        g.SetSmoothingMode(SmoothingModeNone);
-        g.DrawRectangle(&p, 0, 0, cw - 1, ch - 1);
-    }
-
-    Graphics out(hdc);
-    out.DrawImage(&buf, 0, 0);
+    GdiFlush();
+    BitBlt(hdc, 0, 0, cw, ch, A.frameDc, 0, 0, SRCCOPY);
 }
 
 // ---- 操作 ----
@@ -339,17 +594,17 @@ static void Start(bool install) {
         se.lpFile = A.pkg.exe.c_str();
         se.lpParameters = args.c_str();
         se.nShow = SW_SHOWNORMAL;
-        if (ShellExecuteExW(&se)) { DestroyWindow(A.hwnd); return; }
-        A.mode = Mode::Done;
+        if (ShellExecuteExW(&se)) { CloseAnimated(); return; }
+        SetMode(Mode::Done);
         A.resultOk = false;
         A.result = L"游戏目录需要管理员权限才能写入，请允许安装器以管理员身份运行。";
-        InvalidateRect(A.hwnd, NULL, FALSE);
+        Kick();
         return;
     }
-    A.mode = Mode::Busy;
+    SetMode(Mode::Busy);
     A.pct = 0;
     A.step = install ? L"正在准备安装…" : L"正在准备卸载…";
-    InvalidateRect(A.hwnd, NULL, FALSE);
+    Kick();
     struct Job { bool install; bool staging; std::wstring dir; HWND hwnd; };
     Job* job = new Job{install, A.staging && A.stagingAllowed, A.dir, A.hwnd};
     HANDLE th = CreateThread(NULL, 0, [](LPVOID p) -> DWORD {
@@ -373,7 +628,7 @@ static void Start(bool install) {
         return 0;
     }, job, 0, NULL);
     if (th) CloseHandle(th);
-    else { delete job; A.mode = Mode::Idle; }
+    else { delete job; SetMode(Mode::Idle); Kick(); }
 }
 
 static void ChooseDir() {
@@ -411,7 +666,7 @@ static void ChooseDir() {
     }
     if (!chosen.empty()) {
         A.dir = NormalizeGameDir(chosen);
-        Refresh();
+        Refresh(true);
     }
 }
 
@@ -421,21 +676,21 @@ static void ShowText(const wchar_t* title, const std::wstring& t) {
 
 static void Click(Hit h) {
     switch (h) {
-    case HClose: if (A.mode != Mode::Busy) DestroyWindow(A.hwnd); break;
+    case HClose: if (A.mode != Mode::Busy) CloseAnimated(); break;
     case HMin: ShowWindow(A.hwnd, SW_MINIMIZE); break;
     case HChange: if (A.mode == Mode::Idle) ChooseDir(); break;
     case HSwitch:
-        if (A.mode == Mode::Idle && A.stagingAllowed) { A.staging = !A.staging; SetTimer(A.hwnd, 1, 15, NULL); }
+        if (A.mode == Mode::Idle && A.stagingAllowed) { A.staging = !A.staging; SetSwitch(A.staging, true); }
         break;
     case HInstall: Start(true); break;
     case HUninstall: Start(false); break;
-    case HOk: A.mode = Mode::Idle; Refresh(); break;
+    case HOk: SetMode(Mode::Idle); Refresh(true); break;
     case HBlog: ShellExecuteW(A.hwnd, L"open", kBlog, NULL, NULL, SW_SHOWNORMAL); break;
     case HGuide: ShowText(L"使用说明", A.pkg.man.guide); break;
     case HNotice: ShowText(L"第三方软件授权", A.pkg.man.notice); break;
     default: break;
     }
-    InvalidateRect(A.hwnd, NULL, FALSE);
+    Kick();
 }
 
 static Hit HitTest(int x, int y) {
@@ -483,60 +738,69 @@ static LRESULT CALLBACK WndProc(HWND h, UINT m, WPARAM wp, LPARAM lp) {
         }
         Hit id = HitTest(GET_X_LPARAM(lp), GET_Y_LPARAM(lp));
         if (!Clickable(id)) id = HNone;
-        if (id != A.hover) { A.hover = id; InvalidateRect(h, NULL, FALSE); }
+        if (id != A.hover) { A.hover = id; Kick(); }
         return 0;
     }
     case WM_MOUSELEAVE:
         A.tracking = false;
-        if (A.hover != HNone) { A.hover = HNone; InvalidateRect(h, NULL, FALSE); }
+        if (A.hover != HNone) { A.hover = HNone; Kick(); }
         return 0;
     case WM_SETCURSOR:
         if (LOWORD(lp) == HTCLIENT && A.hover != HNone) { SetCursor(LoadCursor(NULL, IDC_HAND)); return TRUE; }
         break;
     case WM_LBUTTONDOWN: {
         Hit id = HitTest(GET_X_LPARAM(lp), GET_Y_LPARAM(lp));
-        if (Clickable(id)) { A.pressed = id; SetCapture(h); InvalidateRect(h, NULL, FALSE); }
+        if (Clickable(id)) { A.pressed = id; A.fx[id].down = true; SetCapture(h); Kick(); }
         return 0;
     }
     case WM_LBUTTONUP: {
         Hit was = A.pressed;
         A.pressed = HNone;
+        if (was != HNone) { A.fx[was].down = false; A.fx[was].releaseAt = Now(); }
         if (GetCapture() == h) ReleaseCapture();
         Hit id = HitTest(GET_X_LPARAM(lp), GET_Y_LPARAM(lp));
         if (was != HNone && id == was && Clickable(id)) Click(id);
-        else InvalidateRect(h, NULL, FALSE);
+        Kick();
         return 0;
     }
     case WM_KEYDOWN:
-        if (wp == VK_ESCAPE && A.mode != Mode::Busy) DestroyWindow(h);
+        if (wp == VK_ESCAPE && A.mode != Mode::Busy) CloseAnimated();
         else if (wp == VK_RETURN) {
             if (A.mode == Mode::Done) Click(HOk);
             else if (A.mode == Mode::Idle && CanInstall()) Click(HInstall);
         }
         return 0;
-    case WM_TIMER: {
-        float target = A.staging ? 1.f : 0.f;
-        float d = target - A.knob;
-        if (fabsf(d) < 0.02f) { A.knob = target; KillTimer(h, 1); }
-        else A.knob += d * 0.35f;
-        InvalidateRect(h, NULL, FALSE);
+    case WM_TIMER:
+        if (wp == TIMER_ANIM) {
+            bool more = AnimStep();
+            if (!IsWindow(h)) return 0;
+            if (!more) {
+                KillTimer(h, TIMER_ANIM);
+                A.animating = false;
+                // 动画结束后去掉分层窗口，避免拖动和重绘变慢
+                if (A.closeStart < 0 && (GetWindowLongW(h, GWL_EXSTYLE) & WS_EX_LAYERED))
+                    SetWindowLongW(h, GWL_EXSTYLE, GetWindowLongW(h, GWL_EXSTYLE) & ~WS_EX_LAYERED);
+            }
+            InvalidateRect(h, NULL, FALSE);
+        }
         return 0;
-    }
     case WM_APP_PROGRESS: {
         std::unique_ptr<Msg> msg((Msg*)lp);
         A.pct = std::max(A.pct, msg->pct);
         A.step = msg->text;
-        InvalidateRect(h, NULL, FALSE);
+        A.progress.t = A.pct / 100.f;
+        Kick();
         return 0;
     }
     case WM_APP_DONE: {
         std::unique_ptr<Msg> msg((Msg*)lp);
-        A.mode = Mode::Done;
+        SetMode(Mode::Done);
         A.resultOk = msg->ok;
         A.result = msg->ok ? msg->text : L"没有完成：" + msg->text;
         A.det = DetectGame(A.dir, A.pkg.man);
+        A.staticDirty = true;
         FlashWindow(h, TRUE);
-        InvalidateRect(h, NULL, FALSE);
+        Kick();
         return 0;
     }
     case WM_APP_AUTORUN:
@@ -544,6 +808,7 @@ static LRESULT CALLBACK WndProc(HWND h, UINT m, WPARAM wp, LPARAM lp) {
         return 0;
     case WM_CLOSE:
         if (A.mode == Mode::Busy) { MessageBeep(MB_ICONWARNING); return 0; }
+        if (A.closeStart < 0) { CloseAnimated(); return 0; }
         break;
     case WM_DESTROY:
         PostQuitMessage(0);
@@ -690,13 +955,20 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, LPWSTR, int show) {
     RegisterClassExW(&wc);
     int ww = (int)S(W), wh = (int)S(H);
     int x = wa.left + (wa.right - wa.left - ww) / 2, y = wa.top + (wa.bottom - wa.top - wh) / 2;
-    A.hwnd = CreateWindowExW(WS_EX_APPWINDOW, wc.lpszClassName, L"《幽魂之境》简体中文汉化补丁", WS_POPUP | WS_SYSMENU | WS_MINIMIZEBOX,
-                             x, y, ww, wh, NULL, NULL, inst, NULL);
+    InitAnim();
+    // 窗口出现：从下方 28dp 滑入并淡入（Miuix 底部对话框进入：folmeSpring(0.82, 0.3)）
+    A.baseX = x; A.baseY = y;
+    A.winAlpha.Folme(0.82f, 0.3f); A.winAlpha.x = 0; A.winAlpha.t = 1;
+    A.winShift.Folme(0.82f, 0.3f); A.winShift.x = 1; A.winShift.t = 0;
+    A.hwnd = CreateWindowExW(WS_EX_APPWINDOW | WS_EX_LAYERED, wc.lpszClassName, L"《幽魂之境》简体中文汉化补丁", WS_POPUP | WS_SYSMENU | WS_MINIMIZEBOX,
+                             x, y + (int)S(28), ww, wh, NULL, NULL, inst, NULL);
+    SetLayeredWindowAttributes(A.hwnd, 0, 0, LWA_ALPHA);
     TryRoundCorners(A.hwnd);
     Refresh();
-    if (args.nostaging) { A.staging = false; A.knob = 0; }
+    if (args.nostaging) { A.staging = false; SetSwitch(false, false); }
     ShowWindow(A.hwnd, show);
     UpdateWindow(A.hwnd);
+    Kick();
     if (!A.autorun.empty()) PostMessageW(A.hwnd, WM_APP_AUTORUN, 0, 0);
 
     MSG msg;
@@ -705,6 +977,10 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, LPWSTR, int show) {
         DispatchMessageW(&msg);
     }
     A.logoScaled.reset();
+    A.stat.reset();
+    A.frame.reset();
+    A.area.reset();
+    A.fonts.clear();
     delete A.logo;
     if (A.logoStream) A.logoStream->Release();
     GdiplusShutdown(gdiTok);
