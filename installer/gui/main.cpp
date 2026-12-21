@@ -27,22 +27,28 @@ using namespace Gdiplus;
 static const wchar_t* kBlog = L"https://blog.blfy.cc/";
 static const wchar_t* kAuthor = L"伯翎飞云";
 
-// Miuix 浅色主题
-static const ARGB kBackground = 0xFFF7F7F7;
-static const ARGB kCard = 0xFFFFFFFF;
-static const ARGB kPrimary = 0xFF3482FF;
-static const ARGB kPrimaryDisabled = 0xFFC2D9FF;
-static const ARGB kSecondary = 0xFFF0F0F0;
-static const ARGB kOnSecondary = 0xFF303030;
-static const ARGB kOnSecondaryDisabled = 0xFFB2B2B2;
-static const ARGB kTrackOff = 0xFFE6E6E6;
-static const ARGB kText = 0xFF000000;
-static const ARGB kText80 = 0xCC000000;
-static const ARGB kSummary = 0x99000000;
-static const ARGB kSmallTitle = 0xFF8C93B0;
-static const ARGB kDivider = 0xFFE0E0E0;
-static const ARGB kDanger = 0xFFE5484D;
-static const ARGB kSuccess = 0xFF2EA043;
+// Miuix 深色主题（darkColorScheme）：页面用 surface，卡片用 surfaceContainer
+static const ARGB kBackground = 0xFF000000;
+static const ARGB kCard = 0xFF242424;
+static const ARGB kPrimary = 0xFF277AF7;
+static const ARGB kPrimaryDisabled = 0xFF253E64;
+static const ARGB kOnPrimaryDisabled = 0xFF677993;
+static const ARGB kSecondary = 0xFF434343;            // secondaryVariant：次要按钮
+static const ARGB kSecondaryDisabled = 0xFF404040;
+static const ARGB kOnSecondary = 0xFFD9D9D9;
+static const ARGB kOnSecondaryDisabled = 0xFF707170;
+static const ARGB kTrackOff = 0xFF505050;             // secondary：开关关闭时的轨道
+static const ARGB kTrackOffDisabled = 0xFF3F3F3F;
+static const ARGB kThumbOffDisabled = 0xFF797979;
+static const ARGB kProgressTrack = 0xFF434343;        // secondaryContainer
+static const ARGB kText = 0xFFF2F2F2;
+static const ARGB kText80 = 0xCCFFFFFF;
+static const ARGB kSummary = 0x80FFFFFF;
+static const ARGB kDisabledTitle = 0x66FFFFFF;
+static const ARGB kSmallTitle = 0xFF787E96;
+static const ARGB kDivider = 0xFF393939;
+static const ARGB kDanger = 0xFFF12522;
+static const ARGB kSuccess = 0xFF3FB950;
 
 static const float W = 680, H = 640;
 
@@ -358,10 +364,10 @@ static void Button(Graphics& g, Hit id, const RectF& r, const std::wstring& labe
     Matrix saved;
     SinkBegin(g, saved, id, r);
     ARGB bg, fg;
-    if (primary) { bg = enabled ? kPrimary : kPrimaryDisabled; fg = 0xFFFFFFFF; }
-    else { bg = enabled ? kSecondary : 0xFFF2F2F2; fg = enabled ? kOnSecondary : kOnSecondaryDisabled; }
+    if (primary) { bg = enabled ? kPrimary : kPrimaryDisabled; fg = enabled ? 0xFFFFFFFF : kOnPrimaryDisabled; }
+    else { bg = enabled ? kSecondary : kSecondaryDisabled; fg = enabled ? kOnSecondary : kOnSecondaryDisabled; }
     FillRound(g, r, S(16), bg);
-    FillRound(g, r, S(16), Overlay(id, false));
+    FillRound(g, r, S(16), Overlay(id, true));
     Text(g, label, 16, r, fg, StringAlignmentCenter, StringAlignmentCenter, primary ? FontStyleBold : FontStyleRegular, StringTrimmingNone);
     g.SetTransform(&saved);
 }
@@ -371,7 +377,7 @@ static void Link(Graphics& g, Hit id, float x, float y, const std::wstring& t, A
     RectF r(alignRight ? x - w : x, y, w, S(22));
     A.rc[id] = r;
     float h = std::max(A.fx[id].hover.x, A.fx[id].press.x);
-    ARGB c = Mix(col, 0xFF000000, 0.3f * h);
+    ARGB c = Mix(col, 0xFFFFFFFF, 0.4f * h);
     Text(g, t, 13, r, c, alignRight ? StringAlignmentFar : StringAlignmentNear, StringAlignmentCenter, FontStyleRegular, StringTrimmingNone);
     if (h > 0.01f) {
         float tw = w - S(8);
@@ -392,7 +398,7 @@ static void PaintArea(Graphics& g, float ay) {
         swprintf(p, 16, L"%d%%", (int)(A.progress.x * 100 + 0.5f));
         Text(g, p, 14, R(W - 128, ay, 100, 24), kPrimary, StringAlignmentFar);
         RectF bar = R(28, ay + 34, W - 56, 6);
-        FillRound(g, bar, S(3), kSecondary);
+        FillRound(g, bar, S(3), kProgressTrack);
         float pv = std::min(std::max(A.progress.x, 0.f), 1.f);
         if (pv > 0.001f) FillRound(g, RectF(bar.X, bar.Y, std::max(bar.Height, bar.Width * pv), bar.Height), S(3), kPrimary);
     } else {
@@ -413,7 +419,7 @@ static RectF Card1() { return R(24, 310, W - 48, 78); }
 // 不随动效变化的部分画一次缓存起来，每帧只重画会动的部分
 static void PaintStatic(Graphics& g, int cw) {
     g.Clear(Color(kBackground));
-    Text(g, L"汉化补丁安装器", 13, R(28, 8, 300, 30), kSmallTitle);
+    Text(g, L"《幽魂之境》简体中文汉化补丁", 13, R(28, 8, 300, 30), kSmallTitle);
 
     // 标志：透明底的原图直接贴在背景上
     if (A.logo) {
@@ -484,7 +490,7 @@ static void Paint(HDC hdc) {
         for (Hit id : {HMin, HClose}) {
             RectF r = id == HClose ? R(W - 50, 6, 36, 34) : R(W - 90, 6, 36, 34);
             A.rc[id] = r;
-            FillRound(g, r, S(10), Overlay(id, false));
+            FillRound(g, r, S(10), Overlay(id, true));
             Pen p(Color(kOnSecondary), S(1.3f));
             float cx = r.X + r.Width / 2, cy = r.Y + r.Height / 2, k = S(5.5f);
             if (id == HClose) { g.DrawLine(&p, cx - k, cy - k, cx + k, cy + k); g.DrawLine(&p, cx - k, cy + k, cx + k, cy - k); }
@@ -501,16 +507,16 @@ static void Paint(HDC hdc) {
             Matrix saved;
             SinkBegin(g, saved, HSwitch, c2);
             FillRound(g, c2, S(16), kCard);
-            FillRound(g, c2, S(16), Overlay(HSwitch, false));
+            FillRound(g, c2, S(16), Overlay(HSwitch, true));
             bool swOn = A.stagingAllowed && A.mode == Mode::Idle;
-            Text(g, L"使用 DOSBox Staging", 16, RectF(c2.X + S(20), c2.Y + S(13), c2.Width - S(100), S(26)), swOn ? kText : 0x66000000);
+            Text(g, L"使用 DOSBox Staging", 16, RectF(c2.X + S(20), c2.Y + S(13), c2.Width - S(100), S(26)), swOn ? kText : kDisabledTitle);
             Text(g, A.stagingAllowed ? L"无边框全屏，画面更清晰，F6 切换分辨率；关闭则用 Steam 自带的 DOSBox 0.74"
                                      : L"需要 64 位 Windows 8 或更新版本，本机将使用 Steam 自带的 DOSBox 0.74",
                  13, RectF(c2.X + S(20), c2.Y + S(40), c2.Width - S(110), S(22)), kSummary);
             RectF tr(c2.X + c2.Width - S(20 + 49), c2.Y + (c2.Height - S(28)) / 2, S(49), S(28));
-            ARGB on = swOn ? kPrimary : kPrimaryDisabled, off = swOn ? kTrackOff : 0xFFF0F0F0;
+            ARGB on = swOn ? kPrimary : kPrimaryDisabled, off = swOn ? kTrackOff : kTrackOffDisabled;
             FillRound(g, tr, S(14), Mix(off, on, A.track.x));
-            SolidBrush th{Color(swOn ? 0xFFFFFFFF : 0xFFFCFCFC)};
+            SolidBrush th{Color(swOn ? 0xFFFFFFFF : Mix(kThumbOffDisabled, kOnPrimaryDisabled, A.track.x))};
             float d = S(20) * A.thumbScale.x;
             float cx = tr.X + S(4 + 10) + S(21) * A.thumb.x, cy = tr.Y + tr.Height / 2;
             g.FillEllipse(&th, RectF(cx - d / 2, cy - d / 2, d, d));
@@ -859,6 +865,8 @@ static void TryRoundCorners(HWND h) {
     auto fn = (SetAttr)GetProcAddress(dwm, "DwmSetWindowAttribute");
     int pref = 2;  // DWMWA_WINDOW_CORNER_PREFERENCE = 33, DWMWCP_ROUND = 2，Windows 11 才有
     if (fn && SUCCEEDED(fn(h, 33, &pref, sizeof(pref)))) A.roundCorners = true;
+    BOOL dark = TRUE;  // DWMWA_USE_IMMERSIVE_DARK_MODE = 20：窗口边框用深色
+    if (fn) fn(h, 20, &dark, sizeof(dark));
 }
 
 struct Args { std::wstring run, dir, log; bool nostaging = false, silent = false; };
