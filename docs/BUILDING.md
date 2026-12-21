@@ -43,15 +43,15 @@ work/img-venv/Scripts/python tools/film_text.py "<游戏目录>/DATA/GDV" locale
 3. 生成游戏文件并读回核对
 
 ```powershell
-python tools/build.py --orig orig --catalog locales/zh-CN/catalog.json --font third_party/GameHanFont-12px/GameHanFont-12px.bdf --pages work/pages_cn --closeups work/closeups --out work/build16
+python tools/build.py --orig orig --catalog locales/zh-CN/catalog.json --font third_party/GameHanFont-12px/GameHanFont-12px.bdf --pages work/pages_cn --closeups work/closeups --out work/build17
 ```
 
 ```powershell
-python tools/verify.py --orig orig --catalog locales/zh-CN/catalog.json --build work/build16 --pages work/pages_cn --closeups work/closeups
+python tools/verify.py --orig orig --catalog locales/zh-CN/catalog.json --build work/build17 --pages work/pages_cn --closeups work/closeups
 ```
 
 ```powershell
-python tools/subtitle_check.py work/build16/ROTH.EXE locales/zh-CN/catalog.json
+python tools/subtitle_check.py work/build17/ROTH.EXE locales/zh-CN/catalog.json
 ```
 
 ```powershell
@@ -61,7 +61,7 @@ python tools/film_check.py orig/ROTH.EXE "<游戏目录>/DATA/GDV" work/films
 4. 打包
 
 ```powershell
-python tools/package.py work/build16 work/films work/textures build/ROTH-CN-test16 "测试版 16（修正菜单行距与画面模式提示）"
+python tools/package.py work/build17 work/films work/textures build/ROTH-CN-test17 "测试版 17（抬头低头不再自动回正）"
 ```
 
 改了译文或排版后要重跑对应的绘制步骤，`build.py` 只检查图片是否齐全，不会发现图片过期。文档页和贴图可以在命令末尾加编号只画那几张，预览图里依次是原图、去字底图和中文版。贴图只画一部分时不会更新补丁数据，打包前要完整跑一次。视频可以在末尾加名字只重画那几段，如 `ECREDITS`，补丁数据会一起更新。
