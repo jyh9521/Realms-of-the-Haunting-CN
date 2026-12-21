@@ -185,11 +185,11 @@ static void Button(Graphics& g, Hit id, const RectF& r, const std::wstring& labe
 }
 
 static void Link(Graphics& g, Hit id, float x, float y, const std::wstring& t, ARGB col, bool alignRight) {
-    float w = TextWidth(g, t, 13) + S(2);
+    float w = TextWidth(g, t, 13) + S(8);
     RectF r(alignRight ? x - w : x, y, w, S(22));
     A.rc[id] = r;
     ARGB c = A.hover == id ? Mix(col, 0xFF000000, 0.25f) : col;
-    Text(g, t, 13, r, c, StringAlignmentNear, StringAlignmentCenter);
+    Text(g, t, 13, r, c, alignRight ? StringAlignmentFar : StringAlignmentNear, StringAlignmentCenter, FontStyleRegular, StringTrimmingNone);
     if (A.hover == id) {
         Pen p(Color(c), S(1));
         g.DrawLine(&p, r.X, r.Y + r.Height - S(3), r.X + r.Width - S(2), r.Y + r.Height - S(3));
@@ -221,31 +221,13 @@ static void Paint(HDC hdc) {
         else g.DrawLine(&p, cx - k, cy, cx + k, cy);
     }
 
-    // 标志卡片：深色底衬出金色标题
-    RectF hero = R(24, 46, W - 48, 228);
-    {
-        GraphicsPath p;
-        RoundRect(p, hero, S(20));
-        LinearGradientBrush lg(PointF(0, hero.Y), PointF(0, hero.Y + hero.Height), Color(0xFF1B1714), Color(0xFF2C2219));
-        g.FillPath(&lg, &p);
-        GraphicsPath glow;
-        glow.AddEllipse(RectF(hero.X + hero.Width * 0.15f, hero.Y - hero.Height * 0.1f, hero.Width * 0.7f, hero.Height * 1.1f));
-        PathGradientBrush pg(&glow);
-        pg.SetCenterColor(Color(0x5A6B4A22));
-        Color edge(0x006B4A22);
-        int n = 1;
-        pg.SetSurroundColors(&edge, &n);
-        Region clip(&p);
-        g.SetClip(&clip);
-        g.FillPath(&pg, &glow);
-        g.ResetClip();
-    }
+    // 标志：透明底的原图直接贴在背景上
     if (A.logo) {
-        float lh = S(176), lw = lh * A.logo->GetWidth() / A.logo->GetHeight();
+        float lh = S(200), lw = lh * A.logo->GetWidth() / A.logo->GetHeight();
         PrepareLogo((int)(lw + 0.5f), (int)(lh + 0.5f));
-        g.DrawImage(A.logoScaled.get(), (REAL)(int)(hero.X + (hero.Width - lw) / 2), (REAL)(int)(hero.Y + S(14)));
+        g.DrawImage(A.logoScaled.get(), (REAL)(int)((cw - lw) / 2), (REAL)(int)S(40));
     }
-    Text(g, A.pkg.man.label, 13, RectF(hero.X, hero.Y + S(194), hero.Width, S(24)), 0xFFB9A98C, StringAlignmentCenter);
+    Text(g, A.pkg.man.label, 13, R(24, 244, W - 48, 24), kSummary, StringAlignmentCenter, StringAlignmentCenter, FontStyleRegular, StringTrimmingNone);
 
     // 游戏目录
     Text(g, L"游戏目录", 13, R(36, 284, 300, 24), kSmallTitle);
@@ -482,7 +464,7 @@ static LRESULT CALLBACK WndProc(HWND h, UINT m, WPARAM wp, LPARAM lp) {
         POINT pt = {GET_X_LPARAM(lp), GET_Y_LPARAM(lp)};
         ScreenToClient(h, &pt);
         Hit id = HitTest(pt.x, pt.y);
-        if (id == HNone && pt.y < S(274)) return HTCAPTION;
+        if (id == HNone && pt.y < S(272)) return HTCAPTION;
         return HTCLIENT;
     }
     case WM_ERASEBKGND: return 1;

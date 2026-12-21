@@ -1,6 +1,8 @@
 """把 package.py 生成的补丁目录做成单个 exe 安装器。
 
-python tools/make_installer.py <package dir> <output exe>
+python tools/make_installer.py <package dir> <output exe> [版本名]
+
+版本名用来替换补丁目录里记录的名字，例如“公测版”。
 
 安装器源码在 installer/gui/，用 Visual Studio 2022 生成工具编译成 32 位程序（静态链接运行库），
 补丁数据用系统自带的 makecab 以 LZX 压缩成 cab，附在 exe 末尾。安装器只依赖 Windows 自带的组件。
@@ -75,9 +77,9 @@ def stage_payload(pkg, stage):
     return docs
 
 
-def manifest_text(pkg, stage, guide, notice):
+def manifest_text(pkg, stage, label, guide, notice):
     m = json.load(open(os.path.join(pkg, 'payload', 'manifest.json'), encoding='utf-8'))
-    lines = ['label\t' + m['label'],
+    lines = ['label\t' + label,
              'pages\t%d\t%s\t%s' % (m['pages']['original_size'], m['pages']['original_sha256'], m['pages']['patched_sha256']),
              'add\t' + m['outputs']['DBASE300.ADD']]
     for f in ('ROTH.EXE', 'DBASE100.DAT', 'DBASE400.DAT'):
@@ -101,7 +103,7 @@ def manifest_text(pkg, stage, guide, notice):
         assert sha(os.path.join(stage, 'gdv', f['name'])) == f['patch_sha256'], f['name']
     for d in m['das']:
         assert sha(os.path.join(stage, 'das', d['name'] + '.bin')) == d['patch_sha256'], d['name']
-    return m['label'], '\n'.join(lines) + '\n\n[guide]\n' + guide + '\n[notice]\n' + notice
+    return '\n'.join(lines) + '\n\n[guide]\n' + guide + '\n[notice]\n' + notice
 
 
 def make_cab(stage, cab):
@@ -169,18 +171,18 @@ def compile_exe(build):
     return os.path.join(build, 'installer.exe')
 
 
-def main(pkg, out):
+def main(pkg, out, label=None):
     build = os.path.join(WORK, 'build')
     os.makedirs(build, exist_ok=True)
     stage = os.path.join(WORK, 'stage')
     docs = stage_payload(pkg, stage)
-    label = json.load(open(os.path.join(pkg, 'payload', 'manifest.json'), encoding='utf-8'))['label']
+    label = label or json.load(open(os.path.join(pkg, 'payload', 'manifest.json'), encoding='utf-8'))['label']
     guide = GUIDE_HEAD.format(label=label) + '按键：' + package.GUIDE.split('按键：', 1)[1]
     with open(os.path.join(docs, 'readme.txt'), 'w', encoding='utf-8-sig', newline='\r\n') as f:
         f.write(guide)
     with open(os.path.join(docs, 'third-party.txt'), 'w', encoding='utf-8-sig', newline='\r\n') as f:
         f.write(NOTICE)
-    label, text = manifest_text(pkg, stage, guide.replace('\r', ''), NOTICE)
+    text = manifest_text(pkg, stage, label, guide.replace('\r', ''), NOTICE)
     cab = os.path.join(WORK, 'payload.cab')
     total, count = make_cab(stage, cab)
     make_resources(build)
@@ -200,4 +202,4 @@ def main(pkg, out):
 
 
 if __name__ == '__main__':
-    main(*sys.argv[1:3])
+    main(*sys.argv[1:4])
