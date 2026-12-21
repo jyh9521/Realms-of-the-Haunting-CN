@@ -128,13 +128,20 @@ p1_bit:
     neg edx
     mov byte ptr [edi + edx], 1
     neg edx
+    cmp ecx, 2
+    jbe p1_dbl_last
     mov byte ptr [edi + edx*2], 1
+p1_dbl_last:
     pop edx
     jmp p1_skip
 p1_single:
     neg edx
     mov byte ptr [edi + edx], 1
     neg edx
+    ; no outline under the last row of strokes: name plates clear only
+    ; the 12 rows from the one above the text, so it would stay behind
+    cmp ecx, 2
+    jbe p1_skip
     mov byte ptr [edi + edx], 1
 p1_skip:
     inc edi
@@ -589,6 +596,38 @@ def patch_film(b):
     b.write(0x1FDDE, jmp_rel(0x1FDDE, FILM_HOOK, 8))
 
 
+MENU_HOOK = CODE_BASE + 0x780    # first menu row of the fixed 80-row panels
+# Menu rows were 11 pixels apart, the height of the Latin font, so Chinese rows
+# touched or overlapped. Every place that steps from one row to the next, finds
+# the row under the mouse or sizes the box now uses 12 (address of the imm8).
+MENU_PITCH = (0x249EE + 3, 0x24B46 + 3, 0x24B60 + 2, 0x2510A + 2,
+              0x256D7 + 3, 0x25749 + 3, 0x26054 + 3)
+# Boxes that grow with their rows keep the first row where it was. The panels
+# with the game logo are always 80 rows high; there five rows of 12 only fit
+# when the first starts 3 rows higher.
+MENU_ASM = '''
+    lea eax, [edi + 0x10]
+    test byte ptr [ebp - 0x7e], 1
+    jz m_done
+    sub eax, 3
+m_done:
+    mov dword ptr [ebp - 2], eax
+    jmp 0x257cb
+'''
+
+
+def patch_menu(b):
+    for a in MENU_PITCH:
+        assert b.src.read(a, 1) == b'\x0b', hex(a)
+        b.write(a, bytes([LINE_H]))
+    ks = keystone.Ks(keystone.KS_ARCH_X86, keystone.KS_MODE_32)
+    enc = bytes(ks.asm(MENU_ASM, MENU_HOOK)[0])
+    assert len(enc) <= 0x80 and not any(b.read(MENU_HOOK, len(enc)))
+    b.write_raw(MENU_HOOK, enc)
+    assert b.src.read(0x257C5, 6) == bytes.fromhex('8d47108945fe')
+    b.write(0x257C5, jmp_rel(0x257C5, MENU_HOOK, 6))
+
+
 def jmp_rel(frm, to, total):
     rel = to - (frm + 5)
     return b'\xe9' + struct.pack('<i', rel) + b'\x90' * (total - 5)
@@ -637,6 +676,7 @@ def build(orig_path, glyph_blob, out_path, moved=()):
     patch_tab(b)
     patch_strings(b, moved)
     patch_film(b)
+    patch_menu(b)
     # line height 11 -> 12
     b.write(0x1F547, bytes([LINE_H]))
     b.write(0x1F603, bytes([LINE_H]))
