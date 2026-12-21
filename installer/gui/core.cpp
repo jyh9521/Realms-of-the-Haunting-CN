@@ -380,8 +380,22 @@ void Package::Extract(const std::wstring& dir, const std::function<void(uint64_t
 }
 
 // ---- 游戏目录 ----
+// 换成磁盘上实际的大小写（Steam 注册表里的路径是全小写）
+static std::wstring RealCase(const std::wstring& p) {
+    HANDLE h = CreateFileW(p.c_str(), 0, FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE, NULL, OPEN_EXISTING, FILE_FLAG_BACKUP_SEMANTICS, NULL);
+    if (h == INVALID_HANDLE_VALUE) return p;
+    wchar_t buf[MAX_PATH * 4];
+    DWORD n = GetFinalPathNameByHandleW(h, buf, MAX_PATH * 4, FILE_NAME_NORMALIZED | VOLUME_NAME_DOS);
+    CloseHandle(h);
+    if (n == 0 || n >= MAX_PATH * 4) return p;
+    std::wstring r(buf, n);
+    if (r.compare(0, 8, L"\\\\?\\UNC\\") == 0) r = L"\\\\" + r.substr(8);
+    else if (r.compare(0, 4, L"\\\\?\\") == 0) r = r.substr(4);
+    return _wcsicmp(r.c_str(), p.c_str()) == 0 ? r : p;
+}
+
 std::wstring NormalizeGameDir(const std::wstring& dir0) {
-    std::wstring d = dir0;
+    std::wstring d = RealCase(dir0);
     while (d.size() > 3 && (d.back() == L'\\' || d.back() == L'/')) d.pop_back();
     if (PathExists(JoinPath(d, L"ROTH\\ROTH.EXE"))) return d;
     // 选到了 ROTH 子目录
@@ -443,7 +457,7 @@ std::vector<std::wstring> FindGameDirs() {
         if (PathExists(JoinPath(g, L"ROTH\\ROTH.EXE"))) {
             bool dup = false;
             for (auto& f : found) if (_wcsicmp(f.c_str(), g.c_str()) == 0) dup = true;
-            if (!dup) found.push_back(g);
+            if (!dup) found.push_back(RealCase(g));
         }
     }
     return found;
