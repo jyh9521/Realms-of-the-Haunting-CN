@@ -16,6 +16,7 @@ SRC = ROOT / "docs" / "walkthrough" / "WALKTHROUGH.md"
 HTML = ROOT / "docs" / "walkthrough" / "walkthrough.html"
 PDF = ROOT / "docs" / "walkthrough" / "幽魂之境中文攻略.pdf"
 CSS = Path(__file__).with_name("style.css")
+DOCS_URL = "https://github.com/jyh9521/Realms-of-the-Haunting-CN/blob/main/docs/"
 
 JS = r"""
 const {chromium} = require('playwright');
@@ -43,6 +44,8 @@ def ascii_ids(path):
             ids[m.group(1)] = f"sec-{len(ids) + 1}"
     for old, new in ids.items():
         html = html.replace(f'id="{old}"', f'id="{new}"').replace(f'href="#{old}"', f'href="#{new}"')
+    # 相对链接在 PDF 里会变成本机路径，换成仓库地址
+    html = html.replace('href="../', f'href="{DOCS_URL}')
     path.write_text(html, encoding="utf-8")
 
 
