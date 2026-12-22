@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 510" width="660" height="510" font-family="'Noto Sans CJK SC','Noto Sans SC','WenQuanYi Zen Hei','Microsoft YaHei',sans-serif" fill="#2b2520">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9c2b23"/></marker><marker id="arrg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a8178"/></marker></defs>
+<rect width="660" height="510" rx="10" fill="#fbf8f2"/>
+<circle cx="330" cy="290" r="150" fill="none" stroke="#d9d0c3" stroke-width="2"/>
+<circle cx="330" cy="290" r="34" fill="#efe7da" stroke="#d9d0c3"/>
+<text x="330.0" y="290.0" font-size="13" text-anchor="middle" dominant-baseline="central" fill="#8a8178" font-weight="normal">中央柱</text>
+<rect x="304" y="432" width="52" height="16" fill="#8a8178"/>
+<text x="330.0" y="464.0" font-size="13" text-anchor="middle" dominant-baseline="central" fill="#8a8178" font-weight="normal">入口</text>
+<circle cx="223.9" cy="396.1" r="24" fill="#9c2b23"/>
+<text x="223.9" y="396.1" font-size="17" text-anchor="middle" dominant-baseline="central" fill="#fff" font-weight="bold">1</text>
+<text x="180.1" y="430.9" font-size="13" text-anchor="middle" dominant-baseline="central" fill="#2b2520" font-weight="bold">a 音乐门</text>
+<text x="180.1" y="448.9" font-size="12" text-anchor="middle" dominant-baseline="central" fill="#8a8178" font-weight="normal">用：排箫</text>
+<circle cx="180.0" cy="290.0" r="24" fill="#9c2b23"/>
+<text x="180.0" y="290.0" font-size="17" text-anchor="middle" dominant-baseline="central" fill="#fff" font-weight="bold">7</text>
+<text x="118.0" y="281.0" font-size="13" text-anchor="middle" dominant-baseline="central" fill="#2b2520" font-weight="bold">b 夜莺地板</text>
+<text x="118.0" y="299.0" font-size="12" text-anchor="middle" dominant-baseline="central" fill="#8a8178" font-weight="normal">用：臂环</text>
+<circle cx="223.9" cy="183.9" r="24" fill="#9c2b23"/>
+<text x="223.9" y="183.9" font-size="17" text-anchor="middle" dominant-baseline="central" fill="#fff" font-weight="bold">5</text>
+<text x="180.1" y="131.1" font-size="13" text-anchor="middle" dominant-baseline="central" fill="#2b2520" font-weight="bold">c 塞壬室</text>
+<text x="180.1" y="149.1" font-size="12" text-anchor="middle" dominant-baseline="central" fill="#8a8178" font-weight="normal">用：耳塞</text>
+<circle cx="330.0" cy="140.0" r="24" fill="#9c2b23"/>
+<text x="330.0" y="140.0" font-size="17" text-anchor="middle" dominant-baseline="central" fill="#fff" font-weight="bold">4</text>
+<text x="330.0" y="69.0" font-size="13" text-anchor="middle" dominant-baseline="central" fill="#2b2520" font-weight="bold">d 冰室</text>
+<text x="330.0" y="87.0" font-size="12" text-anchor="middle" dominant-baseline="central" fill="#8a8178" font-weight="normal">用：温热的烧瓶</text>
+<circle cx="436.1" cy="183.9" r="24" fill="#9c2b23"/>
+<text x="436.1" y="183.9" font-size="17" text-anchor="middle" dominant-baseline="central" fill="#fff" font-weight="bold">2</text>
+<text x="479.9" y="131.1" font-size="13" text-anchor="middle" dominant-baseline="central" fill="#2b2520" font-weight="bold">e 图书室</text>
+<text x="479.9" y="149.1" font-size="12" text-anchor="middle" dominant-baseline="central" fill="#8a8178" font-weight="normal">用：眼镜+油</text>
+<circle cx="480.0" cy="290.0" r="24" fill="#9c2b23"/>
+<text x="480.0" y="290.0" font-size="17" text-anchor="middle" dominant-baseline="central" fill="#fff" font-weight="bold">6</text>
+<text x="542.0" y="281.0" font-size="13" text-anchor="middle" dominant-baseline="central" fill="#2b2520" font-weight="bold">f 礼拜堂</text>
+<text x="542.0" y="299.0" font-size="12" text-anchor="middle" dominant-baseline="central" fill="#8a8178" font-weight="normal">用：银钥匙</text>
+<circle cx="436.1" cy="396.1" r="24" fill="#9c2b23"/>
+<text x="436.1" y="396.1" font-size="17" text-anchor="middle" dominant-baseline="central" fill="#fff" font-weight="bold">3</text>
+<text x="479.9" y="430.9" font-size="13" text-anchor="middle" dominant-baseline="central" fill="#2b2520" font-weight="bold">g 人脸门</text>
+<text x="479.9" y="448.9" font-size="12" text-anchor="middle" dominant-baseline="central" fill="#8a8178" font-weight="normal">用：暗语 SPIRIT</text>
+<text x="330.0" y="30.0" font-size="13" text-anchor="middle" dominant-baseline="central" fill="#8a8178" font-weight="normal">红圈数字＝建议顺序；门按顺时针 a–g</text>
+</svg>
