@@ -4,7 +4,8 @@ Checks, against the original files:
   * every DBASE400 standard entry read back through the patched engine
     routine 0x1E8CC (Unicorn emulation) equals the expected encoded text;
   * every subtitle sequence (in place or relocated via DBASE100) decodes to
-    the expected cues with unchanged timing and colour;
+    the expected cues with the original colour and timing (or the corrected
+    timing in subtitle_timing.json);
   * EXE in-place strings decode to the expected text;
   * every page list in DBASE100 leads to the rendered Chinese page (or to the
     untouched original), read the way the game reads it; nothing else in
@@ -17,7 +18,7 @@ Usage: python tools/verify.py --orig orig --catalog locales/zh-CN/catalog.json -
 import argparse, json, os, struct, sys
 sys.path.insert(0, os.path.dirname(__file__))
 import numpy as np
-import dbase400, extract, cjkcodec, pagepack, pages
+import dbase400, extract, cjkcodec, pagepack, pages, subtime
 from build import display_text
 from emu import FileEmu
 
@@ -33,6 +34,7 @@ def main():
 
     cat = json.load(open(a.catalog, encoding='utf-8'))
     texts = {s['id']: display_text(s) for s in cat['strings']}
+    moves = subtime.load_moves(a.catalog)
     cmap = {k: v for k, v in json.load(open(os.path.join(a.build, 'charmap.json'), encoding='utf-8'))['cmap'].items()}
     o4 = open(os.path.join(a.orig, 'DBASE400.DAT'), 'rb').read()
     b4 = open(os.path.join(a.build, 'DBASE400.DAT'), 'rb').read()
@@ -69,7 +71,7 @@ def main():
             col = b4[p + 4]
             body = b4[p + 5:p + rl].split(b'\0')[0]
             key = 'D400:%05X/%02d' % (e['off'], i)
-            if (t, col) != (r['time'], r['color']) or body != cjkcodec.encode(texts[key], cmap):
+            if (t, col) != (subtime.retimed(r['time'], 'D400:%05X' % e['off'], moves, i), r['color']) or body != cjkcodec.encode(texts[key], cmap):
                 errors.append('%s: cue mismatch' % key)
             p += rl
             n_cue += 1

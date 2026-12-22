@@ -43,15 +43,31 @@ work/img-venv/Scripts/python tools/film_text.py "<游戏目录>/DATA/GDV" locale
 3. 生成游戏文件并读回核对
 
 ```powershell
-python tools/build.py --orig orig --catalog locales/zh-CN/catalog.json --font third_party/GameHanFont-12px/GameHanFont-12px.bdf --pages work/pages_cn --closeups work/closeups --out work/build17
+python tools/build.py --orig orig --catalog locales/zh-CN/catalog.json --font third_party/GameHanFont-12px/GameHanFont-12px.bdf --pages work/pages_cn --closeups work/closeups --out work/build18
 ```
 
 ```powershell
-python tools/verify.py --orig orig --catalog locales/zh-CN/catalog.json --build work/build17 --pages work/pages_cn --closeups work/closeups
+python tools/verify.py --orig orig --catalog locales/zh-CN/catalog.json --build work/build18 --pages work/pages_cn --closeups work/closeups
 ```
 
 ```powershell
-python tools/subtitle_check.py work/build17/ROTH.EXE locales/zh-CN/catalog.json
+python tools/subtitle_check.py work/build18/ROTH.EXE locales/zh-CN/catalog.json
+```
+
+字幕时间：语音识别结果放在 `work/asr-words`，每段视频一个 JSON，记录每个词的起止秒数。识别用 faster-whisper 的 small.en 模型，需要 Python 3.12。
+
+```powershell
+python tools/subtitle_timing.py orig locales/zh-CN/catalog.json work/asr-words
+```
+
+识别结果更新后，`subtitle_fit.py` 重新生成原版字幕的校正，`retime_cues.py` 重新对齐新增的字幕：
+
+```powershell
+python tools/subtitle_fit.py orig locales/zh-CN/catalog.json work/asr-words locales/zh-CN/subtitle_timing.json
+```
+
+```powershell
+python tools/retime_cues.py locales/zh-CN/added/MOVIE.json work/asr-words/MOVIE.json
 ```
 
 ```powershell
@@ -61,13 +77,13 @@ python tools/film_check.py orig/ROTH.EXE "<游戏目录>/DATA/GDV" work/films
 4. 打包
 
 ```powershell
-python tools/package.py work/build17 work/films work/textures build/ROTH-CN-test17 "测试版 17（抬头低头不再自动回正）"
+python tools/package.py work/build18 work/films work/textures build/ROTH-CN-test18 "测试版 18（修正过场字幕时间）"
 ```
 
 5. 生成安装器
 
 ```powershell
-python tools/make_installer.py build/ROTH-CN-test17 build/幽魂之境简体中文补丁-公测版.exe 公测版
+python tools/make_installer.py build/ROTH-CN-test18 build/幽魂之境简体中文补丁-公测版.exe 公测版
 ```
 
 最后一个参数是界面和说明里显示的版本名，省略时沿用补丁目录里的名字。需要 Visual Studio 2022 生成工具（C++ 桌面开发）和 Pillow。安装器源码在 `installer/gui/`：原生 Win32 加 GDI+，编译成 32 位程序并静态链接运行库；补丁数据用系统自带的 `makecab` 以 LZX 压缩成 cab 附在 exe 末尾，安装时用系统的 `cabinet.dll` 解压到临时目录。只用 Windows 7 就有的系统组件，不需要 .NET 或 VC 运行库。安装和卸载逻辑与 `installer/install.ps1` 一一对应，备份格式相同，两者可以互相接手。调试界面时设置环境变量 `ROTH_REUSE_CAB=1` 可以跳过重新压缩。

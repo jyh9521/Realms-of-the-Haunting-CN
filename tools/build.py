@@ -20,6 +20,7 @@ import extract  # noqa: E402
 import glyphs  # noqa: E402
 import pagepack  # noqa: E402
 import patch_exe  # noqa: E402
+import subtime  # noqa: E402
 
 INPUTS = {
     'ROTH.EXE': '5b0b4dd594ec6e60ceef8acdbc546eb6fd848dea9f76b6dc0a9ffe34e2ffdbef',
@@ -56,7 +57,8 @@ def align(n, a):
     return (n + a - 1) & ~(a - 1)
 
 
-def build_dbase400(d4, d1, texts, cmap, report, added=()):
+def build_dbase400(d4, d1, texts, cmap, report, added=(), moves=None):
+    moves = moves or {}
     out = bytearray(d4)
     d1 = bytearray(d1)
     ents = dbase400.parse(d4)
@@ -96,7 +98,7 @@ def build_dbase400(d4, d1, texts, cmap, report, added=()):
                 key = 'D400:%05X/%02d' % (e['off'], i)
                 enc = cjkcodec.encode(texts[key], cmap) + b'\0'
                 rl = align(5 + len(enc), 2)
-                rec = struct.pack('<HHB', rl, r['time'], r['color']) + enc
+                rec = struct.pack('<HHB', rl, subtime.retimed(r['time'], 'D400:%05X' % e['off'], moves, i), r['color']) + enc
                 rec += b'\0' * (rl - len(rec))
                 seq += rec
             seq += struct.pack('<HH', 0, 0xFFFF)
@@ -121,8 +123,8 @@ def build_dbase400(d4, d1, texts, cmap, report, added=()):
         seq = bytearray()
         events = []
         for cue in tr['cues']:
-            events.append((round(cue['start'] * tr['fps']), tr['color'], cue['target']))
-            events.append((round(cue['end'] * tr['fps']), 0x67, ''))
+            events.append((subtime.sub_ticks(cue['start'], tr['rate'], tr['fps']), tr['color'], cue['target']))
+            events.append((subtime.sub_ticks(cue['end'], tr['rate'], tr['fps']), 0x67, ''))
         last = -1
         for t, col, text in events:
             t = max(t, last)
@@ -210,7 +212,8 @@ def main():
     os.remove(tmp)
     exe = patch_exe_strings(open(exe_path, 'rb').read(), texts, cmap)
     open(exe_path, 'wb').write(exe)
-    d4, d1 = build_dbase400(data['DBASE400.DAT'], data['DBASE100.DAT'], texts, cmap, report, added)
+    d4, d1 = build_dbase400(data['DBASE400.DAT'], data['DBASE100.DAT'], texts, cmap, report, added,
+                            subtime.load_moves(a.catalog))
     open(os.path.join(a.out, 'DBASE400.DAT'), 'wb').write(d4)
     rendered = pagepack.load_rendered(a.pages)
     units = json.load(open(os.path.join(os.path.dirname(a.catalog), 'pages', 'pages.json'), encoding='utf-8'))['pages']
